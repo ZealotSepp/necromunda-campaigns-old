@@ -1,0 +1,32 @@
+# Collects stats from Munda Manager every 15 minutes and saves them to this repository's "stats" branch.
+name: Update stats
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-stats
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Collect and save
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          repo="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 "$repo" site
+          git clone -q --depth 1 --branch stats "$repo" old || mkdir old
+          mkdir new
+          status=0
+          node site/collect.mjs site/site.json old/stats.json new/stats.json || status=$?
+          cd new
+          test -s stats.json
+          git init -q -b stats
+          git add stats.json
+          git -c user.name="stats-bot" -c user.email="stats-bot@users.noreply.github.com" commit -q -m "Stats"
+          git push -q --force "$repo" stats
+          exit $status
