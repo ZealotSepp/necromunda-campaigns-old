@@ -1,25 +1,73 @@
 {
+  "title": "TTS Underhive Campaigns",
   "refreshMinutes": 30,
   "colour": "#456f1f",
   "news": [],
+  "signup": "https://docs.google.com/spreadsheets/d/1N1JQxFf4F2h7kbznIM38HafADL31PDFCMVRYu5pYStw/edit?usp=drivesdk",
   "campaigns": [
     {
-      "slug": "dust-falls",
-      "name": "Dust Falls Campaign",
-      "mundamanagerId": "9a03459c-3346-4589-a10e-defdbc9029c7",
-      "colour": "#a92d14",
-      "start": "2027-01-24",
-      "listsDue": "2027-01-17"
+      "slug": "post-rebellion",
+      "name": "Post-Rebellion Territory Grab",
+      "short": "Post-Rebellion",
+      "mundamanagerId": "7a1d303f-e148-4f49-9f7c-603617b29278",
+      "colour": "#a87b00",
+      "now": {
+        "phase": "Downtime",
+        "ends": "2027-01-03"
+      }
     },
     {
-      "slug": "campaign-two",
-      "name": "Campaign two",
-      "mundamanagerId": null,
-      "colour": "#1f5596",
+      "slug": "vigil",
+      "name": "Dust Falls, Shift - Vigil",
+      "short": "Vigil",
+      "about": "Hunt down what is left of the Aranthian Rebellion, deep beneath Hive Primus.",
+      "mundamanagerId": "0ddacdd1-9f26-4098-b545-0f3ca2c89779",
+      "colour": "#a92d14",
+      "listsDue": "2027-01-17",
       "start": "2027-01-24",
-      "listsDue": "2027-01-17"
+      "signup": true,
+      "books": [
+        "campaign-rules",
+        "narrative-events"
+      ]
+    },
+    {
+      "slug": "laudate",
+      "name": "Dust Falls, Shift - Laudate",
+      "short": "Laudate",
+      "about": "Hunt down what is left of the Aranthian Rebellion, deep beneath Hive Primus.",
+      "mundamanagerId": "31de6abc-0425-4f60-acc8-25d41073f0bd",
+      "colour": "#1f5596",
+      "listsDue": "2027-01-17",
+      "start": "2027-01-24",
+      "signup": true,
+      "books": [
+        "campaign-rules",
+        "narrative-events"
+      ]
+    },
+    {
+      "slug": "magnificat",
+      "name": "Dust Falls, Shift - Magnificat",
+      "short": "Magnificat",
+      "about": "Hunt down what is left of the Aranthian Rebellion, deep beneath Hive Primus.",
+      "mundamanagerId": "f731eef8-07cf-45a9-a21f-97e44477c6e0",
+      "colour": "#6f35a8",
+      "listsDue": "2027-01-17",
+      "start": "2027-01-24",
+      "signup": true,
+      "books": [
+        "campaign-rules",
+        "narrative-events"
+      ]
     }
   ],
+  "welcome": {
+    "line": "New here? Find out what this is, watch the trailer and join the Discord.",
+    "about": "A site dedicated to organizing Necromunda campaigns played on TTS.",
+    "discord": "https://discord.gg/8c4CCM67q",
+    "youtube": "mL1jO03pKz0"
+  },
   "shared": [
     {
       "label": "Necromunda Rules",
@@ -27,16 +75,10 @@
       "url": "https://necroraw.com.ru"
     },
     {
-      "label": "Campaign Rules",
-      "note": "Campaign outline and house rules",
-      "book": "campaign-rules",
-      "icon": "book"
-    },
-    {
-      "label": "Narrative Events",
-      "note": "The story, how events work, and what is coming",
-      "book": "narrative-events",
-      "icon": "story"
+      "label": "Tools Guide",
+      "note": "Mundamanager, step by step, and the Tabletop Simulator tools",
+      "book": "tools-guide",
+      "icon": "tools"
     }
   ],
   "menu": [
@@ -47,7 +89,7 @@
     },
     {
       "label": "Gangers",
-      "note": "Every ganger’s rating, XP and kills.",
+      "note": "Rating, XP and out of actions, gang by gang.",
       "view": "gangers"
     },
     {
@@ -59,6 +101,11 @@
       "label": "Territories",
       "note": "Who holds what, and what is staked.",
       "view": "territories"
+    },
+    {
+      "label": "Schedule",
+      "note": "Every deadline, cycle and downtime, with dates.",
+      "view": "schedule"
     }
   ],
   "schedule": {

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Necromunda campaigns</title>
-<meta name="claude:search" content="A Necromunda 2026 campaign hub in a modern dark layout tinted by campaign colour, with an industrial banner, a nested sidebar menu and a retro terminal style news screen of battle results, challenges, captives and leaders. Players pick a campaign, then open its menu for gang standings, every ganger's rating, XP and kills, battles by cycle, matchups and territories, with a cycle countdown. Campaign rules and narrative events have their own searchable pages. The sortable standings table shows each gang's rating, wealth, credits, reputation, games and wins.">
+<title>TTS Underhive Campaigns</title>
+<meta name="claude:search" content="A hub for Necromunda 2026 campaigns played on Tabletop Simulator, in a dark layout tinted by campaign colour with an industrial banner, nested sidebar and retro terminal news screen. Campaign cards show status, cycles completed, gangs, battles, territories, out of actions and deaths. Each campaign has gang standings, gangers, battles by cycle, matchups, territories and a dated schedule with a countdown. Rules pages have search and hover cards on keywords. A welcome page has a trailer and Discord invite, and a tools guide explains Munda Manager step by step.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612221046">
+<meta name="version" content="202612222105">
 <meta name="theme-color" content="#456f1f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -13,8 +13,9 @@
 /* Modern dark look. Everything coloured comes from one value, --c: green for the site, then each campaign's own (site.json).
    The shades below are recomputed wherever an element sets its own --c. */
 :root{color-scheme:dark;--c:#456f1f}
-:root,[style*="--c:"]{--bg:color-mix(in srgb,var(--c) 9%,#131313);--panel:color-mix(in srgb,var(--c) 12%,#1d1d1d);--lift:color-mix(in srgb,var(--c) 20%,#262626);--line:color-mix(in srgb,var(--c) 20%,#383838);--field:color-mix(in srgb,var(--c) 52%,#1a1a1a);--link:color-mix(in srgb,var(--c) 46%,#fff);--link:oklch(from var(--c) .82 .11 h);--tile:color-mix(in srgb,var(--c) 70%,#fff);--deep:color-mix(in srgb,var(--c) 78%,#000);
---glow:color-mix(in srgb,var(--c) 40%,#fff);--glow:oklch(from var(--c) .82 .15 h);--faint:color-mix(in srgb,var(--glow) 84%,#0c0f0c);--tube:color-mix(in srgb,var(--c) 17%,#070807)}
+:root,[style*="--c:"]{--bg:color-mix(in srgb,var(--c) 9%,#131313);--panel:color-mix(in srgb,var(--c) 12%,#1d1d1d);--lift:color-mix(in srgb,var(--c) 20%,#262626);--line:color-mix(in srgb,var(--c) 20%,#383838);--field:color-mix(in srgb,var(--c) 52%,#1a1a1a);--link:color-mix(in srgb,var(--c) 46%,#fff);--tile:color-mix(in srgb,var(--c) 70%,#fff);--deep:color-mix(in srgb,var(--c) 78%,#000);
+--glow:color-mix(in srgb,var(--c) 40%,#fff);--faint:color-mix(in srgb,var(--glow) 84%,#0c0f0c);--tube:color-mix(in srgb,var(--c) 17%,#070807)}
+@supports (color:oklch(from red .82 .11 h)){:root,[style*="--c:"]{--link:oklch(from var(--c) .82 .11 h);--glow:oklch(from var(--c) .82 .15 h)}}
 :root{--ink:#f2efea;--dim:#b9b3ab}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -31,11 +32,12 @@ h1{font-size:clamp(32px,5vw,52px);text-shadow:0 1px 3px #120b09,0 0 14px #120b09
 .strip .wrap{display:flex;align-items:center;gap:8px 16px;min-height:54px;padding-block:6px}
 .crumbs{flex:1;font-weight:600;color:var(--dim);font-size:15px}.crumbs a{text-decoration:none;display:inline-block;padding-block:8px}.crumbs a:hover{text-decoration:underline}
 #clock{background:var(--field);border-radius:99px;padding:6px 16px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+#state{display:flex;flex-wrap:wrap;gap:6px;list-style:none}#state a{display:block;border-radius:99px;padding:6px 14px;background:var(--field);color:var(--ink);font-size:14.5px;text-decoration:none;white-space:nowrap}#state a:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}#state b{font-weight:700}#state[hidden]{display:none}
 #open{display:none;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:9px;background:var(--lift);color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer}
 #open::before{content:"";width:18px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}
 </style></head><body>
-<header><div><h1 id="title">Necromunda campaigns</h1></div></header>
-<div class="strip" id="strip"><div class="wrap"><button id="open" type="button" aria-expanded="false" aria-controls="side">Menu</button><p class="crumbs" id="crumbs"></p><p id="clock" hidden></p></div></div>
+<header><div><h1 id="title">TTS Underhive Campaigns</h1></div></header>
+<div class="strip" id="strip"><div class="wrap"><button id="open" type="button" aria-expanded="false" aria-controls="side">Menu</button><p class="crumbs" id="crumbs"></p><ul id="state" aria-label="Campaign status" hidden></ul><p id="clock" hidden></p></div></div>
 <style>
 .cols{display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(20px,2.6vw,36px);padding-block:clamp(20px,2.6vw,34px) 48px;align-items:start;flex:1}
 main{container-type:inline-size}
@@ -45,18 +47,29 @@ aside{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto}
 .tree a:hover{background:var(--lift)}.tree a[aria-current]{background:var(--field);color:var(--ink);font-weight:600}
 .tree a[aria-expanded=true]::after{content:"";margin-left:auto;width:8px;height:8px;border:solid;border-width:2px 2px 0 0;transform:translateY(2px) rotate(-45deg)}
 @media(max-width:940px){.cols{grid-template-columns:196px minmax(0,1fr)}.tree a{padding-inline:10px}.tree ul{margin-left:8px}}
-@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}#open{display:flex}.strip .wrap{flex-wrap:wrap}.crumbs{order:3;flex-basis:100%;display:none}#clock{margin-left:auto}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}#open{display:flex}.strip .wrap{flex-wrap:wrap}.crumbs{order:3;flex-basis:100%;display:none}#clock{margin-left:auto}.strip:has(#state:not([hidden])){top:calc(-1*var(--state,0px))}#state{order:-1;flex-basis:100%;display:grid;grid-template-columns:1fr 1fr}#state[hidden]{display:none}#state a{font-size:13.5px;padding:7px 12px;overflow:hidden;text-overflow:ellipsis;line-height:1.3;white-space:normal;border-radius:10px}#state b{display:block}
 aside{display:none}.menu-open aside{display:block;position:fixed;z-index:6;inset:var(--under,60px) 0 0;max-height:none;background:var(--panel);padding:14px 16px 40px;overscroll-behavior:contain}.menu-open{overflow:hidden}.tree a,.tree ul a,.tree ul ul a{min-height:46px;font-size:16px}}
 .split{display:grid;gap:clamp(20px,2.6vw,30px);align-items:start}@container(min-width:880px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .box{margin-bottom:30px}.split .box:last-child{margin-bottom:0}
 .bar{font-size:26px;margin-bottom:14px}
-.hub{display:grid;gap:clamp(18px,2.4vw,26px)}@container(min-width:720px){.hub .rows{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.hub .row{height:100%;grid-template-columns:48px minmax(0,1fr);align-content:start;padding:16px 18px}.hub .row>b{grid-column:2;align-self:end}}
+.hub{display:grid;gap:clamp(18px,2.4vw,26px)}@container(min-width:720px){.hub .rows{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.hub .row{height:100%;grid-template-columns:48px minmax(0,1fr);align-content:start;align-items:start;padding:16px 18px}.hub .row>b{grid-column:2;align-self:end}}
 /* campaign cards: a flat field of the campaign's own colour */
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.cards a{display:flex;flex-direction:column;gap:18px;height:100%;padding:20px;border-radius:14px;background:var(--field);color:var(--ink);text-decoration:none;transition:background .15s}
-.cards a:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
-.cards h2{font-size:26px}.cards p{color:color-mix(in srgb,var(--ink) 82%,var(--c));font-size:15px;margin-top:4px}
-.nums{display:flex;gap:26px;margin:auto 0 0}.nums dt{font-size:14px;color:color-mix(in srgb,var(--ink) 82%,var(--c))}.nums dd{margin:0;font:700 30px/1.1 "Archivo Narrow","Arial Narrow",sans-serif}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.card{position:relative;display:flex;flex-direction:column;gap:16px;height:100%;padding:20px;border-radius:14px;background:var(--field);color:var(--ink);transition:background .15s}
+.card:has(.main:hover){background:color-mix(in srgb,var(--field) 90%,#fff)}
+.card .main{color:inherit;text-decoration:none}.card .main::after{content:"";position:absolute;inset:0;border-radius:14px}.card .main:focus-visible{outline:0}.card .main:focus-visible::after{outline:2px solid var(--ink);outline-offset:2px}
+.card .top{display:flex;align-items:flex-start;gap:14px}.card h2{font-size:25px}.card p{font-size:15px;color:color-mix(in srgb,var(--ink) 86%,var(--c))}
+.now b{display:block;font:700 21px/1.2 "Archivo Narrow","Arial Narrow",sans-serif;color:var(--ink)}
+.prog{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin-bottom:7px}.prog i{height:8px;border-radius:3px;background:#0005}.prog i.done{background:var(--tile)}.prog i.on{background:linear-gradient(90deg,var(--tile) 50%,#0005 50%)}
+.nums{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.nums a,.join{display:block;padding:9px 12px;border-radius:10px;background:#0000003d;color:inherit;text-decoration:none;transition:background .15s}.nums a:hover,.join:hover{background:#0007}
+.nums span,.nums small{display:block;font-size:14px;line-height:1.35;color:color-mix(in srgb,var(--ink) 86%,var(--c))}.nums b{display:block;font:700 28px/1.15 "Archivo Narrow","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}.nums b small{display:inline;font-size:16px}
+.nums .kd{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.nums .kd small{grid-column:1/-1;margin-top:3px}
+.join{position:relative;z-index:1;text-align:center;font-weight:600;background:var(--ink);color:#1b1917}.join:hover{background:#fff}
+.hello{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;justify-content:space-between;margin-bottom:28px;padding:18px 20px;border-radius:14px;background:var(--panel)}.hello h2{font-size:24px}.hello p{margin-top:4px;color:var(--dim)}.hello div{flex:1 1 300px}
+.go{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--field);color:var(--ink);font-weight:600;text-decoration:none}.go:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
+.film{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;max-width:880px}.film iframe{display:block;width:100%;height:100%;border:0}
+.wel{display:grid;gap:32px}.wel .lead{font-size:20px;line-height:1.5;max-width:60ch;margin-bottom:16px}.wel .box{margin:0}
 .rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;transition:background .15s}
 .row:hover{background:var(--lift)}.row h2{font-size:21px;color:var(--link)}.row p{color:var(--dim);font-size:15px;margin-top:3px}
 .row>b{font:700 28px/1 "Archivo Narrow","Arial Narrow",sans-serif}.row>b small{font-size:17px;color:var(--dim);font-weight:600}
@@ -92,6 +105,9 @@ th[aria-sort=descending] button::after{content:" ↓"}th[aria-sort=ascending] bu
 .grid thead th{vertical-align:bottom;padding-block:14px}.grid thead span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;white-space:nowrap;max-height:170px;overflow:hidden;text-overflow:ellipsis}.grid .self{background:var(--line)}
 .vs{display:none}.vs li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:8px 16px;border-top:1px solid var(--line)}.vs i{font-style:normal;color:var(--dim)}
 .held th,.held td{text-align:left;white-space:normal}.held td:first-child{font-weight:600}.held .free{color:var(--dim)}
+.plan td small{margin-top:2px;max-width:52ch}.plan .on td{background:var(--lift)}.plan .was td{color:var(--dim)}.st.Complete{background:#2f7d3b}.st.Now{background:#f5cf3a;color:#1c1608}.st.Upcoming{background:#4b4845}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,180px));gap:10px;margin-bottom:16px}.tally>div{background:var(--panel);border-radius:12px;padding:12px 16px}.tally span{display:block;color:var(--dim);font-size:15px}.tally b{font:700 32px/1.15 "Archivo Narrow","Arial Narrow",sans-serif}.tally p{grid-column:1/-1;color:var(--dim);font-size:15px}
+button.all{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;margin-top:10px;border:0;border-radius:9px;background:var(--field);color:var(--ink);cursor:pointer}button.all:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}button.all:disabled{opacity:.7;cursor:default}
 .st{display:inline-block;padding:3px 11px;border-radius:99px;font-weight:600;font-size:14px;color:#fff}.st.Unclaimed{background:#4b4845}.st.Owned{background:#2f7d3b}.st.Staked{background:#f5cf3a;color:#1c1608}
 select{font:16px Archivo,sans-serif;min-height:46px;min-width:0;background:var(--lift);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:0 10px}
 /* rules search */
@@ -102,6 +118,25 @@ mark{background:#f5cf3a;color:#1c1608;border-radius:3px;padding:0 1px}
 .wider{display:inline-block;margin-top:16px;padding:11px 16px;border-radius:9px;background:var(--panel);font-weight:600;text-decoration:none}.wider:hover{background:var(--lift)}
 .raw{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:17px}
 .read .here{background:var(--lift);border-radius:9px;box-shadow:0 0 0 8px var(--lift)}
+/* keywords */
+.kw{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;display:inline;text-decoration:underline dotted 2px;text-decoration-color:var(--link);text-underline-offset:4px}.kw:hover,.kw[aria-expanded=true]{color:var(--link)}
+#kwp{position:absolute;z-index:4;width:min(370px,calc(100vw - 24px));max-height:min(420px,70vh);overflow-y:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--lift);box-shadow:0 14px 40px #000a;font-size:15px}#kwp[hidden]{display:none}
+#kwp h3{font-size:21px}#kwp>p{color:var(--dim);margin:3px 0 6px}#kwp .hit{padding:10px 12px;font-size:15px;line-height:1.45}#kwp .hit:hover{background:var(--field)}#kwp .hit em{font-style:normal;font-weight:600;color:var(--link);display:block}#kwp .rawk{display:inline-block;padding:10px 0 2px;font-weight:600}
+/* guides: buttons to press, warnings, links */
+.ui{display:inline-block;padding:0 9px;border-radius:7px;background:color-mix(in srgb,var(--lift) 60%,#000);border:1px solid var(--line);color:#fff;font-weight:600;font-size:.92em;line-height:1.65;white-space:nowrap}.ui svg{width:15px;height:15px;margin-right:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.read .aside.warn{background:#3b3010;color:#fbf3d6;margin:14px 0 18px}.warn>b:first-child{display:block;color:#f5cf3a}.read .warn .kw{text-decoration-color:#f5cf3a}
+/* drawn menus */
+.read .scrs{max-width:none;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin:14px 0 20px}
+.scr{margin:0;flex:1 1 300px;max-width:430px;background:#0c0c0d;border:1px solid #3a3a3d;border-radius:12px;font-size:14px;line-height:1.35;color:#f3f3f3;overflow:hidden}.scr figcaption{padding:9px 14px;background:#1b1b1d;color:#c9c9cd;font-size:13.5px;font-weight:600}.scr>div{padding:6px 14px 12px}
+.scr .r{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0}.scr .line{border-top:1px solid #29292c;justify-content:flex-end}.scr .r:first-child{border-top:0}.scr .line .w{flex:1 1 112px}.scr .h{font-size:16px;padding-top:9px}.scr .off{opacity:.55}.scr .w{flex:1;min-width:0;overflow-wrap:anywhere}.scr small{display:block;font-size:13px;color:#a9a9ae}
+.scr .b{position:relative;padding:6px 11px;border-radius:7px;background:#29292c;font-weight:600;font-size:13px;white-space:nowrap}.scr .b.go{background:#f3f3f3;color:#111}.scr .b.green{background:#177a3a}.scr .b.red{background:#8f2323}.scr .btns{justify-content:flex-end}.scr .wide .b{flex:1;text-align:center}
+.scr .t{padding:2px 8px;border-radius:5px;background:#3a3a3d;font-size:12.5px;font-weight:600}.scr .t.amber{background:#8a4b08}.scr .t.green{background:#14532d}
+.scr .g .pin{position:absolute;top:-9px;right:-9px;width:18px;height:18px;font-size:11.5px;box-shadow:0 0 0 2px #0c0c0d}.scr .g{position:relative;width:29px;height:29px;display:grid;place-items:center;border:1px solid #3a3a3d;border-radius:7px}.scr .g svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.scr .g.dots svg{stroke-width:3.4}.scr .trash{color:#ef6a6a}.scr .hot{border-color:#f5cf3a;color:#f5cf3a;box-shadow:0 0 0 1px #f5cf3a}
+.scr .v{display:block;margin-top:3px;padding:7px 10px;border-radius:7px;background:#232326}.scr .sel::after{content:"⌄";float:right;line-height:1;color:#a9a9ae}.scr .list{display:block;margin-top:4px;border:1px solid #3a3a3d;border-radius:7px;overflow:hidden}.scr .list span{display:block;padding:6px 10px}.scr .list .on{background:#29292c}
+.scr .k{flex:none;width:15px;height:15px;border:1.5px solid #d6d6da;border-radius:4px}.scr .k.on{background:#f3f3f3;box-shadow:inset 0 0 0 2.5px #0c0c0d}.scr .o{display:flex;align-items:center;gap:6px;margin-right:6px}.scr .o::before{content:"";width:13px;height:13px;border-radius:50%;border:1.5px solid #a9a9ae}.scr .o.on::before{width:8px;height:8px;border:4px solid #7db4f5}
+.scr .cnt{display:flex;align-items:center;gap:9px}.scr .cnt i{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:#232326;font-style:normal}
+.scr .pin{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f5cf3a;color:#1c1608;font:700 12.5px/1 Archivo,sans-serif}.scr .b .pin{margin:-3px -4px -3px 7px;vertical-align:1px}
+.links{display:grid;gap:8px;margin-bottom:12px}.links a{display:block;padding:12px 16px;border-radius:9px;background:var(--lift);font-weight:600;text-decoration:none}.links a:hover{background:var(--field);color:var(--ink)}.links small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
 /* rules */
 .toc{counter-reset:t;background:var(--panel);border-radius:12px;padding:6px}.toc a{counter-increment:t;display:flex;align-items:baseline;gap:14px;padding:12px 14px;border-radius:9px;font-size:17px;font-weight:600;text-decoration:none;color:var(--ink)}.toc a:hover{background:var(--lift)}
 .toc a::before,.rules>li::before{content:counter(t);flex:none;width:24px;text-align:right;font:700 18px/1.4 "Archivo Narrow","Arial Narrow",sans-serif;color:var(--link)}
@@ -114,10 +149,11 @@ mark{background:#f5cf3a;color:#1c1608;border-radius:3px;padding:0 1px}
 @container(max-width:640px){.fight .w{display:none}.fight .nar{display:block}
 .pick{display:flex;align-items:center;gap:12px;margin-bottom:14px;white-space:nowrap;font-weight:600}.pick select{flex:1}
 .box>.scroll:has(.stand){background:none}.stand thead{display:none}.stand,.stand tbody{display:grid;gap:12px}.stand tr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;background:var(--panel);border-radius:12px}.stand td{border:0;padding:0;text-align:left;font-weight:600;font-size:17px}.stand td::before{content:attr(data-l);display:block;font-size:14px;font-weight:400;color:var(--dim)}.stand td:first-child{grid-column:1/-1;font-weight:400}.stand td:first-child::before{display:none}
-.grid{display:none}.vs{display:block}.vs ul{background:var(--panel);border-radius:12px}.vs li:first-child{border:0}.held th,.held td{padding:11px 7px}.held th:first-child,.held td:first-child{padding-left:14px}
-.read table,.read tbody,.read tr,.read td{display:block}.read thead{display:none}.read td{border:0;padding:3px 0}.read tr{padding:12px 0;border-top:1px solid var(--line)}.read td:empty{display:none}.read td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim)}}
+.grid{display:none}.vs{display:block}.vs ul{background:var(--panel);border-radius:12px}.vs li:first-child{border:0}.held th,.held td{padding:11px 7px}.plan,.plan tbody{display:block}.plan thead{display:none}.plan tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;padding:13px 14px;border-top:1px solid var(--line)}.plan tr:first-child{border:0}.plan tr.on{background:var(--lift)}.held.plan td{border:0;padding:0;background:none}.held.plan td:first-child{grid-column:1/3;padding:0}.plan td:last-child{grid-area:1/3}.plan td:empty{display:none}.plan td:nth-child(2)::before{content:'Starts '}.plan td:nth-child(3)::before{content:'Ends '}.held th:first-child,.held td:first-child{padding-left:14px}
+.read table,.read tbody,.read tr,.read td{display:block}.read thead{display:none}.read td{border:0;padding:3px 0}.read tr{padding:12px 0;border-top:1px solid var(--line)}.read td:empty{display:none}.read td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim)}.read .tight tr{display:flex;justify-content:space-between;gap:14px;padding:7px 0}.read .tight td:not(:first-child)::before{content:none}}
 footer{border-top:1px solid var(--line);background:color-mix(in srgb,var(--c) 8%,#0d0d0d);color:var(--dim);padding:20px 16px;text-align:center;font-size:14px}footer a{color:inherit}footer a:hover{color:var(--ink)}
 </style>
+<div id="kwp" role="dialog" aria-label="Keyword" hidden></div>
 <footer><p>Stats provided by <a href="https://www.mundamanager.com" target="_blank" rel="noopener">Munda Manager</a><span id="when"></span></p><p>Unofficial fan site, not affiliated with Games Workshop</p></footer>
 <script>
 {
@@ -177,8 +213,10 @@ async function roster(id){
 }
 
 const ext='target="_blank" rel="noopener"';
-const link=(c,m)=>m.book?`href="#${esc(m.book)}"`:m.view?`href="#${c.slug}-${m.view}"`:`href="${esc(web(m.url))}" ${ext}`;
-const menu=c=>[...site.menu,...(c.menu||[])];
+const link=(c,m)=>m.book?`href="#${c?c.slug+'-':''}${esc(m.book)}"`:m.view?`href="#${c.slug}-${m.view}"`:`href="${esc(web(m.url))}" ${ext}`;
+const signup=c=>c.signup&&Date.now()<listsEnd(c); // the sign-up link goes when the list deadline passes
+const menu=c=>[...site.menu,...(c.books||[]).map(b=>books.find(x=>x.slug===b)).filter(Boolean).map(b=>({label:b.label,note:b.note,book:b.slug,icon:b.icon})),
+  ...(signup(c)?[{label:'Sign Up',note:'Claim a spot before gang lists are due.',url:site.signup,icon:'signup'}]:[]),...(c.menu||[])];
 // 16x16 pixel icons, one row per slash: # dark, o light, x the page's colour. A half-width row is mirrored. 24 rows make a full-tile icon at the same pixel size.
 const pic={
   door:'.......#/.......#/......##/......#o/.....###/.....#o#/....####/....#o##/...###o#/...#####/..##o##o/..######/.##o##o#/.#######/########/########',
@@ -188,6 +226,9 @@ const pic={
   book:'......../......../.######./#oooooo#/#o####o#/#oooooo#/#o####o#/#oooooo#/#o###oo#/#oooooo#/#o####o#/#oooooo#/########/.xxxxxx#/......xx/........',
   story:'.#######/#ooooooo/#x######/.##ooooo/..#ooooo/..#oxxxx/..#ooooo/..#oxxxx/..#ooooo/..#oxxxx/..#ooooo/..#ooooo/.#######/#ooooooo/#x######/.#######',
   territories:'..#............./..#xxxx........./..#xxxxxx..xx.../..#xxxxxxxxxxx../..#xxooxxxxxxx../..#xxooxxooxxx../..#xxxxxxooxxx../..#xxxxxxxxxxx../..#...xxxxxxxx../..#......xxx..../..#............./..#............./..#............./..#............./.###............/#####...........',
+  schedule:'..##..../..##..../########/#xxxxxxx/#xxxxxxx/########/#ooooooo/#o##o##o/#o##o##o/#ooooooo/#o##o##o/#o##o##o/#ooooooo/########/......../........',
+  signup:'....####/.#####oo/.#ooo###/.#oooooo/.#oxxxxx/.#oooooo/.#oxxxxx/.#oooooo/.#oxxxxx/.#oooooo/.#oxxxxx/.#oooooo/.#oooooo/.#######/......../........',
+  tools:'..###......###../.##o#.....#o##../.#ooo#...#ooo#../.##ooo###ooo##../..##ooooooo##.../....#ooooo#...../.....#ooo#....../....#xxoxx#...../...#xxx#xxx#..../..#xxx#.#xxx#.../.#xxx#...#xxx#../#xxx#.....#xxx#./#xx#.......#xx#./.##.........##../................/................',
   link:'..##########..../..#oooooooo##.../..#oooooooo#o#../..#oxxxxxoo####./..#ooooooooooo#./..#oxxxxxxxxxo#./..#ooooooooooo#./..#oxxxxxxxxxo#./..#ooooooooooo#./..#oxxxxxxxxxo#./..#ooooooooooo#./..#oxxxxxxoooo#./..#ooooooooooo#./..#ooooooooooo#./..#############./................'
 };
 const pixels=k=>{const d={'#':'',o:'',x:''};pic[k].split('/').forEach((w,y)=>{if(w.length<16)w+=[...w].reverse().join('');for(const m of w.matchAll(/#+|o+|x+/g))d[m[0][0]]+=`M${m.index} ${y}h${m[0].length}v1h-${m[0].length}Z`});
@@ -234,7 +275,7 @@ function news(c){
   ev.sort((a,b)=>new Date(b.d)-new Date(a.d));
   const li=(k,o,cls='')=>`<li${cls}>${k}<p>${esc(o.t)}${o.x?`<span>${esc(o.x)}</span>`:''}</p></li>`;
   const h=pins.map(n=>li(`<time>${esc(when(n.date)||'Notice')}</time>`,{t:n.text},' class="pin"')).join('')+
-    (ev.length?ev.slice(0,c?10:6).map(e=>li(`<time>${esc(when(e.d))}</time>`,e)).join(''):li('<span class="k">Battles</span>',{t:'No battles reported yet.'}))+
+    (ev.length?ev.slice(0,c?10:20).map(e=>li(`<time>${esc(when(e.d))}</time>`,e)).join(''):li('<span class="k">Battles</span>',{t:'No battles reported yet.'}))+
     cap.map(o=>li('<span class="k">Captives</span>',o)).join('')+
     (c&&read(c)?leaders(read(c)):'');
   const src=c?read(c)?.name||c.name:'All campaigns';
@@ -248,16 +289,35 @@ function leaders(r){
   return h&&`<li><span class="k">Leaders</span><dl>${h}</dl></li>`;
 }
 
+// Out of actions and deaths, added up from the rosters this device has. Munda Manager gives no campaign total.
+function toll(r){let ooa=0,dead=0,n=0,at='';for(const g of r?.gangs||[]){const k=stats.gangs[g.id];if(!k)continue;n++;if(!at||k.fetched<at)at=k.fetched;for(const f of k.fighters){ooa+=f.kills;dead+=f.is.includes('killed')}}return {ooa,dead,n,at}}
 const held=r=>r.lands.filter(t=>t.owning_gangs?.length).length;
-function home(){
-  $('main').innerHTML='<div class="split"><div>'+box('Campaigns','<ul class="cards">'+site.campaigns.map(c=>{const r=read(c);
-    return `<li${tint(c)}><a href="#${esc(c.slug)}">${icon('door')}<div><h2>${esc(r?.name||c.name)}</h2><p>${r?esc([r.type,r.status].filter(Boolean).join(', ')):'Not linked to Munda Manager yet'}</p></div>${r?`<dl class="nums"><div><dt>Gangs</dt><dd>${num(r.gangs.length)}</dd></div><div><dt>Battles</dt><dd>${num(r.battles)}</dd></div></dl>`:''}</a></li>`}).join('')+'</ul>')+
-    (site.shared?.length?box('For every campaign',books.length?finder('all','Search rules and events',{bks:books},rows(null,site.shared)):rows(null,site.shared)):'')+'</div>'+news()+'</div>';
+const prog=c=>{const p=phases(c),t=Date.now();if(!p)return '';const d=p.filter(x=>t>=x.to).length;
+  return `<div><div class="prog" style="--n:${p.length}" aria-hidden="true">${p.map(x=>`<i class="${t>=x.to?'done':t>=x.from?'on':''}"></i>`).join('')}</div><p>${d}/${p.length} cycles complete</p></div>`};
+function card(c){
+  const r=read(c), t=toll(r), n=r?.gangs.length||0, top=n&&r.gangs.reduce((a,b)=>b.rating>a.rating?b:a), to=v=>`href="#${esc(c.slug)}-${v}"`;
+  return `<li${tint(c)}><div class="card"><div class="top">${icon('door')}<div><h2><a class="main" href="#${esc(c.slug)}">${esc(r?.name||c.name)}</a></h2>${r?.type?`<p>${esc(r.type)}</p>`:''}</div></div>
+  ${c.about?`<p>${esc(c.about)}</p>`:''}<p class="now"><b>${esc(status(c))}</b>${esc(next(c))}</p>${prog(c)}${top?`<p>Top rated: ${esc(top.name)}, ${num(top.rating)}</p>`:''}
+  ${signup(c)?`<a class="join" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`:''}
+  <div class="nums"><a ${to('gangs')}><span>Gangs</span><b>${num(n)}</b></a><a ${to('battles')}><span>Battles</span><b>${num(r?.battles)}</b></a><a ${to('territories')}><span>Held</span><b>${r?num(held(r)):0}${r?.lands.length?`<small>/${num(r.lands.length)}</small>`:""}</b></a>
+  <a class="kd" ${to('gangers')}><span>Out of actions<b>${num(t.ooa)}</b></span><span>Deaths<b>${num(t.dead)}</b></span>${n&&t.n<n?`<small>From ${t.n} of ${n} rosters</small>`:''}</a></div></div></li>`;
 }
-const rows=(c,ms,r)=>{const n=r?{gangs:num(r.gangs.length),battles:num(r.battles),territories:`${num(held(r))}<small> of ${num(r.lands.length)} held</small>`}:{};
-  return '<ul class="rows">'+ms.map(m=>`<li><a class="row" ${link(c,m)}>${icon(m.icon||m.view||'link')}<div><h2>${esc(m.label)}</h2><p>${esc(m.note)}</p></div>${n[m.view]?`<b>${n[m.view]}</b>`:''}</a></li>`).join('')+'</ul>'};
+function home(){
+  $('main').innerHTML=(site.welcome?`<section class="hello"><div><h2>Welcome to the Underhive</h2><p>${esc(site.welcome.line)}</p></div><a class="go" href="#welcome">Start here</a></section>`:'')+
+    '<div class="split"><div>'+box('Campaigns','<ul class="cards">'+site.campaigns.map(card).join('')+'</ul>')+(site.shared?.length?box('For every campaign',rows(null,site.shared)):'')+'</div>'+news()+'</div>';
+}
+function welcome(){
+  const w=site.welcome, open=site.campaigns.filter(signup);
+  $('main').innerHTML='<div class="wel">'+box('What this is',`<p class="lead">${esc(w.about)}</p><a class="go" href="${esc(web(w.discord))}" ${ext}>Join our Discord</a>`)+
+    box('Trailer',`<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtube)}" title="Campaign trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="note"><a href="https://youtu.be/${encodeURIComponent(w.youtube)}" ${ext}>Watch on YouTube</a></p>`)+
+    (open.length?box('Open for sign-ups',`<p class="lead">${esc(list(open.map(c=>read(c)?.name||c.name)))}. Gang lists are due ${dated(listsEnd(open[0])-6e4)}.</p><a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`):'')+
+    box('Where to go next',rows(null,[{label:'Campaigns',note:'Every campaign, its status and its stats.',url:'',icon:'door',home:1},...site.shared]))+'</div>';
+}
+const rows=(c,ms,r)=>{const n=r?{gangers:c&&read(c)?.gangs.length?`${num(toll(r).ooa)}<small> out of actions</small>`:'',gangs:num(r.gangs.length),battles:num(r.battles),territories:`${num(held(r))}<small> of ${num(r.lands.length)} held</small>`}:{};
+  return '<ul class="rows">'+ms.map(m=>`<li><a class="row" ${m.home?'href="#campaigns"':link(c,m)}>${icon(m.icon||m.view||'link')}<div><h2>${esc(m.label)}</h2><p>${esc(m.note)}</p></div>${n[m.view]?`<b>${n[m.view]}</b>`:''}</a></li>`).join('')+'</ul>'};
+const bks=c=>(c.books||[]).map(b=>books.find(x=>x.slug===b)).filter(Boolean);
 function hub(c,r){
-  $('main').innerHTML=`<div class="hub">${rows(c,menu(c),r)}${news(c)}</div>`;
+  $('main').innerHTML=`<div class="hub"><div>${bks(c).length?finder(c.slug,'Search rules and events',{bks:bks(c),pre:c.slug+'-'},rows(c,menu(c),r)):rows(c,menu(c),r)}</div>${news(c)}</div>`;
 }
 function gangs(c,r){
   if(!r?.gangs.length){$('main').innerHTML=box('Gangs','<div class="msg"><h2>No gangs yet</h2><p>Gangs show up here once they have joined this campaign on Munda Manager.</p></div>');return}
@@ -267,13 +327,16 @@ function gangs(c,r){
   <div class="scroll"><table class="stand"><thead><tr>${cols.map(([i,l])=>`<th scope="col"${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="s-${i}" data-k="${i}" title="Sort by ${l.toLowerCase()}">${short[i]||l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(g=>`<tr><td><a href="${MM}/gang/${encodeURIComponent(g.id)}" ${ext}><span class="chip" style="background:${g.colour}"></span>${esc(g.name)}</a><small>${esc(g.type)}, ${esc(g.player)}</small><small>${esc(zone(g.player))}</small></td>${cols.slice(1).map(([i,l])=>`<td data-l="${l}">${num(g[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <p class="note">Choose a gang to open its Munda Manager page.${r.capped?' Games, wins, losses and draws count the latest 100 logged battles.':''}</p>`);
 }
-// ---- Gangers: every fighter in the campaign, from the collected rosters
+// ---- Gangers: every fighter in the campaign, one gang at a time
 const RANK=['Leader','Champion','Ganger','Prospect','Juve','Brute','Pet','Crew'];
 const STATE={killed:'Dead',retired:'Retired',enslaved:'Enslaved',captured:'Captured',recovery:'In recovery',starved:'Starved'};
-const fcols=[['name','Ganger'],['rank','Type','w'],['state','Status','w'],['cost','Rating'],['xp','XP'],['kills','Kills']];
+const fcols=[['name','Ganger'],['rank','Type','w'],['state','Status','w'],['cost','Rating'],['xp','XP'],['kills','OoA']];
 let fsort={k:'cost',d:-1},only='';
 const fighters=g=>(stats.gangs[g.id]?.fighters||[]).map(f=>({...f,rank:RANK.find(x=>f.subtypes.includes(x))||(f.vehicle?'Vehicle':f.subtypes[0]||''),state:f.is.map(x=>STATE[x]||x).join(', '),gone:f.is.some(x=>x==='killed'||x==='retired')}));
-const loading={};
+const loading={};let pulling=false;
+async function pull(r){ // every roster in one campaign, only when asked, and never past the request limit
+  pulling=true;draw();for(const g of r.gangs){await roster(g.id);if($('gf')) draw()}pulling=false;if(shown) draw();
+}
 function gangers(c,r){
   if(!r?.gangs.length){$('main').innerHTML=box('Gangers','<div class="msg"><h2>No gangers yet</h2><p>Rosters show up here once gangs have joined this campaign on Munda Manager.</p></div>');return}
   const gs=[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)), g=gs.find(g=>g.id===only)||gs[0]; only=g.id;
@@ -282,8 +345,9 @@ function gangers(c,r){
   const val=f=>k==='rank'?(RANK.indexOf(f.rank)+99)%99:f[k];
   const rows=all.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='number'?x-y:!x-!y||x.localeCompare(y))*d||b.cost-a.cost||a.name.localeCompare(b.name)});
   const table=`<div class="scroll"><table class="fight"><thead><tr>${fcols.map(([i,l,w])=>`<th scope="col"${w?' class="w"':''}${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="f-${i}" data-f="${i}" title="Sort by ${l==='XP'?l:l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(f=>`<tr${f.gone?' class="gone"':''}><td><b>${esc(f.name||'Unnamed')}</b><small>${esc(f.type)}</small>${f.state?`<small class="nar">${esc(f.state)}</small>`:''}</td><td class="w">${esc(f.rank)}</td><td class="w">${esc(f.state)}</td><td>${num(f.cost)}</td><td>${num(f.xp)}</td><td>${num(f.kills)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note">Roster from ${esc(new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}.</p>`;
-  $('main').innerHTML=box('Gangers',`<div class="pick on"><label for="gf">Gang</label><select id="gf">${gs.map(x=>`<option value="${esc(x.id)}"${x===g?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  <p class="note">Roster from ${esc(new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}. OoA is how many enemies this ganger has taken out of action.</p>`;
+  const t=toll(r), left=gs.filter(g=>age(stats.gangs[g.id])>=keep()).length;
+  $('main').innerHTML=box('Gangers',`<div class="tally"><div><span>Out of actions</span><b>${num(t.ooa)}</b></div><div><span>Deaths</span><b>${num(t.dead)}</b></div><p>Campaign totals from ${t.n} of ${count(gs.length,'roster')}${t.at?`, the oldest from ${esc(new Date(t.at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}`:''}.${left||pulling?`<br><button class="all" type="button" id="all"${pulling?' disabled':''}>${pulling?`Updating rosters, ${left} left`:`Update all rosters${left>9?' (takes about a minute)':''}`}</button>`:''}</p></div><div class="pick on"><label for="gf">Gang</label><select id="gf">${gs.map(x=>`<option value="${esc(x.id)}"${x===g?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   ${rows.length?table:`<div class="msg" role="status">${loading[g.id]?'Loading roster…':at?'This gang has no gangers yet.':'This roster could not be loaded. Try again later.'}</div>`}`);
 }
 const zone=p=>Object.entries(site.players||{}).find(([k])=>k.toLowerCase()===p.toLowerCase())?.[1].timezone||'Timezone not set';
@@ -293,20 +357,41 @@ const zone=p=>Object.entries(site.players||{}).find(([k])=>k.toLowerCase()===p.t
 // "ends" on a campaign can move any one end date, e.g. {"Cycle 2":"2027-02-05"}, and later cycles follow on.
 // Dates without a time mean midnight in the arbitrator's UTC-5, so every player sees the same deadline.
 const stamp=d=>Date.parse(/^\d{4}-\d\d-\d\d$/.test(d)?d+'T00:00:00-05:00':d);
+// "now" on a campaign, e.g. {"phase":"Downtime","ends":"2027-01-03"}, picks one up part-way: everything before that phase is complete.
 function phases(c){
-  let t=stamp(c.start||'');if(isNaN(t))return null;
-  const {cycles,cycleDays,downtimeAfter,downtimeDays}=site.schedule,out=[];
-  const add=(name,n,days)=>{const e=stamp(c.ends?.[name]||''),end=isNaN(e)?t+days*864e5:e;out.push({name,n,from:t,to:end});t=end};
-  for(let n=1;n<=cycles;n++){add('Cycle '+n,n,cycleDays);if(n===downtimeAfter)add('Downtime',0,downtimeDays)}
-  return out;
+  let t=stamp(c.now?.ends||c.start||'');if(isNaN(t))return null;
+  const {cycles,cycleDays,downtimeAfter,downtimeDays}=site.schedule,all=[],past=-8e15;
+  for(let n=1;n<=cycles;n++){all.push(['Cycle '+n,n,cycleDays]);if(n===downtimeAfter)all.push(['Downtime',0,downtimeDays])}
+  const at=c.now?all.findIndex(x=>x[0]===c.now.phase):-1;
+  return all.map(([name,n,days],i)=>{
+    if(i<at) return {name,n,from:past,to:past};
+    if(i===at) return {name,n,from:past,to:t};
+    const e=stamp(c.ends?.[name]||''),from=t;t=isNaN(e)?t+days*864e5:e;return {name,n,from,to:t}});
+}
+const listsEnd=c=>stamp(c.listsDue||'')+(/T/.test(c.listsDue)?0:864e5); // a plain date runs to the end of that day
+const dated=t=>new Date(t).toLocaleDateString('en-US',{timeZone:'Etc/GMT+5',month:'short',day:'numeric'});
+const status=c=>{const p=phases(c),t=Date.now();return !p||t<p[0].from?'Pre-Campaign':p.find(x=>t<x.to)?.name||'Complete'};
+function next(c){ // one line under the status
+  const p=phases(c),t=Date.now();if(!p)return 'Start date not set';
+  if(t<listsEnd(c))return `Gang lists due ${dated(listsEnd(c)-6e4)}, Cycle 1 starts ${dated(p[0].from)}`;
+  if(t<p[0].from)return `Cycle 1 starts ${dated(p[0].from)}`;
+  const i=p.findIndex(x=>t<x.to);return i<0?`Finished ${dated(p.at(-1).to)}`:p[i+1]?`${p[i+1].name} starts ${dated(p[i].to)}`:`Campaign ends ${dated(p[i].to)}`;
+}
+function schedule(c,r){
+  const p=phases(c),t=Date.now(),due=listsEnd(c),ev=bks(c).flatMap(b=>b.sections).find(x=>x.slug==='schedule')?.blocks.find(b=>b.table)?.table.rows||[];
+  if(!p){$('main').innerHTML=box('Schedule','<div class="msg"><h2>No dates yet</h2><p>The schedule shows up here once this campaign has a start date.</p></div>');return}
+  const row=(name,note,a,b,st)=>`<tr class="${st==='Now'?'on':st==='Complete'?'was':''}"><td>${esc(name)}${note?`<small>${rich(note)}</small>`:''}</td><td>${a}</td><td>${b}</td><td><span class="st ${st}">${st}</span></td></tr>`;
+  $('main').innerHTML=box('Schedule',`<div class="tally" style="grid-template-columns:minmax(0,1fr)"><div>${prog(c)}<b>${esc(status(c))}</b><span>${esc(next(c))}</span></div></div>
+  <table class="held plan"><thead><tr><th scope="col">Phase</th><th scope="col">Starts</th><th scope="col">Ends</th><th scope="col">Status</th></tr></thead><tbody>${isNaN(due)?'':row('List Submission','','',dated(due-6e4),t<due?'Now':'Complete')}${p.map(x=>{const e=ev.find(w=>plain(w[0])===x.name);return row(x.name,e?`Event: ${plain(e[1])}`:'',x.from<0?'':dated(x.from),x.to<0?'':dated(x.to),t>=x.to?'Complete':t>=x.from?'Now':'Upcoming')}).join('')}</tbody></table>
+  <p class="note">Each phase ends as the next one starts, at midnight UTC-5.${isNaN(due)?'':' Gang lists can come in until the end of their due date.'}</p>`);
 }
 const span=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return `${d?d+'d ':''}${d||h?h+'h ':''}${m%60}m`};
 function clock(c){
-  const p=phases(c),t=Date.now(),due=stamp(c.listsDue||'')+(/T/.test(c.listsDue)?0:864e5); // a plain date runs to the end of that day
+  const p=phases(c),t=Date.now(),due=listsEnd(c);
   if(t<due) return `Lists due - ${span(due-t)}`;
   if(!p){const r=read(c);return `Cycle ${r&&cycleNow(c,r)||1} - start date not set`}
   if(t<p[0].from)return `Cycle 1 - starts in ${span(p[0].from-t)}`;
-  const x=p.find(x=>t<x.to);return x?`${x.name} - ${span(x.to-t)}`:'Campaign finished';
+  const x=p.find(x=>t<x.to);return x?`${x.name} - ${span(x.to-t)}`:'Complete';
 }
 // Cycle to highlight: from the clock, or the latest reported one until a start date is set. 0 = none.
 function cycleNow(c,r){
@@ -346,14 +431,39 @@ function territories(c,r){
     return `<tr><td>${esc(t.name)}</td><td${own.length?'':' class="free"'}>${own.length?esc(list(own)):'Unclaimed'}</td><td><span class="st ${st}">${st}</span></td></tr>`}).join('')}</tbody></table>`);
 }
 // ---- Rules pages. All text lives in rules.json; **bold** is the only markup.
-const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+// Keywords (the "keywords" list in rules.json) are underlined the first time they appear in each rule.
+let words_=[],kwRe=null,seen=new Set();
+const setWords=l=>{words_=l||[];const m=words_.flatMap((k,i)=>k.match.map(w=>[w,i])).sort((a,b)=>b[0].length-a[0].length);kwRe=m.length?new RegExp('\\b('+m.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g'):null;setWords.of=new Map(m)};
+// Markup in rules.json: **bold**, and [[Button]] or [[icon:Button]] for something to press on Munda Manager.
+const GLYPH={edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',swords:'M4 4l12 12M20 4L8 16M5 14l5 5M19 14l-5 5M4 20l3-3M20 20l-3-3',book:'M6 4h12v16H8a2 2 0 0 1-2-2zM6 17h12M12 7v5M10 9h4',dots:'M12 5v.01M12 12v.01M12 19v.01'};
+const press=t=>{const m=/^(\w+):(.+)$/.exec(t),g=m&&GLYPH[m[1]];return `<span class="ui">${g?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${g}"/></svg>`:''}${esc(g?m[2]:t)}</span>`};
+// "screens" in rules.json: simple drawings of Munda Manager's menus. "n" is the step number shown beside a row or button.
+GLYPH.trash='M5 7h14M10 4h4M7 7l1 13h8l1-13';
+const pin=n=>n?`<i class="pin">${n}</i>`:'';
+const btn=t=>{const [l,k,n]=t.split('|');return `<span class="b ${k||''}">${esc(l)}${pin(n)}</span>`};
+const gly=t=>{const [g,k,n]=t.split('|');return `<span class="g ${g} ${k||''}"><svg viewBox="0 0 24 24"><path d="${GLYPH[g]}"/></svg>${pin(n)}</span>`};
+const radio=(a,on)=>a.map((x,i)=>`<span class="o${i===on?' on':''}">${esc(x)}</span>`).join('');
+function mrow(o){
+  const end=(o.t?(([l,k])=>`<span class="t ${k||''}">${esc(l)}</span>`)(o.t.split('|')):'')+(o.i||[]).map(gly).join('')+(o.b&&(o.h||o.l||o.pair)?o.b.map(btn).join(''):'');
+  const two=(a,s)=>`<span class="w">${esc(a)}${s?`<small>${esc(s)}</small>`:''}</span>`;
+  const x=o.h?`<b class="w">${esc(o.h)}</b>${end}`:o.l?two(o.l,o.s)+end:o.c?two(o.c,o.s)+end+'<span class="cnt"><i>−</i>0<i>+</i></span>':o.tick?`<span class="k${o.on?' on':''}"></span>${two(o.tick,o.s)}`:
+    o.radio?radio(o.radio,o.on):o.pair?o.pair.map(([a,v])=>`<span class="w fld"><small>${esc(a)}</small><span class="v">${esc(v)}</span></span>`).join('')+end:o.b?o.b.map(btn).join(''):
+    `<span class="w fld">${o.f?`<small>${esc(o.f)}</small>`:''}<span class="v sel">${esc(o.v)}</span>${o.open?`<span class="list">${o.open.map((l,i)=>`<span${i?'':' class="on"'}>${esc(l)}</span>`).join('')}</span>`:''}</span>`;
+  return `<div class="r ${o.h?'h':''} ${o.l||o.c?'line':''} ${o.b&&!o.h&&!o.l&&!o.pair?'btns':''} ${o.wide?'wide':''} ${o.off?'off':''}">${x}${pin(o.n)}</div>`;
+}
+const screen=s=>`<figure class="scr"><figcaption>${esc(s.title)}</figcaption><div aria-hidden="true">${s.rows.map(mrow).join('')}</div></figure>`;
+const prose=t=>{let x=t;if(kwRe) x=x.replace(kwRe,w=>{const i=setWords.of.get(w);if(seen.has(i))return w;seen.add(i);return `\u0001${i}\u0002${w}\u0003`});
+  return esc(x).replace(/\u0001(\d+)\u0002/g,'<button type="button" class="kw" data-kw="$1" aria-expanded="false">').replace(/\u0003/g,'</button>')};
+const rich=t=>String(t).split(/(\[\[.+?\]\])/).map((x,i)=>i%2?press(x.slice(2,-2)):prose(x)).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const sub=a=>a?'<ol>'+a.map(i=>`<li>${rich(i.t)}${sub(i.sub)}</li>`).join('')+'</ol>':'';
-const block=(b,i)=>b.h?`<h3>${esc(b.h)}</h3>`:b.lore?`<p class="lore" data-u="${i}">${rich(b.lore)}</p>`:b.note?`<p class="aside" data-u="${i}">${rich(b.note)}</p>`:b.p?`<p data-u="${i}">${rich(b.p)}</p>`:
-  b.ol?'<ol class="rules">'+b.ol.map((o,j)=>`<li data-u="${i}-${j}"><div>${rich(o.t)}${sub(o.sub)}</div></li>`).join('')+'</ol>':
-  b.table?`<table><thead><tr>${b.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((w,j)=>`<tr data-u="${i}-${j}">${w.map((x,k)=>`<td data-l="${esc(b.table.head[k])}">${rich(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
+const fresh=f=>{seen=new Set();return f()};
+const block=(b,i)=>b.screens?`<div class="scrs" data-u="${i}">${b.screens.map(screen).join('')}</div>`:b.h?`<h3>${esc(b.h)}</h3>`:b.links?`<div class="links">${b.links.map(l=>`<a href="${esc(web(l.u))}" ${ext}>${esc(l.t)}<small>${esc(l.n)}</small></a>`).join('')}</div>`:
+  b.ol?'<ol class="rules">'+b.ol.map((o,j)=>fresh(()=>`<li data-u="${i}-${j}"><div>${rich(o.t)}${sub(o.sub)}</div></li>`)).join('')+'</ol>':
+  b.table?`<table${b.table.tight?' class="tight"':''}><thead><tr>${b.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((w,j)=>fresh(()=>`<tr data-u="${i}-${j}">${w.map((x,k)=>`<td data-l="${esc(b.table.head[k])}">${rich(x)}</td>`).join('')}</tr>`)).join('')}</tbody></table>`:
+  fresh(()=>b.lore?`<p class="lore" data-u="${i}">${rich(b.lore)}</p>`:b.warn?`<p class="aside warn" data-u="${i}"><b>Careful</b>${rich(b.warn)}</p>`:`<p${b.note?' class="aside"':''} data-u="${i}">${rich(b.note||b.p||'')}</p>`);
 // ---- Rules search. One result per rule, paragraph or table row; every word typed must match.
 const RAW='https://www.necroraw.com.ru/search/?q=';
-const plain=t=>String(t).replace(/\*\*/g,''), fold=t=>t.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+const plain=t=>String(t).replace(/\*\*/g,'').replace(/\[\[(?:(?:edit|swords|book|dots):)?(.+?)\]\]/g,'$1'), fold=t=>t.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
 const flat=(a,o=[])=>{for(const i of a||[]){o.push(plain(i.t));flat(i.sub,o)}return o};
 function units(sec){
   const out=[];let head='';
@@ -361,7 +471,9 @@ function units(sec){
     if(b.h) head=b.h;
     else if(b.ol) b.ol.forEach((o,j)=>out.push({u:i+'-'+j,head,no:j+1,lines:[plain(o.t),...flat(o.sub)]}));
     else if(b.table) b.table.rows.forEach((w,j)=>out.push({u:i+'-'+j,head,lines:[w[0],...w.slice(1).map((x,k)=>x&&`${b.table.head[k+1]}: ${x}`).filter(Boolean)]}));
-    else out.push({u:''+i,head,lines:[plain(b.p||b.note||b.lore||'')]});
+    else if(b.screens) b.screens.forEach(s=>out.push({u:''+i,head:s.title,lines:[s.title,...s.rows.filter(o=>o.c||o.tick&&o.s).map(o=>`${o.c||o.tick}: ${o.s}`)]}));
+    else if(b.links) b.links.forEach(l=>out.push({u:'',head,lines:[l.t]}));
+    else out.push({u:''+i,head,lines:[plain(b.p||b.note||b.warn||b.lore||'')]});
   });
   return out;
 }
@@ -379,13 +491,13 @@ function search(q,scope){ // scope: {bks} or one section {bk,sec}
     const hits=units(x).filter(u=>{const t=u.head+' '+u.lines.join(' ');return ws.some(w=>has(t,w))&&ws.every(w=>has(t,w)||has(x.title,w))});
     if(!hits.length&&!titled) return '';
     n+=hits.length||1;
-    const to=`#${b.slug}-${x.slug}`, where=scope.bks?.length>1?`${esc(b.label)}: `:'';
+    const to=`#${scope.pre||''}${b.slug}-${x.slug}`, where=scope.bks?.length>1?`${esc(b.label)}: `:'';
     return (scope.sec?'':`<h3><a href="${to}">${where}${glow(x.title,ws)}</a></h3>`)+hits.map(u=>{
       const more=u.lines.slice(1).filter(l=>ws.some(w=>has(l,w)));
       return `<a class="hit" href="${to}" data-go="${u.u}">${u.head||u.no?`<small>${[esc(u.head),u.no?'Rule '+u.no:''].filter(Boolean).join(', ')}</small>`:''}${[u.lines[0],...more].map(l=>`<span>${glow(l,ws)}</span>`).join('')}</a>`}).join('');
   }).join('');
   return (n?`<p class="count">${count(n,'result')}</p>`:'')+html+
-    (scope.sec?`<a class="wider" href="#${scope.bk.slug}" data-wide="${scope.bk.slug}">Search all of ${esc(scope.bk.label)}</a>`:'')+
+    (scope.sec?`<a class="wider" href="#${scope.pre}${scope.bk.slug}" data-wide="${scope.pre}${scope.bk.slug}">Search all of ${esc(scope.bk.label)}</a>`:'')+
     `<p class="raw">Not here? Check <a href="${RAW+encodeURIComponent(q)}" target="_blank" rel="noopener">RAW</a>, then check with the Arbitrator if unsure.</p>`;
 }
 const asked={};let scope=null,goTo='';
@@ -400,45 +512,89 @@ function land(){ // open a result at its rule
   const e=goTo&&document.querySelector(`[data-u="${goTo}"]`);goTo='';
   if(e){e.classList.add('here');e.scrollIntoView({block:'center'})} else scrollTo(0,0);
 }
-function book(bk,x){
-  const all=bk.sections, at=all.indexOf(x), go=(y,t)=>y?`<a class="btn" href="#${bk.slug}-${y.slug}">${t(esc(y.title))}</a>`:'';
-  $('main').innerHTML=!x?box(bk.label,finder(bk.slug,'Search '+bk.label,{bks:[bk]},'<nav class="toc" aria-label="Sections">'+all.map(y=>`<a href="#${bk.slug}-${y.slug}">${esc(y.title)}</a>`).join('')+'</nav>')):
-    box(x.title,`<div class="pick"><label for="jump">Go to</label><select id="jump">${all.map(y=>`<option value="${bk.slug}-${y.slug}"${y===x?' selected':''}>${esc(y.title)}</option>`).join('')}</select></div>`+
-    finder(bk.slug+'-'+x.slug,'Search '+x.title,{bk,sec:x},`<div class="read">${x.blocks.map(block).join('')}</div>`))+
+function book(bk,x,pre){
+  const all=bk.sections, at=all.indexOf(x), base=pre+bk.slug, go=(y,t)=>y?`<a class="btn" href="#${base}-${y.slug}">${t(esc(y.title))}</a>`:'';
+  $('main').innerHTML=!x?box(bk.label,finder(base,'Search '+bk.label,{bks:[bk],pre},'<nav class="toc" aria-label="Sections">'+all.map(y=>`<a href="#${base}-${y.slug}">${esc(y.title)}</a>`).join('')+'</nav>')):
+    box(x.title,`<div class="pick"><label for="jump">Go to</label><select id="jump">${all.map(y=>`<option value="${base}-${y.slug}"${y===x?' selected':''}>${esc(y.title)}</option>`).join('')}</select></div>`+
+    finder(base+'-'+x.slug,'Search '+x.title,{bk,sec:x,pre},`<div class="read">${x.blocks.map(block).join('')}</div>`))+
     `<div class="turn">${go(all[at-1],t=>'« '+t)}${go(all[at+1],t=>t+' »')}</div>`;
 }
-const views={gangs,gangers,battles,territories};
-function side(c,r,h,bk){
+// ---- Keyword card: hover, tap or press a keyword to see every other place it comes up.
+let kwAt=null,kwT=0,kwPin=false,where_={};
+function mentions(i){
+  const k=words_[i], re=new RegExp('\\b('+k.match.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b'), out=[];
+  const home=where_.c&&bks(where_.c).length?where_.c:site.campaigns.find(c=>bks(c).length), shared=books.filter(b=>site.shared?.some(m=>m.book===b.slug));
+  for(const [b,pre] of [...(home?bks(home).map(b=>[b,home.slug+'-']):[]),...shared.map(b=>[b,''])]) for(const x of b.sections) for(const u of units(x)){
+    if(x===where_.sec&&u.u===kwAt?.closest('[data-u]')?.dataset.u) continue;
+    const l=u.lines.find(l=>re.test(l)); if(l) out.push({to:`#${pre}${b.slug}-${x.slug}`,u:u.u,at:`${b.label}: ${x.title}${u.no?`, rule ${u.no}`:''}`,l,re});
+  }
+  return out;
+}
+const clip=(l,re)=>{const m=re.exec(l),a=Math.max(0,m.index-50),b=Math.min(l.length,m.index+m[0].length+70);return (a?'…':'')+esc(l.slice(a,m.index))+`<mark>${esc(m[0])}</mark>`+esc(l.slice(m.index+m[0].length,b))+(b<l.length?'…':'')};
+function kwOpen(e){
+  if(kwAt===e&&!$('kwp').hidden) return;
+  kwShut();kwAt=e;const k=words_[e.dataset.kw],m=mentions(+e.dataset.kw),p=$('kwp');
+  p.innerHTML=`<h3>${esc(k.term)}</h3><p>${esc(k.kind)}. ${m.length?`Also comes up in ${count(m.length,'place')}:`:'Not mentioned anywhere else on this site.'}</p>${m.map(x=>`<a class="hit" href="${x.to}" data-go="${x.u}"><em>${esc(x.at)}</em>${clip(x.l,x.re)}</a>`).join('')}<a class="rawk" href="${RAW+encodeURIComponent(k.term)}" ${ext}>Look up in RAW</a>`;
+  p.hidden=false;p.scrollTop=0;e.setAttribute('aria-expanded','true');
+  const b=e.getClientRects()[0],w=p.offsetWidth,h=p.offsetHeight,up=b.bottom+h+12>innerHeight&&b.top-h-8>60;
+  p.style.left=Math.max(12,Math.min(b.left,document.documentElement.clientWidth-w-12))+scrollX+'px';p.style.top=(up?b.top-h-6:b.bottom+6)+scrollY+'px';
+}
+function kwShut(){clearTimeout(kwT);kwPin=false;$('kwp').hidden=true;kwAt?.setAttribute('aria-expanded','false');kwAt=null}
+const later=(f,ms)=>{clearTimeout(kwT);kwT=setTimeout(f,ms)};
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const k=e.target.closest?.('.kw');
+  if(k){if(!kwPin) later(()=>kwOpen(k),140)}else if(e.target.closest?.('#kwp')) clearTimeout(kwT);else if(kwAt&&!kwPin) later(kwShut,260);else if(!kwAt) clearTimeout(kwT)});
+document.addEventListener('click',e=>{const k=e.target.closest('.kw');
+  if(k){const again=kwAt===k&&kwPin;if(again) kwShut();else{kwOpen(k);kwPin=true}}else if(!e.target.closest('#kwp')) kwShut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&kwAt){const k=kwAt;kwShut();k.focus()}});
+const views={gangs,gangers,battles,territories,schedule};
+function side(c,r,h,bk,pre){
   const cur=x=>h===x?' aria-current="page"':'';
-  $('side').innerHTML='<nav aria-label="Site"><ul class="tree"><li'+tint()+'><a href="#campaigns"'+(c||bk?'':' aria-current="page"')+'>All campaigns</a><ul>'+(site.shared||[]).map(m=>`<li><a ${bk&&m.book===bk.slug?'href="#campaigns" aria-expanded="true"':link(null,m)}${m.book?cur(m.book):''}>${esc(m.label)}</a>${bk&&m.book===bk.slug?'<ul>'+bk.sections.map(x=>`<li><a href="#${bk.slug}-${x.slug}"${cur(bk.slug+'-'+x.slug)}>${esc(x.title)}</a></li>`).join('')+'</ul>':''}</li>`).join('')+'</ul></li>'+site.campaigns.map(x=>`<li${tint(x)}><a href="#${esc(x.slug)}"${cur(x.slug)}>${esc(read(x)?.name||x.name)}</a>${x===c?'<ul>'+menu(x).map(m=>`<li><a ${link(x,m)}${m.view?cur(x.slug+'-'+m.view):''}>${esc(m.label)}</a></li>`).join('')+'</ul>':''}</li>`).join('')+'</ul></nav>';
+  const secs=(m,p)=>bk&&m.book===bk.slug&&p===pre?'<ul>'+bk.sections.map(x=>`<li><a href="#${p}${bk.slug}-${x.slug}"${cur(p+bk.slug+'-'+x.slug)}>${esc(x.title)}</a></li>`).join('')+'</ul>':'';
+  const item=(x,m,p,up)=>{const s=secs(m,p);return `<li><a ${s?`href="#${up}" aria-expanded="true"`:link(x,m)}${m.book?cur(p+m.book):m.view?cur(p+m.view):''}>${esc(m.label)}</a>${s}</li>`};
+  $('side').innerHTML='<nav aria-label="Site"><ul class="tree"><li'+tint()+'><a href="#campaigns"'+(c||bk||h==='welcome'?'':' aria-current="page"')+'>All campaigns</a><ul>'+(site.welcome?`<li><a href="#welcome"${cur('welcome')}>Welcome</a></li>`:'')+(site.shared||[]).map(m=>item(null,m,'','campaigns')).join('')+'</ul></li>'+
+    site.campaigns.map(x=>`<li${tint(x)}><a href="#${esc(x.slug)}"${cur(x.slug)}>${esc(read(x)?.name||x.name)}</a>${x===c?'<ul>'+menu(x).map(m=>item(x,m,x.slug+'-',x.slug)).join('')+'</ul>':''}</li>`).join('')+'</ul></nav>';
 }
 let shown;
-setInterval(()=>{if(shown) $('clock').textContent=clock(shown)},1e4); // display only, no requests
+const state=()=>{$('state').innerHTML=site.campaigns.map(c=>`<li${tint(c)}><a href="#${esc(c.slug)}">${esc(c.short||c.name)} <b>${esc(status(c))}</b></a></li>`).join('');document.documentElement.style.setProperty('--state',$('state').offsetHeight+8+'px')};
+let tick='';const beat=()=>site.campaigns.map(c=>status(c)+signup(c)).join(); // redraw when a phase or the sign-up window ends
+setInterval(()=>{if(!site) return;if(shown) $('clock').textContent=clock(shown);const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only, no requests
 function draw(){
-  const h=location.hash.slice(1), at=site.campaigns.flatMap(c=>[{c},...menu(c).filter(m=>views[m.view]).map(m=>({c,m}))]).find(x=>h===x.c.slug+(x.m?'-'+x.m.view:''));
-  const bk=books.find(b=>h===b.slug||h.startsWith(b.slug+'-')), sec=bk?.sections.find(x=>h===bk.slug+'-'+x.slug);
-  const c=at?.c, m=at?.m, r=c&&read(c), name=c&&(r?.name||c.name);
-  document.documentElement.style.setProperty('--c',c?.colour||site.colour);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content',c?.colour||site.colour);
-  $('title').textContent=name||bk?.label||'Necromunda campaigns';
-  $('crumbs').innerHTML=c?`<a${tint()} href="#campaigns">All campaigns</a> » ${m?`<a href="#${esc(c.slug)}">${esc(name)}</a> » ${esc(m.label)}`:esc(name)}`:bk?`<a href="#campaigns">All campaigns</a> » ${sec?`<a href="#${bk.slug}">${esc(bk.label)}</a> » ${esc(sec.title)}`:esc(bk.label)}`:'All campaigns';
+  let h=location.hash.slice(1);
+  const lost=books.find(b=>!site.shared?.some(m=>m.book===b.slug)&&(h===b.slug||h.startsWith(b.slug+'-'))); // links from before the rules moved into campaigns
+  if(lost){const c=site.campaigns.find(c=>bks(c).includes(lost));if(c){location.replace('#'+c.slug+'-'+h);return}}
+  const c=site.campaigns.find(c=>h===c.slug||h.startsWith(c.slug+'-')), pre=c?c.slug+'-':'', rest=c?h.slice(pre.length):h;
+  const m=c&&menu(c).find(m=>m.view&&views[m.view]&&m.view===rest);
+  const bk=(c?bks(c):books.filter(b=>site.shared?.some(m=>m.book===b.slug))).find(b=>rest===b.slug||rest.startsWith(b.slug+'-')), sec=bk?.sections.find(x=>rest===bk.slug+'-'+x.slug);
+  const r=c&&read(c), name=c&&(r?.name||c.name), wel=h==='welcome'&&site.welcome, hue=c?.colour||site.colour, T=site.title||'TTS Underhive Campaigns';
+  document.documentElement.style.setProperty('--c',hue);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',hue);
+  $('title').textContent=name||bk?.label||(wel?'Welcome':T);
+  document.title=[sec?.title||m?.label||(c&&bk?.label),name||bk?.label||(wel?'Welcome':''),T].filter(Boolean).join(' | ');
+  const trail=[[`<a${tint()} href="#campaigns">All campaigns</a>`,'All campaigns']];
+  if(c) trail.push([`<a href="#${esc(c.slug)}">${esc(name)}</a>`,esc(name)]);
+  if(m) trail.push(['',esc(m.label)]);
+  if(bk) trail.push([`<a href="#${pre}${bk.slug}">${esc(bk.label)}</a>`,esc(bk.label)]);
+  if(sec) trail.push(['',esc(sec.title)]); if(wel) trail.push(['','Welcome']);
+  $('crumbs').innerHTML=trail.map((x,i)=>i<trail.length-1?x[0]:x[1]).join(' » ');
   const f=(c?[r]:site.campaigns.map(read)).filter(Boolean).map(x=>x.fetched).sort()[0];
-  $('when').textContent=f&&!bk?' | Stats updated '+new Date(f).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
-  $('clock').hidden=!c; if(c) $('clock').textContent=clock(c);
+  $('when').textContent=f&&!bk&&!wel?' | Stats updated '+new Date(f).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
+  const front=!c&&!bk&&!wel; $('clock').hidden=!c; if(c) $('clock').textContent=clock(c); $('state').hidden=!front; if(front) state();
   const typing=document.activeElement?.id==='q'?[$('q').selectionStart,$('q').selectionEnd]:null;
-  side(c,r,h,bk); bk?book(bk,sec):c?(m?views[m.view](c,r):hub(c,r)):home(); shown=c;
+  kwShut();where_={c,sec};shown=c;
+  side(c,r,h,bk,pre); bk?book(bk,sec,pre):c?(m?views[m.view](c,r):hub(c,r)):wel?welcome():home();
   find(); if(typing&&$('q')){$('q').focus({preventScroll:true});$('q').setSelectionRange(...typing)}
 }
+$('main').addEventListener('click',e=>{if(e.target.id==='all'&&shown) pull(read(shown))});
 $('main').addEventListener('click',e=>{const k=e.target.dataset?.f;if(!k)return;fsort={k,d:fsort.k===k?-fsort.d:['name','gang','rank','state'].includes(k)?1:-1};draw();$('f-'+k)?.focus()});
 $('main').addEventListener('click',e=>{const k=e.target.dataset?.k;if(!k)return;sort={k,d:sort.k===k?-sort.d:k==='name'?1:-1};draw();$('s-'+k)?.focus()});
 $('main').addEventListener('input',e=>{if(e.target.id==='q'){asked[scope.key]=e.target.value;find()}});
 $('main').addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter') e.target.blur()});
-$('main').addEventListener('click',e=>{
+for(const box of [$('main'),$('kwp')]) box.addEventListener('click',e=>{
   const hit=e.target.closest('[data-go]'),wide=e.target.closest('[data-wide]');
   if(wide) asked[wide.dataset.wide]=asked[scope.key];
   if(!hit) return;
   goTo=hit.dataset.go;asked[hit.hash.slice(1)]='';
-  if(hit.hash===location.hash){e.preventDefault();draw();land()}
+  kwShut();if(hit.hash===location.hash){e.preventDefault();draw();land()}
 });
 $('main').addEventListener('change',e=>{if(e.target.id==='by'){const k=e.target.value;sort={k,d:k==='name'?1:-1};draw();$('by').focus()}
   if(e.target.id==='gf'){only=e.target.value;draw();$('gf').focus()}
@@ -449,7 +605,7 @@ const menuOpen=on=>{if(on)document.documentElement.style.setProperty('--under',$
 $('open').addEventListener('click',()=>menuOpen(!document.documentElement.classList.contains('menu-open')));
 $('side').addEventListener('click',e=>{if(e.target.closest('a')&&!e.target.closest('[aria-expanded]')) menuOpen(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape') menuOpen(false)});
-matchMedia('(max-width:640px)').addEventListener('change',()=>menuOpen(false));
+matchMedia('(max-width:640px)').addEventListener('change',()=>{menuOpen(false);if(site) state()});
 addEventListener('hashchange',()=>{if(site){draw();land()}});
 const text=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(f);return r.text()});
 // ---- New versions of the site itself. Each release carries a higher number in <meta name="version"> and in sw.js.
@@ -477,10 +633,11 @@ async function updateSite(){
   try{
     updateSite();
     site=JSON.parse(await text('site.json'));
-    books=await text('rules.json').then(t=>JSON.parse(t).books).catch(()=>[]);
+    books=await text('rules.json').then(t=>{const j=JSON.parse(t);setWords(j.keywords);return j.books}).catch(()=>[]);
     stats=JSON.parse(await text('data.json'));try{localStorage.removeItem('stats')}catch{}
-    draw();
+    draw();land();
     await Promise.all(site.campaigns.map(refresh));
+    for(const c of site.campaigns) for(const g of read(c)?.gangs||[]){const k=kept('mmg-'+g.id);if(k&&age(k)<=age(stats.gangs[g.id])) stats.gangs[g.id]=k} // rosters already on this device
     draw();
   }catch(e){console.error(e);$('main').innerHTML=box('Campaigns','<div class="msg"><h2>The campaigns did not load</h2><p>Reload the page to try again.</p></div>')}
 })();

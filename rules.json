@@ -596,8 +596,28 @@
        ]
       }
      ]
+    },
+    {
+     "slug": "circumstances",
+     "title": "Player Circumstances",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "If a circumstance arises for a player such that they are no longer able to participate, their gang may leave the Campaign at any time. They may not rejoin this campaign.",
+         "sub": [
+          {
+           "t": "The gang may be set aside to join another Campaign currently at the same post-cycle as the gang who left, pending approval."
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "note": "Campaign outline and house rules",
+   "icon": "book"
   },
   {
    "slug": "narrative-events",
@@ -770,6 +790,1396 @@
       }
      ]
     }
+   ],
+   "note": "The story, how events work, and what is coming",
+   "icon": "story"
+  },
+  {
+   "slug": "tools-guide",
+   "label": "Tools Guide",
+   "icon": "tools",
+   "sections": [
+    {
+     "slug": "at-a-glance",
+     "title": "At a Glance",
+     "blocks": [
+      {
+       "p": "Mundamanager is where your gang, challenges and battles are recorded. You set up once, then repeat the same loop every cycle."
+      },
+      {
+       "h": "Once, before the campaign"
+      },
+      {
+       "ol": [
+        {
+         "t": "Join the campaign and roll your Gang Tactics."
+        }
+       ]
+      },
+      {
+       "h": "Every cycle"
+      },
+      {
+       "ol": [
+        {
+         "t": "Issue a challenge, or answer one."
+        },
+        {
+         "t": "Set up the battle and pick your crew."
+        },
+        {
+         "t": "Fight, and record XP and injuries."
+        },
+        {
+         "t": "Close out the battle with rewards for both gangs."
+        },
+        {
+         "t": "Do your Post-Cycle once you are finished fighting for the cycle."
+        }
+       ]
+      },
+      {
+       "h": "Where things are"
+      },
+      {
+       "table": {
+        "head": [
+         "To do this",
+         "Go here"
+        ],
+        "rows": [
+         [
+          "See or edit challenges",
+          "Your Gang › [[Campaign]] › the campaign’s link › [[Battles]]"
+         ],
+         [
+          "Return to a live battle",
+          "The campaign’s [[Battles]] tab, or your own Gang’s [[Battles]] tab"
+         ],
+         [
+          "Add Gang Tactics",
+          "Your Gang › [[Battles]]"
+         ],
+         [
+          "Do your Post-Cycle",
+          "Your Gang › [[Campaign]]"
+         ],
+         [
+          "Change your Territory color",
+          "Edit your Gang"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "slug": "getting-started",
+     "title": "Join the Campaign",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Make an account on Mundamanager and create a gang."
+        },
+        {
+         "t": "Send the Arbitrator your username and the gang you want to bring."
+        },
+        {
+         "t": "When the notification appears at the top right of your account, accept it to join."
+        },
+        {
+         "t": "Edit your Gang and set its Gang color. This is the color your territory gets on the Campaign Map."
+        }
+       ]
+      },
+      {
+       "h": "Roll your Gang Tactics"
+      },
+      {
+       "ol": [
+        {
+         "t": "Open your Gang’s [[Battles]] tab and click add tactics."
+        },
+        {
+         "t": "Roll two tactics for your Leader, and one for each champion added at gang creation."
+        }
+       ]
+      },
+      {
+       "warn": "The random checkboxes don’t stay ticked. Accept each roll on its own, then open the add tactic screen again for the next one."
+      }
+     ]
+    },
+    {
+     "slug": "issuing-challenges",
+     "title": "Issue a Challenge",
+     "blocks": [
+      {
+       "p": "At the start of every cycle, the Arbitrator opens a challenge round with one open challenge per gang. You fill in yours."
+      },
+      {
+       "ol": [
+        {
+         "t": "Open the campaign’s [[Battles]] tab and find your gang under Challenges."
+        },
+        {
+         "t": "Click [[edit:Edit]], next to the trashcan."
+        },
+        {
+         "t": "Fill in the form, then hit [[Save Challenge]]. The table below says what goes where."
+        }
+       ]
+      },
+      {
+       "screens": [
+        {
+         "title": "Campaign › Battles",
+         "rows": [
+          {
+           "h": "Challenges",
+           "b": [
+            "Add"
+           ]
+          },
+          {
+           "l": "Rival Gang",
+           "s": "No opponent yet",
+           "t": "Open"
+          },
+          {
+           "l": "Your Gang",
+           "s": "No opponent yet",
+           "t": "Open",
+           "i": [
+            "edit|hot|2",
+            "trash"
+           ]
+          },
+          {
+           "l": "Another Gang",
+           "s": "No opponent yet",
+           "t": "Open"
+          }
+         ]
+        },
+        {
+         "title": "Challenge",
+         "rows": [
+          {
+           "tick": "Battle played",
+           "s": "Leave unticked"
+          },
+          {
+           "f": "Deployment, Objective, Crew",
+           "v": "Arbitrator rolls these",
+           "off": 1
+          },
+          {
+           "f": "Gangs",
+           "v": "Your Gang"
+          },
+          {
+           "radio": [
+            "Attacker",
+            "Defender",
+            "None"
+           ],
+           "on": 0
+          },
+          {
+           "v": "No gang selected",
+           "n": 3
+          },
+          {
+           "radio": [
+            "Attacker",
+            "Defender",
+            "None"
+           ],
+           "on": 1
+          },
+          {
+           "f": "Territory at Stake",
+           "v": "No territory staked",
+           "n": 3
+          },
+          {
+           "b": [
+            "Cancel",
+            "Save Challenge|go"
+           ],
+           "n": 3
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "table": {
+        "head": [
+         "Field",
+         "What to put"
+        ],
+        "rows": [
+         [
+          "Battle played",
+          "Leave it unticked. Ticking it files a finished battle."
+         ],
+         [
+          "No gang selected",
+          "The gang you are challenging."
+         ],
+         [
+          "Attacker / Defender",
+          "Attacker for yourself, Defender for them."
+         ],
+         [
+          "Territory at Stake",
+          "Occupation Phase: an unclaimed Territory. Takeover Phase: one of the Defender’s Territories."
+         ],
+         [
+          "Deployment, Objective, Crew, Side Job",
+          "Leave these. The Arbitrator rolls them."
+         ]
+        ]
+       }
+      },
+      {
+       "p": "If they still haven’t been rolled by your scheduled battle time, roll the Scenario together with both Players present."
+      },
+      {
+       "h": "More than one challenge"
+      },
+      {
+       "p": "Click [[Add]] beside Challenges to issue another in the same cycle. You can only pick yourself as the challenger, and your campaign’s Challenge Rules still apply."
+      }
+     ]
+    },
+    {
+     "slug": "accepting-challenges",
+     "title": "Answer a Challenge",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "You get a notification when someone challenges you. Its link opens the campaign’s [[Battles]] tab."
+        },
+        {
+         "t": "Click [[edit:Edit]] on that challenge."
+        },
+        {
+         "t": "Set Response to challenge to [[Accept]] or [[Decline]], then save."
+        }
+       ]
+      },
+      {
+       "screens": [
+        {
+         "title": "Campaign › Battles",
+         "rows": [
+          {
+           "h": "Challenges",
+           "b": [
+            "Add"
+           ]
+          },
+          {
+           "l": "Rival Gang vs. Your Gang",
+           "s": "Corpse Farm",
+           "t": "Issued|amber",
+           "i": [
+            "edit|hot|2",
+            "trash"
+           ]
+          }
+         ]
+        },
+        {
+         "title": "Challenge",
+         "rows": [
+          {
+           "f": "Response to challenge",
+           "v": "Awaiting response",
+           "open": [
+            "Awaiting response",
+            "Accept",
+            "Decline"
+           ],
+           "n": 3
+          },
+          {
+           "b": [
+            "Cancel",
+            "Save Challenge|go"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "warn": "Change only the response. Leave everything else in the form alone."
+      },
+      {
+       "p": "Once it’s accepted, the Arbitrator rolls the scenario and you can both schedule a time."
+      }
+     ]
+    },
+    {
+     "slug": "starting-a-battle",
+     "title": "Set Up the Battle",
+     "blocks": [
+      {
+       "warn": "Don’t start until the Scenario has been rolled, by the Arbitrator or by both Players at battle time. Whoever starts the battle also has to end it."
+      },
+      {
+       "ol": [
+        {
+         "t": "On the accepted challenge, click [[swords:Start Battle]]."
+        },
+        {
+         "t": "Hit [[Select Crew]] on your gang and pick your crew using the table below."
+        },
+        {
+         "t": "Hit [[Ready]]. The battle begins once both gangs are ready."
+        }
+       ]
+      },
+      {
+       "screens": [
+        {
+         "title": "Campaign › Battles",
+         "rows": [
+          {
+           "l": "Rival Gang vs. Your Gang",
+           "s": "Face Off / Burn Them Out",
+           "t": "Accepted|green",
+           "i": [
+            "swords|hot|1",
+            "edit",
+            "trash"
+           ]
+          }
+         ]
+        },
+        {
+         "title": "Battle setup",
+         "rows": [
+          {
+           "l": "Your Gang",
+           "s": "Defender, crew size 0",
+           "b": [
+            "Ready|green|3",
+            "Select Crew||2"
+           ]
+          },
+          {
+           "l": "Rival Gang",
+           "s": "Attacker, crew size 0",
+           "t": "Not Ready"
+          }
+         ]
+        },
+        {
+         "title": "Select Crew",
+         "rows": [
+          {
+           "pair": [
+            [
+             "Choose",
+             "4"
+            ],
+            [
+             "Random",
+             "3"
+            ]
+           ],
+           "b": [
+            "Roll"
+           ]
+          },
+          {
+           "tick": "Ganger One",
+           "s": "185",
+           "on": 1
+          },
+          {
+           "tick": "Ganger Two",
+           "s": "120",
+           "on": 1
+          },
+          {
+           "tick": "Ganger Three",
+           "s": "80"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "table": {
+        "head": [
+         "Crew type",
+         "How to pick it"
+        ],
+        "rows": [
+         [
+          "Custom",
+          "Set Choose to the crew size, then tick that many Gangers."
+         ],
+         [
+          "Hybrid (X+Y)",
+          "Set Choose to X and Random to Y. Tick your X Gangers first, then hit [[Roll]] for the rest."
+         ]
+        ]
+       }
+      },
+      {
+       "p": "Reinforcements are added later, during the battle."
+      },
+      {
+       "p": "You can leave this screen and come back from either [[Battles]] tab. Just don’t hit [[Cancel Battle]]."
+      }
+     ]
+    },
+    {
+     "slug": "playing-a-battle",
+     "title": "During the Battle",
+     "blocks": [
+      {
+       "p": "Only two things have to be recorded: **XP** and **Lasting Injuries**. Both are at the top of the [[dots:3 dots]] menu beside each ganger. Tracking statuses and rounds is optional."
+      },
+      {
+       "table": {
+        "head": [
+         "When this happens",
+         "Do this"
+        ],
+        "rows": [
+         [
+          "A ganger earns XP",
+          "[[dots:3 dots]] › [[Add XP]], then use the values below."
+         ],
+         [
+          "A ganger takes an enemy Out of Action",
+          "In [[Add XP]], click the [[book:book]] beside Cause OOA and record which enemy it was."
+         ],
+         [
+          "Your ganger goes Out of Action",
+          "[[dots:3 dots]] › [[Add Lasting Injury]]. Let Mundamanager roll it, or roll on the table yourself and pick the result."
+         ],
+         [
+          "Reinforcements arrive",
+          "[[Reinforcements]] at the top right of your gang, tick the models, then [[Confirm]]."
+         ]
+        ]
+       }
+      },
+      {
+       "screens": [
+        {
+         "title": "Live battle",
+         "rows": [
+          {
+           "l": "Your Gang",
+           "s": "Attacker",
+           "b": [
+            "Reinforcements"
+           ]
+          },
+          {
+           "l": "Ganger One",
+           "s": "Leader",
+           "i": [
+            "dots|hot"
+           ]
+          },
+          {
+           "l": "Ganger Two",
+           "s": "Champion",
+           "i": [
+            "dots"
+           ]
+          }
+         ]
+        },
+        {
+         "title": "Fighter Actions",
+         "rows": [
+          {
+           "b": [
+            "Add XP",
+            "Add Lasting Injury"
+           ],
+           "wide": 1
+          }
+         ]
+        },
+        {
+         "title": "Add XP",
+         "rows": [
+          {
+           "c": "Cause Serious Injury",
+           "s": "+1 XP each"
+          },
+          {
+           "c": "Cause OOA",
+           "s": "+2 XP each",
+           "i": [
+            "book|hot"
+           ]
+          },
+          {
+           "c": "Leader/Champion/Brute/Vehicle",
+           "s": "+1 XP each"
+          },
+          {
+           "c": "Wreck Vehicle",
+           "s": "+2 XP each",
+           "i": [
+            "book"
+           ]
+          },
+          {
+           "c": "Provide Assistance",
+           "s": "+1 XP each"
+          },
+          {
+           "c": "Misc.",
+           "s": "+1 XP each"
+          },
+          {
+           "tick": "Controlled an Objective",
+           "s": "+1 XP"
+          },
+          {
+           "b": [
+            "Cancel",
+            "Add XP|go"
+           ]
+          }
+         ]
+        },
+        {
+         "title": "Add Lasting Injuries",
+         "rows": [
+          {
+           "b": [
+            "Roll D66"
+           ]
+          },
+          {
+           "f": "Lasting Injuries",
+           "v": "Select a Lasting Injury"
+          },
+          {
+           "b": [
+            "Cancel",
+            "Add Lasting Injury|go"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "ending-a-battle",
+     "title": "End the Battle",
+     "blocks": [
+      {
+       "p": "Only the Arbitrator, or the player who started the battle, can end it. Do these steps for **both gangs**."
+      },
+      {
+       "ol": [
+        {
+         "t": "Hit [[End Battle]] at the top right."
+        },
+        {
+         "t": "Enter the Reputation and Credits each gang earned, and hit [[Save]] beside each one. Check that “Current” shows the right amount."
+        },
+        {
+         "t": "Hit [[Participation XP]] once per gang, check the list, then [[Confirm]]."
+        },
+        {
+         "t": "Each Player checks their own XP, credits and rep, then hits [[Ready]]."
+        },
+        {
+         "t": "The Arbitrator or whoever started the battle hits [[Complete Battle]], picks the winner and confirms."
+        }
+       ]
+      },
+      {
+       "screens": [
+        {
+         "title": "Live battle",
+         "rows": [
+          {
+           "h": "Face Off / Burn Them Out",
+           "b": [
+            "End Battle|red|1"
+           ]
+          },
+          {
+           "l": "Your Gang",
+           "s": "Attacker",
+           "b": [
+            "Participation XP||3",
+            "Ready|green|4"
+           ]
+          },
+          {
+           "pair": [
+            [
+             "Reputation Change",
+             "+/-"
+            ],
+            [
+             "Credits Earned",
+             "+/-"
+            ]
+           ],
+           "b": [
+            "Save"
+           ],
+           "n": 2
+          }
+         ]
+        },
+        {
+         "title": "Complete Battle",
+         "rows": [
+          {
+           "l": "Your Gang",
+           "s": "Participation XP confirmed"
+          },
+          {
+           "l": "Rival Gang",
+           "s": "Participation XP confirmed"
+          },
+          {
+           "f": "Winner",
+           "v": "Your Gang",
+           "n": 5
+          },
+          {
+           "f": "Contested Territory",
+           "v": "Corpse Farm"
+          },
+          {
+           "b": [
+            "Cancel",
+            "Confirm|go"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "warn": "Hit End Battle, **not Cancel Battle**."
+      },
+      {
+       "p": "Mundamanager reminds you if you forgot Participation XP. The Post-Battle report then posts in the Discord by itself."
+      }
+     ]
+    },
+    {
+     "slug": "assigning-xp",
+     "title": "XP Outside a Battle",
+     "blocks": [
+      {
+       "p": "Battle XP is added during the battle. For anything else, use [[Add XP]] on the ganger’s profile."
+      },
+      {
+       "table": {
+        "head": [
+         "XP for",
+         "How to add it",
+         "Reason to write"
+        ],
+        "rows": [
+         [
+          "Post-Battle report (AAR)",
+          "+1 under Misc. Players may add this themselves.",
+          "Cycle X AAR vs. [gang]"
+         ],
+         [
+          "Narrative Event",
+          "Add the XP the event awards.",
+          "Cycle X Event"
+         ],
+         [
+          "Anything else",
+          "Only if the Arbitrator explicitly allows it.",
+          "Always give one"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Fixing a mistake"
+      },
+      {
+       "p": "In [[Add XP]], type a negative number in the amount box. You can’t give a reason for this yet."
+      },
+      {
+       "h": "Credits and reputation"
+      },
+      {
+       "p": "The Arbitrator normally adds these. Occupation Phase wins and completed live battles are done automatically."
+      }
+     ]
+    },
+    {
+     "slug": "post-cycles",
+     "title": "Post-Cycle",
+     "blocks": [
+      {
+       "warn": "You need at least one completed battle first. Once you complete your Post-Cycle, you can’t issue or accept challenges for the rest of the cycle."
+      },
+      {
+       "ol": [
+        {
+         "t": "Open your Gang’s [[Campaign]] tab and go to Post-Cycle Sequence."
+        },
+        {
+         "t": "Under Collect Income, tick each Territory you want income from."
+        },
+        {
+         "t": "Choose a Post-Cycle action for each available Ganger."
+        },
+        {
+         "t": "Hit [[Complete]] at the bottom."
+        },
+        {
+         "t": "Buy equipment or hire new models."
+        }
+       ]
+      },
+      {
+       "screens": [
+        {
+         "title": "Your Gang › Campaign",
+         "rows": [
+          {
+           "h": "Collect Income"
+          },
+          {
+           "tick": "4 Reputation",
+           "s": "+40 credits",
+           "on": 1,
+           "n": 2
+          },
+          {
+           "tick": "Tech Bazaar",
+           "s": "+15 credits",
+           "on": 1
+          },
+          {
+           "tick": "Settlement",
+           "s": "+15 credits"
+          },
+          {
+           "h": "Post-Cycle Actions"
+          },
+          {
+           "f": "Ganger One",
+           "v": "No action",
+           "n": 3
+          },
+          {
+           "f": "Ganger Two",
+           "v": "No action"
+          },
+          {
+           "b": [
+            "Complete|go|4"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Using a Territory’s special ability instead"
+      },
+      {
+       "p": "Leave that Territory unticked, then:"
+      },
+      {
+       "table": {
+        "head": [
+         "It gives you",
+         "Do this"
+        ],
+        "rows": [
+         [
+          "Equipment",
+          "Add it to your Stash through the [[Unrestricted]] Trading Post for 0 credits."
+         ],
+         [
+          "A discount on a hanger-on",
+          "Buy the hanger-on and lower the credit cost. Keep the box ticked that rates them at full cost."
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Buying equipment"
+      },
+      {
+       "p": "Click [[Add]] under the model’s Equipment section, then pick where it comes from at the top:"
+      },
+      {
+       "screens": [
+        {
+         "title": "Equipment",
+         "rows": [
+          {
+           "radio": [
+            "Fighter’s List",
+            "Trading Post",
+            "Unrestricted"
+           ],
+           "on": 0
+          },
+          {
+           "v": "Search equipment..."
+          },
+          {
+           "l": "Chain Weapons"
+          },
+          {
+           "l": "Primitive Weapons"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "table": {
+        "head": [
+         "Option",
+         "Use it for"
+        ],
+        "rows": [
+         [
+          "Fighter’s List",
+          "Your normal equipment list. This is the default."
+         ],
+         [
+          "Trading Post",
+          "Items from a Visit Trading Post action. Your TP is added automatically."
+         ],
+         [
+          "Unrestricted",
+          "Items gained through Territories."
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "slug": "tts-tools",
+     "title": "Tabletop Simulator Tools",
+     "blocks": [
+      {
+       "h": "Quickstart"
+      },
+      {
+       "links": [
+        {
+         "t": "Dunamis Quickstart tutorial",
+         "n": "Necromunda Simulator Discord",
+         "u": "https://discord.com/channels/603357552775790602/1550492640791887984"
+        }
+       ]
+      },
+      {
+       "h": "UI Importers"
+      },
+      {
+       "links": [
+        {
+         "t": "Ants Mundane Importer",
+         "n": "Necromunda Simulator Discord",
+         "u": "https://discord.com/channels/603357552775790602/1555615944594956450"
+        },
+        {
+         "t": "Features supported by Ants Mundane Importer",
+         "n": "antaresx101.github.io",
+         "u": "https://antaresx101.github.io/TTS_tools/mundane-ui-reference/"
+        }
+       ]
+      },
+      {
+       "h": "Choosing a UI"
+      },
+      {
+       "ol": [
+        {
+         "t": "UI use is to be determined by the Players."
+        },
+        {
+         "t": "If Players prefer different UIs, the lowest level of automation suggested is to be used.",
+         "sub": [
+          {
+           "t": "Ants Importer/Controller is the highest level (referenced)."
+          },
+          {
+           "t": "A display UI like Dunamis would come after this."
+          },
+          {
+           "t": "No UI display is the lowest. Gang rosters are required to be applied to the table cards at each side of the Quickstart table if used."
+          }
+         ]
+        },
+        {
+         "t": "Provide proper time allotment for the battle based off of the UI used. For example, using Ants importer (for action clicking) or Dunamis UI (for quick reference) will make a quicker game than using no UI."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "keywords": [
+  {
+   "term": "Infiltrate",
+   "kind": "Skill",
+   "match": [
+    "Infiltrate"
+   ]
+  },
+  {
+   "term": "Bulging Biceps",
+   "kind": "Skill",
+   "match": [
+    "Bulging Biceps"
+   ]
+  },
+  {
+   "term": "Berserk",
+   "kind": "Skill",
+   "match": [
+    "Berserk",
+    "Berserker"
+   ]
+  },
+  {
+   "term": "Frenzy",
+   "kind": "Condition",
+   "match": [
+    "Frenzy"
+   ]
+  },
+  {
+   "term": "Concussive",
+   "kind": "Condition",
+   "match": [
+    "Concussive"
+   ]
+  },
+  {
+   "term": "Hidden",
+   "kind": "Condition",
+   "match": [
+    "HIDDEN",
+    "Hidden"
+   ]
+  },
+  {
+   "term": "Engaged",
+   "kind": "Condition",
+   "match": [
+    "Engaged",
+    "engaged"
+   ]
+  },
+  {
+   "term": "Out of Action",
+   "kind": "Status",
+   "match": [
+    "Out of Action",
+    "out of action",
+    "OOA"
+   ]
+  },
+  {
+   "term": "Out of Ammo",
+   "kind": "Status",
+   "match": [
+    "Out of Ammo"
+   ]
+  },
+  {
+   "term": "Out Cold",
+   "kind": "Status",
+   "match": [
+    "Out Cold"
+   ]
+  },
+  {
+   "term": "Recovery",
+   "kind": "Status",
+   "match": [
+    "Recovery",
+    "recovery"
+   ]
+  },
+  {
+   "term": "Serious Injury",
+   "kind": "Status",
+   "match": [
+    "Serious Injury",
+    "Serious Injuries"
+   ]
+  },
+  {
+   "term": "Move",
+   "kind": "Action",
+   "match": [
+    "Move"
+   ]
+  },
+  {
+   "term": "Dash",
+   "kind": "Action",
+   "match": [
+    "Dash"
+   ]
+  },
+  {
+   "term": "Charge",
+   "kind": "Action",
+   "match": [
+    "Charge",
+    "charge",
+    "charging"
+   ]
+  },
+  {
+   "term": "Fight action",
+   "kind": "Action",
+   "match": [
+    "Fight action"
+   ]
+  },
+  {
+   "term": "Braced Shot",
+   "kind": "Action",
+   "match": [
+    "Braced Shot"
+   ]
+  },
+  {
+   "term": "Chain Attack",
+   "kind": "Action",
+   "match": [
+    "Chain Attack"
+   ]
+  },
+  {
+   "term": "Post-Cycle Actions",
+   "kind": "Action",
+   "match": [
+    "Post-Cycle Actions",
+    "Post-Cycle actions"
+   ]
+  },
+  {
+   "term": "Knockback",
+   "kind": "Weapon trait",
+   "match": [
+    "Knockback"
+   ]
+  },
+  {
+   "term": "Hand Weapon",
+   "kind": "Weapon trait",
+   "match": [
+    "Hand Weapon",
+    "Hand weapon"
+   ]
+  },
+  {
+   "term": "Light Weapon",
+   "kind": "Weapon trait",
+   "match": [
+    "Light Weapon",
+    "light weapon"
+   ]
+  },
+  {
+   "term": "Meltas",
+   "kind": "Weapon trait",
+   "match": [
+    "Meltas",
+    "Melta"
+   ]
+  },
+  {
+   "term": "Sniping Range",
+   "kind": "Deployment",
+   "match": [
+    "Sniping Range"
+   ]
+  },
+  {
+   "term": "Face Off",
+   "kind": "Deployment",
+   "match": [
+    "Face Off"
+   ]
+  },
+  {
+   "term": "Stand Off",
+   "kind": "Deployment",
+   "match": [
+    "Stand Off"
+   ]
+  },
+  {
+   "term": "Free for All",
+   "kind": "Deployment",
+   "match": [
+    "Free for All"
+   ]
+  },
+  {
+   "term": "Ambush",
+   "kind": "Deployment",
+   "match": [
+    "Ambush"
+   ]
+  },
+  {
+   "term": "Chance Encounter",
+   "kind": "Deployment",
+   "match": [
+    "Chance Encounter"
+   ]
+  },
+  {
+   "term": "Object Lesson",
+   "kind": "Objective",
+   "match": [
+    "Object Lesson"
+   ]
+  },
+  {
+   "term": "Burn Them Out",
+   "kind": "Objective",
+   "match": [
+    "Burn Them Out",
+    "Burn them Out"
+   ]
+  },
+  {
+   "term": "Flank ‘em",
+   "kind": "Objective",
+   "match": [
+    "Flank ‘em",
+    "Flank ’em"
+   ]
+  },
+  {
+   "term": "Tunnel Clash",
+   "kind": "Objective",
+   "match": [
+    "Tunnel Clash"
+   ]
+  },
+  {
+   "term": "King of the Hive",
+   "kind": "Objective",
+   "match": [
+    "King of the Hive"
+   ]
+  },
+  {
+   "term": "Surprise Attack",
+   "kind": "Crew",
+   "match": [
+    "Surprise Attack"
+   ]
+  },
+  {
+   "term": "Reinforcements",
+   "kind": "Crew",
+   "match": [
+    "Reinforcements",
+    "Reinforcement",
+    "reinforcements"
+   ]
+  },
+  {
+   "term": "Spread Unrest",
+   "kind": "Side objective",
+   "match": [
+    "Spread Unrest"
+   ]
+  },
+  {
+   "term": "Maiden, Mother, Matriarch",
+   "kind": "Side objective",
+   "match": [
+    "Maiden, Mother, Matriarch"
+   ]
+  },
+  {
+   "term": "Hunt Together",
+   "kind": "Side objective",
+   "match": [
+    "Hunt Together"
+   ]
+  },
+  {
+   "term": "Wreck the Place",
+   "kind": "Side objective",
+   "match": [
+    "Wreck the Place"
+   ]
+  },
+  {
+   "term": "Grenade Bouquet",
+   "kind": "Gang tactic",
+   "match": [
+    "Grenade Bouquet"
+   ]
+  },
+  {
+   "term": "Gang Tactics",
+   "kind": "Gang tactic",
+   "match": [
+    "Gang Tactics"
+   ]
+  },
+  {
+   "term": "Wyrd powers",
+   "kind": "Rule",
+   "match": [
+    "Wyrd powers",
+    "Wyrd Powers"
+   ]
+  },
+  {
+   "term": "Visibility",
+   "kind": "Rule",
+   "match": [
+    "Visibility",
+    "visibility"
+   ]
+  },
+  {
+   "term": "Stray Shots",
+   "kind": "Rule",
+   "match": [
+    "Stray Shots"
+   ]
+  },
+  {
+   "term": "Target Priority",
+   "kind": "Rule",
+   "match": [
+    "Target Priority"
+   ]
+  },
+  {
+   "term": "Walking Fire",
+   "kind": "Rule",
+   "match": [
+    "Walking Fire"
+   ]
+  },
+  {
+   "term": "Dramatis Personae",
+   "kind": "Rule",
+   "match": [
+    "Dramatis Personae"
+   ]
+  },
+  {
+   "term": "Lasting Injury",
+   "kind": "Rule",
+   "match": [
+    "Lasting Injury",
+    "lasting injury"
+   ]
+  },
+  {
+   "term": "Trading Post",
+   "kind": "Rule",
+   "match": [
+    "Trading Post"
+   ]
+  },
+  {
+   "term": "Stash",
+   "kind": "Rule",
+   "match": [
+    "Stash"
+   ]
+  },
+  {
+   "term": "Post-Cycle",
+   "kind": "Rule",
+   "match": [
+    "Post-Cycle",
+    "Post-Cycles",
+    "Post-cycle",
+    "post-cycle"
+   ]
+  },
+  {
+   "term": "Downtime",
+   "kind": "Rule",
+   "match": [
+    "Downtime"
+   ]
+  },
+  {
+   "term": "Occupation Phase",
+   "kind": "Rule",
+   "match": [
+    "Occupation Phase",
+    "occupation phase"
+   ]
+  },
+  {
+   "term": "Takeover Phase",
+   "kind": "Rule",
+   "match": [
+    "Takeover Phase",
+    "takeover phase"
+   ]
+  },
+  {
+   "term": "Side Objectives",
+   "kind": "Rule",
+   "match": [
+    "Side Objectives",
+    "Side Objective"
+   ]
+  },
+  {
+   "term": "Vehicle",
+   "kind": "Rule",
+   "match": [
+    "Vehicle",
+    "Vehicles"
+   ]
+  },
+  {
+   "term": "Pet",
+   "kind": "Rule",
+   "match": [
+    "Pet"
    ]
   }
  ]

@@ -1,38 +1,37 @@
-# Necromunda campaigns
+# TTS Underhive Campaigns
 
 A free fan site. Stats come from Munda Manager's public campaign feed.
 
 | File | What it is |
 |---|---|
 | `site.json` | Campaigns, dates, announcements, player time zones, menus. **You'll edit this one most.** |
-| `rules.json` | The text of Campaign Rules and Narrative Events |
+| `rules.json` | The text of Campaign Rules, Narrative Events and the Tools Guide, plus the keyword list |
 | `index.html` | The site's design and code |
 | `data.json` | A starter copy of the stats, shown only until live ones load |
-| `collect.mjs` | Collects stats from Munda Manager, following its limits |
-| `update-stats.yml` | The 15-minute schedule. Its text goes in `.github/workflows/update-stats.yml` |
 | `banner.jpg` | The banner picture |
 | `manifest.json`, `sw.js`, `icon-*.png` | Make the site installable and keep a copy for offline use |
 
 To edit on GitHub: open the file, click the pencil, make the change, click **Commit changes**. The site updates in a minute or two.
 
-## Turn on automatic stats (once)
+## How stats update
 
-1. Open `update-stats.yml` and copy all of its text.
-2. Go to **Add file**, then **Create new file**. Type this exactly as the name, slashes included: `.github/workflows/update-stats.yml`
-3. Paste the text and click **Commit changes**.
-4. Open the **Actions** tab, choose **Update stats**, then **Run workflow**. A green tick means it worked.
-
-After that it runs about every 15 minutes. Each run asks for every campaign once, and only fetches the rosters of gangs that changed, fought in the last day, or haven't been checked for a day. The results are saved in a separate `stats` branch, which you never need to touch.
-
-GitHub switches the schedule off if the repository goes 60 days without activity. To restart it, open **Actions**, **Update stats**, and turn it back on.
+When someone opens the site, their browser asks Munda Manager for the campaign numbers, then keeps the answer for 30 minutes before asking again. On the Gangers page it asks only for the gang they pick, unless they press **Update all rosters**. A visitor never sends more than 9 requests a minute; Munda Manager's limit is 10. To change the wait, edit `refreshMinutes` in `site.json`.
 
 ## Common edits in site.json
 
-**Start a campaign's countdown.** Set `start` to a date in quotes. It means midnight UTC-5.
+**Set a campaign's dates.** `start` is the day Cycle 1 begins, at midnight UTC-5. `listsDue` runs to the end of that day; the sign-up link disappears when it passes. Status, countdown and Schedule all follow these two.
 
-    "start": "2027-01-04"
+**Pick up a campaign part-way.** Use `now` instead of `start`. Everything before that phase counts as complete:
 
-**Change the list deadline.** Edit `listsDue`. The countdown runs to the end of that day, UTC-5, then switches to the start of Cycle 1.
+    "now": { "phase": "Downtime", "ends": "2027-01-03" }
+
+**Rules and sign-ups per campaign.** `books` lists which rules a campaign shows, and `"signup": true` adds the sign-up link.
+
+**Show a button in the guide.** In `rules.json`, write `[[Save]]` to make the word look like a button. `[[edit:Edit]]`, `[[swords:...]]`, `[[book:...]]` and `[[dots:...]]` add an icon. `**words**` makes them bold.
+
+**The guide's drawn menus.** These are the `screens` blocks in `rules.json`. The words, and the step numbers (`n`), can be edited there.
+
+**Add a keyword.** In `rules.json`, add a line to `keywords`: `{ "term": "Frenzy", "kind": "Condition", "match": ["Frenzy"] }`. `match` lists the exact spellings to underline.
 
 **Extend a cycle.** Add an `ends` line under that campaign. Later cycles move with it.
 
@@ -45,7 +44,7 @@ GitHub switches the schedule off if the repository goes 60 days without activity
 **Post an announcement.** Leave out `campaign` to show it everywhere.
 
     "news": [
-      { "date": "2027-01-04", "text": "Cycle 1 begins.", "campaign": "dust-falls" }
+      { "date": "2027-01-04", "text": "Cycle 1 begins.", "campaign": "vigil" }
     ],
 
 **Set player time zones.** Use Munda Manager usernames.

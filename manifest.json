@@ -1,7 +1,7 @@
 {
-  "name": "Necromunda campaigns",
-  "short_name": "Necromunda",
-  "description": "Gang standings, battles, territories and rules for our Necromunda campaigns.",
+  "name": "TTS Underhive Campaigns",
+  "short_name": "Underhive",
+  "description": "Status, standings, battles, rules and guides for our Necromunda campaigns on Tabletop Simulator.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
