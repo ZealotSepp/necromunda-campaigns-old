@@ -14,7 +14,8 @@
       "now": {
         "phase": "Downtime",
         "ends": "2027-01-03"
-      }
+      },
+      "gone": 9
     },
     {
       "slug": "vigil",
@@ -66,7 +67,8 @@
     "line": "New here? Find out what this is, watch the trailer and join the Discord.",
     "about": "A site dedicated to organizing Necromunda campaigns played on TTS.",
     "discord": "https://discord.gg/8c4CCM67q",
-    "youtube": "mL1jO03pKz0"
+    "youtube": "mL1jO03pKz0",
+    "hiring": "Dust Falls {campaigns} Shifts are Hiring!"
   },
   "shared": [
     {

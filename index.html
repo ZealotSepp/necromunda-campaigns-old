@@ -3,7 +3,7 @@
 <title>TTS Underhive Campaigns</title>
 <meta name="claude:search" content="A hub for Necromunda 2026 campaigns played on Tabletop Simulator, in a dark layout tinted by campaign colour with an industrial banner, nested sidebar and retro terminal news screen. Campaign cards show status, cycles completed, gangs, battles, territories, out of actions and deaths. Each campaign has gang standings, gangers, battles by cycle, matchups, territories and a dated schedule with a countdown. Rules pages have search and hover cards on keywords. A welcome page has a trailer and Discord invite, and a tools guide explains Munda Manager step by step.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612222105">
+<meta name="version" content="202612222151">
 <meta name="theme-color" content="#456f1f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -32,12 +32,13 @@ h1{font-size:clamp(32px,5vw,52px);text-shadow:0 1px 3px #120b09,0 0 14px #120b09
 .strip .wrap{display:flex;align-items:center;gap:8px 16px;min-height:54px;padding-block:6px}
 .crumbs{flex:1;font-weight:600;color:var(--dim);font-size:15px}.crumbs a{text-decoration:none;display:inline-block;padding-block:8px}.crumbs a:hover{text-decoration:underline}
 #clock{background:var(--field);border-radius:99px;padding:6px 16px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-#state{display:flex;flex-wrap:wrap;gap:6px;list-style:none}#state a{display:block;border-radius:99px;padding:6px 14px;background:var(--field);color:var(--ink);font-size:14.5px;text-decoration:none;white-space:nowrap}#state a:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}#state b{font-weight:700}#state[hidden]{display:none}
+#state{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;list-style:none}#state a{display:block;border-radius:10px;padding:7px 12px 8px;background:var(--field);color:color-mix(in srgb,var(--ink) 84%,var(--c));font-size:14px;line-height:1.3;text-align:center;text-decoration:none}#state a:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}#state b{display:block;color:var(--ink);font:700 19px/1.15 "Archivo Narrow","Arial Narrow",sans-serif}#state[hidden],#coming[hidden],.crumbs:empty{display:none}
+#coming{display:flex;gap:8px;list-style:none}#coming li{border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:600;font-size:15px;white-space:nowrap}
 #open{display:none;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:9px;background:var(--lift);color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer}
 #open::before{content:"";width:18px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}
 </style></head><body>
 <header><div><h1 id="title">TTS Underhive Campaigns</h1></div></header>
-<div class="strip" id="strip"><div class="wrap"><button id="open" type="button" aria-expanded="false" aria-controls="side">Menu</button><p class="crumbs" id="crumbs"></p><ul id="state" aria-label="Campaign status" hidden></ul><p id="clock" hidden></p></div></div>
+<div class="strip" id="strip"><div class="wrap"><button id="open" type="button" aria-expanded="false" aria-controls="side">Menu</button><p class="crumbs" id="crumbs"></p><ul id="state" aria-label="Campaign status" hidden></ul><p id="clock" hidden></p><ul id="coming" aria-label="Coming up" hidden></ul></div></div>
 <style>
 .cols{display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(20px,2.6vw,36px);padding-block:clamp(20px,2.6vw,34px) 48px;align-items:start;flex:1}
 main{container-type:inline-size}
@@ -47,14 +48,14 @@ aside{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto}
 .tree a:hover{background:var(--lift)}.tree a[aria-current]{background:var(--field);color:var(--ink);font-weight:600}
 .tree a[aria-expanded=true]::after{content:"";margin-left:auto;width:8px;height:8px;border:solid;border-width:2px 2px 0 0;transform:translateY(2px) rotate(-45deg)}
 @media(max-width:940px){.cols{grid-template-columns:196px minmax(0,1fr)}.tree a{padding-inline:10px}.tree ul{margin-left:8px}}
-@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}#open{display:flex}.strip .wrap{flex-wrap:wrap}.crumbs{order:3;flex-basis:100%;display:none}#clock{margin-left:auto}.strip:has(#state:not([hidden])){top:calc(-1*var(--state,0px))}#state{order:-1;flex-basis:100%;display:grid;grid-template-columns:1fr 1fr}#state[hidden]{display:none}#state a{font-size:13.5px;padding:7px 12px;overflow:hidden;text-overflow:ellipsis;line-height:1.3;white-space:normal;border-radius:10px}#state b{display:block}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}#open{display:flex}.strip .wrap{flex-wrap:wrap}.crumbs{order:3;flex-basis:100%;display:none}#clock{margin-left:auto}.strip{top:calc(-1*var(--state,0px))}#state,#coming{order:-1;flex-basis:100%}#state{grid-template-columns:1fr 1fr;gap:6px}#coming li{flex:1 1 auto;text-align:center;font-size:14px;padding-inline:8px}
 aside{display:none}.menu-open aside{display:block;position:fixed;z-index:6;inset:var(--under,60px) 0 0;max-height:none;background:var(--panel);padding:14px 16px 40px;overscroll-behavior:contain}.menu-open{overflow:hidden}.tree a,.tree ul a,.tree ul ul a{min-height:46px;font-size:16px}}
 .split{display:grid;gap:clamp(20px,2.6vw,30px);align-items:start}@container(min-width:880px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .box{margin-bottom:30px}.split .box:last-child{margin-bottom:0}
 .bar{font-size:26px;margin-bottom:14px}
 .hub{display:grid;gap:clamp(18px,2.4vw,26px)}@container(min-width:720px){.hub .rows{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.hub .row{height:100%;grid-template-columns:48px minmax(0,1fr);align-content:start;align-items:start;padding:16px 18px}.hub .row>b{grid-column:2;align-self:end}}
 /* campaign cards: a flat field of the campaign's own colour */
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .card{position:relative;display:flex;flex-direction:column;gap:16px;height:100%;padding:20px;border-radius:14px;background:var(--field);color:var(--ink);transition:background .15s}
 .card:has(.main:hover){background:color-mix(in srgb,var(--field) 90%,#fff)}
 .card .main{color:inherit;text-decoration:none}.card .main::after{content:"";position:absolute;inset:0;border-radius:14px}.card .main:focus-visible{outline:0}.card .main:focus-visible::after{outline:2px solid var(--ink);outline-offset:2px}
@@ -69,11 +70,11 @@ aside{display:none}.menu-open aside{display:block;position:fixed;z-index:6;inset
 .hello{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;justify-content:space-between;margin-bottom:28px;padding:18px 20px;border-radius:14px;background:var(--panel)}.hello h2{font-size:24px}.hello p{margin-top:4px;color:var(--dim)}.hello div{flex:1 1 300px}
 .go{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--field);color:var(--ink);font-weight:600;text-decoration:none}.go:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
 .film{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;max-width:880px}.film iframe{display:block;width:100%;height:100%;border:0}
-.wel{display:grid;gap:32px}.wel .lead{font-size:20px;line-height:1.5;max-width:60ch;margin-bottom:16px}.wel .box{margin:0}
+.wel{display:grid;gap:36px;text-align:center}.wel .lead{font-size:20px;line-height:1.5;max-width:60ch;margin:0 auto 16px}.wel .film{margin-inline:auto}.wel .box{margin:0}
 .rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px 14px 14px;border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;transition:background .15s}
 .row:hover{background:var(--lift)}.row h2{font-size:21px;color:var(--link)}.row p{color:var(--dim);font-size:15px;margin-top:3px}
 .row>b{font:700 28px/1 "Archivo Narrow","Arial Narrow",sans-serif}.row>b small{font-size:17px;color:var(--dim);font-weight:600}
-.ico{width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:var(--tile)}.ico svg{width:32px;height:32px}.ico .big{width:48px;height:48px}
+.ico{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:var(--tile)}.ico svg{width:32px;height:32px}.ico .big{width:48px;height:48px}
 .msg{background:var(--panel);border-radius:12px;padding:26px 22px}.msg h2{font-size:22px}.msg p{color:var(--dim);margin-top:8px}
 </style>
 <div class="cols wrap"><aside id="side"></aside><main id="main"><div class="msg">Loading campaigns…</div></main></div>
@@ -83,11 +84,10 @@ aside{display:none}.menu-open aside{display:block;position:fixed;z-index:6;inset
 background:radial-gradient(120% 90% at 50% 40%,color-mix(in srgb,var(--c) 30%,#0b0d0b),var(--tube) 62%,#040504)}
 .screen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:11px;background:repeating-linear-gradient(0deg,#0000004d 0 1px,transparent 1px 3px),linear-gradient(160deg,#ffffff14,transparent 34%);box-shadow:inset 0 0 26px 6px #000c,inset 0 0 4px 1px #000}
 .vh{padding-bottom:9px;border-bottom:1px dashed var(--faint);overflow-wrap:anywhere}.vf{padding-top:10px;border-top:1px dashed var(--faint);color:var(--faint)}
-.news{padding:5px 0}.news li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 12px;padding:7px 0}
-.news time,.news .k{color:var(--faint)}.news p{padding-left:16px;text-indent:-16px}.news p::before{content:"> "}.news p span{display:block;color:var(--faint);font-size:18px;text-indent:0}
-.news .pin{background:var(--glow);color:#0a0c0a;text-shadow:none;margin:6px -6px 8px;padding:7px 6px}.news .pin time{color:inherit}
-.news dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 18px}.news dt::before{content:"> "}.news dt{color:var(--faint)}.news dd{margin:0;padding-left:16px}.news dd span{color:var(--faint)}
-@media(max-width:560px){.screen{padding:14px 13px}.news li{grid-template-columns:minmax(0,1fr)}}
+.news{padding:5px 0}.news li{padding:4px 0}.news b{font-weight:400;color:var(--faint);text-transform:uppercase}.news p{padding-left:16px;text-indent:-16px}.news p::before{content:"> "}.news p span{color:var(--faint);white-space:nowrap}
+.news .pin{background:var(--glow);color:#0a0c0a;text-shadow:none;margin:6px -6px 8px;padding:7px 6px}.news .pin b{color:inherit}.lead8 dl{padding:4px 0 0 16px!important}
+.news dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 18px}.news dt{color:var(--faint)}.news dd{margin:0}.news dd span{color:var(--faint)}
+@media(max-width:560px){.screen{padding:14px 13px}}
 /* tables */
 .scroll{overflow-x:auto}.panel,.box:has(>table) table,.box>.scroll{background:var(--panel);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
@@ -125,6 +125,7 @@ mark{background:#f5cf3a;color:#1c1608;border-radius:3px;padding:0 1px}
 /* guides: buttons to press, warnings, links */
 .ui{display:inline-block;padding:0 9px;border-radius:7px;background:color-mix(in srgb,var(--lift) 60%,#000);border:1px solid var(--line);color:#fff;font-weight:600;font-size:.92em;line-height:1.65;white-space:nowrap}.ui svg{width:15px;height:15px;margin-right:6px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .read .aside.warn{background:#3b3010;color:#fbf3d6;margin:14px 0 18px}.warn>b:first-child{display:block;color:#f5cf3a}.read .warn .kw{text-decoration-color:#f5cf3a}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-bottom:12px}.read>.dos{max-width:none}.dos>div{background:var(--lift);border-radius:10px;padding:14px 16px}.dos h4{margin:0 0 6px;font:700 20px/1.2 "Archivo Narrow","Arial Narrow",sans-serif}.do h4{color:#8fdc9a}.dont h4{color:#ff9d8f}.dos li{display:flex;gap:11px;padding:7px 0;line-height:1.5}.dos li::before{flex:none;width:20px;font-weight:700}.do li::before{content:"✓";color:#8fdc9a}.dont li::before{content:"✕";color:#ff9d8f}
 /* drawn menus */
 .read .scrs{max-width:none;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin:14px 0 20px}
 .scr{margin:0;flex:1 1 300px;max-width:430px;background:#0c0c0d;border:1px solid #3a3a3d;border-radius:12px;font-size:14px;line-height:1.35;color:#f3f3f3;overflow:hidden}.scr figcaption{padding:9px 14px;background:#1b1b1d;color:#c9c9cd;font-size:13.5px;font-weight:600}.scr>div{padding:6px 14px 12px}
@@ -181,7 +182,7 @@ function read(c){
     const mine=fought.filter(b=>b.who.has(g.id)), wins=mine.filter(b=>b.won.has(g.id)).length, draws=mine.filter(b=>!b.won.size).length;
     return {id:g.id,name:g.name,type:g.type,colour:/^#[0-9a-f]{3,8}$/i.test(g.colour)?g.colour:'#888',player:m.user_info?.username||'',rating:g.rating||0,wealth:g.wealth||0,credits:g.credits||0,rep:g.reputation||0,terr:g.territory_count||0,games:mine.length,wins,draws,losses:mine.length-wins-draws};
   }));
-  return {name:d.campaign?.campaign_name,type:d.campaign?.campaign_type_name,status:d.campaign?.status,gangs,battles:fought.length,fought,challenges:(d.battle_logs||[]).filter(b=>/^challenge_/.test(b.status||'')),captives:d.captives||[],lands:d.available_territories||[],capped:(d.battle_logs||[]).length>=100,fetched:e.fetched};
+  return {gone:c.gone,name:d.campaign?.campaign_name,type:d.campaign?.campaign_type_name,status:d.campaign?.status,gangs,battles:fought.length,fought,challenges:(d.battle_logs||[]).filter(b=>/^challenge_/.test(b.status||'')),captives:d.captives||[],lands:d.available_territories||[],capped:(d.battle_logs||[]).length>=100,fetched:e.fetched};
 }
 
 // Munda Manager's public feed, asked by the visitor's own browser. Their rules: at most 10 requests a minute, so this
@@ -248,17 +249,16 @@ function events(r){
   for(const {b} of r.fought) for(const g of [b.attacker,b.defender,b.winner,b.territory_claimer,...(b.winners||[])]) if(g&&!names.has(g.id)) names.set(g.id,g.name);
   const nm=i=>names.get(i)||'Unknown gang';
   const out=r.fought.map(({b,who,won})=>{
-    const w=[...won].map(nm), l=[...who].filter(i=>!won.has(i)).map(nm), land=b.territory_name;
-    let t=!who.size?'A battle was fought':!w.length?(l.length>1?`${list(l)} fought to a draw`:`${l[0]} fought a draw`):l.length?`${list(w)} beat ${list(l)}`:`${list(w)} won`;
-    if(b.territory_claimer) t+=`${w.length>1?`, and ${nm(b.territory_claimer.id)} claimed`:' and claimed'} ${land||'a territory'}`;
-    return {d:b.created_at,t,x:[b.scenario_name||b.scenario,b.cycle?`Cycle ${b.cycle}`:''].filter(Boolean).join(', ')};
+    const w=[...won].map(nm), l=[...who].filter(i=>!won.has(i)).map(nm), by=b.territory_claimer;
+    let t=!who.size?'Battle reported.':!w.length?(l.length>1?`${list(l)} drew.`:`${l[0]} drew.`):l.length?`${list(w)} beat ${list(l)}.`:`${list(w)} won.`;
+    if(by) t+=` ${b.territory_name||'Territory'} ${w.length>1?`taken by ${nm(by.id)}`:'taken'}.`;
+    return {d:b.created_at,t,n:b.cycle};
   });
   for(const b of r.challenges){
     if(!b.challenger_gang_id||!b.challenged_gang_id) continue;
-    const a=nm(b.challenger_gang_id), z=nm(b.challenged_gang_id);
-    const land=b.territory_name?` for ${b.territory_name}`:'';
-    const t={challenge_issued:`${a} challenged ${z}${land}`,challenge_accepted:`${z} accepted a challenge from ${a}${land}`,challenge_declined:`${z} declined a challenge from ${a}${land}`}[b.status];
-    if(t) out.push({d:b.updated_at||b.created_at,t,x:b.cycle?`Cycle ${b.cycle}`:''});
+    const a=nm(b.challenger_gang_id), z=nm(b.challenged_gang_id), land=b.territory_name?` ${b.territory_name} staked.`:'';
+    const t={challenge_issued:`${a} challenged ${z}.${land}`,challenge_accepted:`${z} accepted ${a}.${land}`,challenge_declined:`${z} declined ${a}.`}[b.status];
+    if(t) out.push({d:b.updated_at||b.created_at,t,n:b.cycle});
   }
   return out;
 }
@@ -268,15 +268,15 @@ function news(c){
   const pins=(site.news||[]).filter(n=>!n.campaign||on.some(x=>x.slug===n.campaign));
   const ev=[],cap=[];
   for(const x of on){const r=read(x);if(!r)continue;
-    for(const e of events(r)) ev.push({...e,x:[multi?r.name:'',e.x].filter(Boolean).join(', ')});
+    for(const e of events(r)) ev.push({...e,x:[multi?x.short||r.name:'',e.n?'C'+e.n:''].filter(Boolean).join(' ')});
     const by={};for(const p of r.captives)(by[p.holding_gang_name]??=[]).push(`${p.fighter_name} (${p.original_gang_name})`);
-    for(const g in by) cap.push({t:`${list(by[g])} held captive by ${g}`,x:multi?r.name:''});
+    for(const g in by) cap.push({t:`${g} holds ${list(by[g])}.`,x:multi?x.short||r.name:''});
   }
   ev.sort((a,b)=>new Date(b.d)-new Date(a.d));
-  const li=(k,o,cls='')=>`<li${cls}>${k}<p>${esc(o.t)}${o.x?`<span>${esc(o.x)}</span>`:''}</p></li>`;
-  const h=pins.map(n=>li(`<time>${esc(when(n.date)||'Notice')}</time>`,{t:n.text},' class="pin"')).join('')+
-    (ev.length?ev.slice(0,c?10:20).map(e=>li(`<time>${esc(when(e.d))}</time>`,e)).join(''):li('<span class="k">Battles</span>',{t:'No battles reported yet.'}))+
-    cap.map(o=>li('<span class="k">Captives</span>',o)).join('')+
+  const li=(k,o,cls='')=>`<li${cls}><p><b>${esc(k)}</b> ${esc(o.t)}${o.x?` <span>[${esc(o.x)}]</span>`:''}</p></li>`;
+  const h=pins.map(n=>li(when(n.date)||'Notice',{t:n.text},' class="pin"')).join('')+
+    (ev.length?ev.slice(0,c?10:20).map(e=>li(when(e.d),e)).join(''):li('Battles',{t:'None reported yet.'}))+
+    cap.map(o=>li('Captive',o)).join('')+
     (c&&read(c)?leaders(read(c)):'');
   const src=c?read(c)?.name||c.name:'All campaigns';
   return `<section class="screen" aria-label="Latest"><p class="vh">+++ VOX-LOG // ${esc(src.toUpperCase())} +++</p><ul class="news">${h}</ul><p class="vf">+++ END OF TRANSMISSION +++</p></section>`;
@@ -286,11 +286,11 @@ function leaders(r){
   const h=[['rating','Rating'],['wealth','Wealth'],['rep','Reputation'],['wins','Wins']].map(([k,l])=>{const m=Math.max(0,...r.gangs.map(g=>g[k]));if(!m)return '';
     const g=r.gangs.filter(g=>g[k]===m).map(g=>g.name);
     return `<div><dt>${l}</dt><dd>${g.length>2?`${g.length} gangs tied at ${num(m)}`:`${esc(list(g))} <span>(${num(m)})</span>`}</dd></div>`}).join('');
-  return h&&`<li><span class="k">Leaders</span><dl>${h}</dl></li>`;
+  return h&&`<li class="lead8"><p><b>Leaders</b></p><dl>${h}</dl></li>`;
 }
 
-// Out of actions and deaths, added up from the rosters this device has. Munda Manager gives no campaign total.
-function toll(r){let ooa=0,dead=0,n=0,at='';for(const g of r?.gangs||[]){const k=stats.gangs[g.id];if(!k)continue;n++;if(!at||k.fetched<at)at=k.fetched;for(const f of k.fighters){ooa+=f.kills;dead+=f.is.includes('killed')}}return {ooa,dead,n,at}}
+// Out of actions and deaths/retired ("gone" on a campaign in site.json sets that number by hand), added up from the rosters this device has. Munda Manager gives no campaign total.
+function toll(r){let ooa=0,dead=0,n=0,at='';for(const g of r?.gangs||[]){const k=stats.gangs[g.id];if(!k)continue;n++;if(!at||k.fetched<at)at=k.fetched;for(const f of k.fighters){ooa+=f.kills;dead+=f.is.includes('killed')||f.is.includes('retired')}}return {ooa,dead:r?.gone??dead,n,at}}
 const held=r=>r.lands.filter(t=>t.owning_gangs?.length).length;
 const prog=c=>{const p=phases(c),t=Date.now();if(!p)return '';const d=p.filter(x=>t>=x.to).length;
   return `<div><div class="prog" style="--n:${p.length}" aria-hidden="true">${p.map(x=>`<i class="${t>=x.to?'done':t>=x.from?'on':''}"></i>`).join('')}</div><p>${d}/${p.length} cycles complete</p></div>`};
@@ -300,24 +300,25 @@ function card(c){
   ${c.about?`<p>${esc(c.about)}</p>`:''}<p class="now"><b>${esc(status(c))}</b>${esc(next(c))}</p>${prog(c)}${top?`<p>Top rated: ${esc(top.name)}, ${num(top.rating)}</p>`:''}
   ${signup(c)?`<a class="join" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`:''}
   <div class="nums"><a ${to('gangs')}><span>Gangs</span><b>${num(n)}</b></a><a ${to('battles')}><span>Battles</span><b>${num(r?.battles)}</b></a><a ${to('territories')}><span>Held</span><b>${r?num(held(r)):0}${r?.lands.length?`<small>/${num(r.lands.length)}</small>`:""}</b></a>
-  <a class="kd" ${to('gangers')}><span>Out of actions<b>${num(t.ooa)}</b></span><span>Deaths<b>${num(t.dead)}</b></span>${n&&t.n<n?`<small>From ${t.n} of ${n} rosters</small>`:''}</a></div></div></li>`;
+  <a class="kd" ${to('gangers')}><span>Out of actions<b>${num(t.ooa)}</b></span><span>Deaths/Retired<b>${num(t.dead)}</b></span>${n&&t.n<n?`<small>From ${t.n} of ${n} rosters</small>`:''}</a></div></div></li>`;
 }
 function home(){
   $('main').innerHTML=(site.welcome?`<section class="hello"><div><h2>Welcome to the Underhive</h2><p>${esc(site.welcome.line)}</p></div><a class="go" href="#welcome">Start here</a></section>`:'')+
     '<div class="split"><div>'+box('Campaigns','<ul class="cards">'+site.campaigns.map(card).join('')+'</ul>')+(site.shared?.length?box('For every campaign',rows(null,site.shared)):'')+'</div>'+news()+'</div>';
 }
 function welcome(){
-  const w=site.welcome, open=site.campaigns.filter(signup);
-  $('main').innerHTML='<div class="wel">'+box('What this is',`<p class="lead">${esc(w.about)}</p><a class="go" href="${esc(web(w.discord))}" ${ext}>Join our Discord</a>`)+
-    box('Trailer',`<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtube)}" title="Campaign trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="note"><a href="https://youtu.be/${encodeURIComponent(w.youtube)}" ${ext}>Watch on YouTube</a></p>`)+
-    (open.length?box('Open for sign-ups',`<p class="lead">${esc(list(open.map(c=>read(c)?.name||c.name)))}. Gang lists are due ${dated(listsEnd(open[0])-6e4)}.</p><a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`):'')+
-    box('Where to go next',rows(null,[{label:'Campaigns',note:'Every campaign, its status and its stats.',url:'',icon:'door',home:1},...site.shared]))+'</div>';
+  const w=site.welcome, open=site.campaigns.filter(signup), names=open.map(c=>c.short||c.name);
+  const crew=names.length>2?names.slice(0,-1).join(', ')+', and '+names.at(-1):names.join(' and ');
+  $('main').innerHTML='<div class="wel">'+box('What is this?',`<p class="lead">${esc(w.about)}</p><a class="go" href="${esc(web(w.discord))}" ${ext}>Join our Discord</a>`)+
+    (open.length?box('Open for sign-ups',`<p class="lead">${esc((w.hiring||'{campaigns}').replace('{campaigns}',crew))}<br>Gang lists due ${dated(listsEnd(open[0])-6e4)}.</p><a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`):'')+
+    box('Gameplay Trailer',`<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtube)}" title="Gameplay trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="note"><a href="https://youtu.be/${encodeURIComponent(w.youtube)}" ${ext}>Watch on YouTube</a></p>`)+
+    '<p><a class="go" href="#campaigns">Return to the main page</a></p></div>';
 }
-const rows=(c,ms,r)=>{const n=r?{gangers:c&&read(c)?.gangs.length?`${num(toll(r).ooa)}<small> out of actions</small>`:'',gangs:num(r.gangs.length),battles:num(r.battles),territories:`${num(held(r))}<small> of ${num(r.lands.length)} held</small>`}:{};
-  return '<ul class="rows">'+ms.map(m=>`<li><a class="row" ${m.home?'href="#campaigns"':link(c,m)}>${icon(m.icon||m.view||'link')}<div><h2>${esc(m.label)}</h2><p>${esc(m.note)}</p></div>${n[m.view]?`<b>${n[m.view]}</b>`:''}</a></li>`).join('')+'</ul>'};
+const rows=(c,ms,r)=>{const n=r?{gangers:c&&read(c)?.gangs.length?`${num(toll(r).ooa)}<small> OoA</small>`:'',gangs:num(r.gangs.length),battles:num(r.battles),territories:`${num(held(r))}<small> of ${num(r.lands.length)} held</small>`}:{};
+  return '<ul class="rows">'+ms.map(m=>`<li><a class="row" ${link(c,m)}>${icon(m.icon||m.view||'link')}<div><h2>${esc(m.label)}</h2><p>${esc(m.note)}</p></div>${n[m.view]?`<b>${n[m.view]}</b>`:''}</a></li>`).join('')+'</ul>'};
 const bks=c=>(c.books||[]).map(b=>books.find(x=>x.slug===b)).filter(Boolean);
 function hub(c,r){
-  $('main').innerHTML=`<div class="hub"><div>${bks(c).length?finder(c.slug,'Search rules and events',{bks:bks(c),pre:c.slug+'-'},rows(c,menu(c),r)):rows(c,menu(c),r)}</div>${news(c)}</div>`;
+  $('main').innerHTML=`<div class="hub"><div>${rows(c,menu(c),r)}</div>${news(c)}</div>`;
 }
 function gangs(c,r){
   if(!r?.gangs.length){$('main').innerHTML=box('Gangs','<div class="msg"><h2>No gangs yet</h2><p>Gangs show up here once they have joined this campaign on Munda Manager.</p></div>');return}
@@ -347,7 +348,7 @@ function gangers(c,r){
   const table=`<div class="scroll"><table class="fight"><thead><tr>${fcols.map(([i,l,w])=>`<th scope="col"${w?' class="w"':''}${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="f-${i}" data-f="${i}" title="Sort by ${l==='XP'?l:l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(f=>`<tr${f.gone?' class="gone"':''}><td><b>${esc(f.name||'Unnamed')}</b><small>${esc(f.type)}</small>${f.state?`<small class="nar">${esc(f.state)}</small>`:''}</td><td class="w">${esc(f.rank)}</td><td class="w">${esc(f.state)}</td><td>${num(f.cost)}</td><td>${num(f.xp)}</td><td>${num(f.kills)}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Roster from ${esc(new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}. OoA is how many enemies this ganger has taken out of action.</p>`;
   const t=toll(r), left=gs.filter(g=>age(stats.gangs[g.id])>=keep()).length;
-  $('main').innerHTML=box('Gangers',`<div class="tally"><div><span>Out of actions</span><b>${num(t.ooa)}</b></div><div><span>Deaths</span><b>${num(t.dead)}</b></div><p>Campaign totals from ${t.n} of ${count(gs.length,'roster')}${t.at?`, the oldest from ${esc(new Date(t.at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}`:''}.${left||pulling?`<br><button class="all" type="button" id="all"${pulling?' disabled':''}>${pulling?`Updating rosters, ${left} left`:`Update all rosters${left>9?' (takes about a minute)':''}`}</button>`:''}</p></div><div class="pick on"><label for="gf">Gang</label><select id="gf">${gs.map(x=>`<option value="${esc(x.id)}"${x===g?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  $('main').innerHTML=box('Gangers',`<div class="tally"><div><span>Out of actions</span><b>${num(t.ooa)}</b></div><div><span>Deaths/Retired</span><b>${num(t.dead)}</b></div><p>Campaign totals from ${t.n} of ${count(gs.length,'roster')}${t.at?`, the oldest from ${esc(new Date(t.at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}`:''}.${r.gone!=null?' Deaths/Retired is counted by the Arbitrator.':''}${left||pulling?`<br><button class="all" type="button" id="all"${pulling?' disabled':''}>${pulling?`Updating rosters, ${left} left`:`Update all rosters${left>9?' (takes about a minute)':''}`}</button>`:''}</p></div><div class="pick on"><label for="gf">Gang</label><select id="gf">${gs.map(x=>`<option value="${esc(x.id)}"${x===g?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   ${rows.length?table:`<div class="msg" role="status">${loading[g.id]?'Loading roster…':at?'This gang has no gangers yet.':'This roster could not be loaded. Try again later.'}</div>`}`);
 }
 const zone=p=>Object.entries(site.players||{}).find(([k])=>k.toLowerCase()===p.toLowerCase())?.[1].timezone||'Timezone not set';
@@ -377,6 +378,15 @@ function next(c){ // one line under the status
   if(t<p[0].from)return `Cycle 1 starts ${dated(p[0].from)}`;
   const i=p.findIndex(x=>t<x.to);return i<0?`Finished ${dated(p.at(-1).to)}`:p[i+1]?`${p[i+1].name} starts ${dated(p[i].to)}`:`Campaign ends ${dated(p[i].to)}`;
 }
+// Beside the countdown: the phase after the one being counted down to, then the next downtime or the campaign's end.
+function ahead(c){
+  const p=phases(c),t=Date.now();if(!p)return [];
+  const ends={name:'Campaign ends',at:p.at(-1).to},all=[...p.map(x=>({name:x.name,at:x.from})),ends].filter(x=>x.at>t);
+  if(!(t<listsEnd(c))&&t<p[0].from) all.shift(); // the countdown already shows Cycle 1
+  const one=all[0],two=all.slice(1).find(x=>x.name==='Downtime'||x===ends);
+  return [one,two].filter(Boolean);
+}
+function coming(c){const a=c?ahead(c):[];$('coming').hidden=!a.length;$('coming').innerHTML=a.map(x=>`<li>${esc(x.name)} - ${dated(x.at)}</li>`).join('')}
 function schedule(c,r){
   const p=phases(c),t=Date.now(),due=listsEnd(c),ev=bks(c).flatMap(b=>b.sections).find(x=>x.slug==='schedule')?.blocks.find(b=>b.table)?.table.rows||[];
   if(!p){$('main').innerHTML=box('Schedule','<div class="msg"><h2>No dates yet</h2><p>The schedule shows up here once this campaign has a start date.</p></div>');return}
@@ -454,23 +464,26 @@ function mrow(o){
 const screen=s=>`<figure class="scr"><figcaption>${esc(s.title)}</figcaption><div aria-hidden="true">${s.rows.map(mrow).join('')}</div></figure>`;
 const prose=t=>{let x=t;if(kwRe) x=x.replace(kwRe,w=>{const i=setWords.of.get(w);if(seen.has(i))return w;seen.add(i);return `\u0001${i}\u0002${w}\u0003`});
   return esc(x).replace(/\u0001(\d+)\u0002/g,'<button type="button" class="kw" data-kw="$1" aria-expanded="false">').replace(/\u0003/g,'</button>')};
-const rich=t=>String(t).split(/(\[\[.+?\]\])/).map((x,i)=>i%2?press(x.slice(2,-2)):prose(x)).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+// [Words](#page) links to another page of the site.
+const rich=t=>String(t).split(/(\[\[.+?\]\]|\[[^\]]+\]\(#[\w-]+\))/).map((x,i)=>{if(!(i%2)) return prose(x);const l=/^\[([^\[\]]+)\]\((#[\w-]+)\)$/.exec(x);return l?`<a href="${l[2]}">${esc(l[1])}</a>`:press(x.slice(2,-2))}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const sub=a=>a?'<ol>'+a.map(i=>`<li>${rich(i.t)}${sub(i.sub)}</li>`).join('')+'</ol>':'';
 const fresh=f=>{seen=new Set();return f()};
 const block=(b,i)=>b.screens?`<div class="scrs" data-u="${i}">${b.screens.map(screen).join('')}</div>`:b.h?`<h3>${esc(b.h)}</h3>`:b.links?`<div class="links">${b.links.map(l=>`<a href="${esc(web(l.u))}" ${ext}>${esc(l.t)}<small>${esc(l.n)}</small></a>`).join('')}</div>`:
-  b.ol?'<ol class="rules">'+b.ol.map((o,j)=>fresh(()=>`<li data-u="${i}-${j}"><div>${rich(o.t)}${sub(o.sub)}</div></li>`)).join('')+'</ol>':
+  b.dos?`<div class="dos">${[['do','Do',b.dos],['dont','Don’t',b.donts]].map(([k,t,l])=>`<div class="${k}"><h4>${t}</h4><ul>${l.map((x,j)=>fresh(()=>`<li data-u="${i}-${k}${j}"><span>${rich(x)}</span></li>`)).join('')}</ul></div>`).join('')}</div>`:
+  b.ol?`<ol class="rules"${b.start?` style="counter-reset:t ${b.start-1}"`:''}>`+b.ol.map((o,j)=>fresh(()=>`<li data-u="${i}-${j}"><div>${rich(o.t)}${sub(o.sub)}</div></li>`)).join('')+'</ol>':
   b.table?`<table${b.table.tight?' class="tight"':''}><thead><tr>${b.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((w,j)=>fresh(()=>`<tr data-u="${i}-${j}">${w.map((x,k)=>`<td data-l="${esc(b.table.head[k])}">${rich(x)}</td>`).join('')}</tr>`)).join('')}</tbody></table>`:
-  fresh(()=>b.lore?`<p class="lore" data-u="${i}">${rich(b.lore)}</p>`:b.warn?`<p class="aside warn" data-u="${i}"><b>Careful</b>${rich(b.warn)}</p>`:`<p${b.note?' class="aside"':''} data-u="${i}">${rich(b.note||b.p||'')}</p>`);
+  fresh(()=>b.lore?`<p class="lore" data-u="${i}">${rich(b.lore)}</p>`:b.warn?`<p class="aside warn" data-u="${i}"><b>${esc(b.label||'Careful')}</b>${rich(b.warn)}</p>`:`<p${b.note?' class="aside"':''} data-u="${i}">${rich(b.note||b.p||'')}</p>`);
 // ---- Rules search. One result per rule, paragraph or table row; every word typed must match.
 const RAW='https://www.necroraw.com.ru/search/?q=';
-const plain=t=>String(t).replace(/\*\*/g,'').replace(/\[\[(?:(?:edit|swords|book|dots):)?(.+?)\]\]/g,'$1'), fold=t=>t.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+const plain=t=>String(t).replace(/\*\*/g,'').replace(/\[([^\[\]]+)\]\(#[\w-]+\)/g,'$1').replace(/\[\[(?:(?:edit|swords|book|dots):)?(.+?)\]\]/g,'$1'), fold=t=>t.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
 const flat=(a,o=[])=>{for(const i of a||[]){o.push(plain(i.t));flat(i.sub,o)}return o};
 function units(sec){
   const out=[];let head='';
   sec.blocks.forEach((b,i)=>{
     if(b.h) head=b.h;
-    else if(b.ol) b.ol.forEach((o,j)=>out.push({u:i+'-'+j,head,no:j+1,lines:[plain(o.t),...flat(o.sub)]}));
+    else if(b.ol) b.ol.forEach((o,j)=>out.push({u:i+'-'+j,head,no:j+(b.start||1),lines:[plain(o.t),...flat(o.sub)]}));
     else if(b.table) b.table.rows.forEach((w,j)=>out.push({u:i+'-'+j,head,lines:[w[0],...w.slice(1).map((x,k)=>x&&`${b.table.head[k+1]}: ${x}`).filter(Boolean)]}));
+    else if(b.dos) for(const [k,t,l] of [['do','Do',b.dos],['dont','Don’t',b.donts]]) l.forEach((x,j)=>out.push({u:`${i}-${k}${j}`,head,lines:[t+': '+plain(x)]}));
     else if(b.screens) b.screens.forEach(s=>out.push({u:''+i,head:s.title,lines:[s.title,...s.rows.filter(o=>o.c||o.tick&&o.s).map(o=>`${o.c||o.tick}: ${o.s}`)]}));
     else if(b.links) b.links.forEach(l=>out.push({u:'',head,lines:[l.t]}));
     else out.push({u:''+i,head,lines:[plain(b.p||b.note||b.warn||b.lore||'')]});
@@ -554,14 +567,15 @@ function side(c,r,h,bk,pre){
   $('side').innerHTML='<nav aria-label="Site"><ul class="tree"><li'+tint()+'><a href="#campaigns"'+(c||bk||h==='welcome'?'':' aria-current="page"')+'>All campaigns</a><ul>'+(site.welcome?`<li><a href="#welcome"${cur('welcome')}>Welcome</a></li>`:'')+(site.shared||[]).map(m=>item(null,m,'','campaigns')).join('')+'</ul></li>'+
     site.campaigns.map(x=>`<li${tint(x)}><a href="#${esc(x.slug)}"${cur(x.slug)}>${esc(read(x)?.name||x.name)}</a>${x===c?'<ul>'+menu(x).map(m=>item(x,m,x.slug+'-',x.slug)).join('')+'</ul>':''}</li>`).join('')+'</ul></nav>';
 }
-let shown;
-const state=()=>{$('state').innerHTML=site.campaigns.map(c=>`<li${tint(c)}><a href="#${esc(c.slug)}">${esc(c.short||c.name)} <b>${esc(status(c))}</b></a></li>`).join('');document.documentElement.style.setProperty('--state',$('state').offsetHeight+8+'px')};
+let shown,last;
+const state=()=>{$('state').innerHTML=site.campaigns.map(c=>`<li${tint(c)}><a href="#${esc(c.slug)}">${esc(c.short||c.name)} <b>${esc(status(c))}</b></a></li>`).join('');bar()};
+const bar=()=>document.documentElement.style.setProperty('--state',($('state').hidden?$('coming').hidden?-8:$('coming').offsetHeight:$('state').offsetHeight)+8+'px'); // phones: this row scrolls away, the menu stays
 let tick='';const beat=()=>site.campaigns.map(c=>status(c)+signup(c)).join(); // redraw when a phase or the sign-up window ends
-setInterval(()=>{if(!site) return;if(shown) $('clock').textContent=clock(shown);const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only, no requests
+setInterval(()=>{if(!site) return;if(shown){$('clock').textContent=clock(shown);coming(shown)}const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only, no requests
 function draw(){
   let h=location.hash.slice(1);
   const lost=books.find(b=>!site.shared?.some(m=>m.book===b.slug)&&(h===b.slug||h.startsWith(b.slug+'-'))); // links from before the rules moved into campaigns
-  if(lost){const c=site.campaigns.find(c=>bks(c).includes(lost));if(c){location.replace('#'+c.slug+'-'+h);return}}
+  if(lost){const c=last&&bks(last).includes(lost)?last:site.campaigns.find(c=>bks(c).includes(lost));if(c){location.replace('#'+c.slug+'-'+h);return}}
   const c=site.campaigns.find(c=>h===c.slug||h.startsWith(c.slug+'-')), pre=c?c.slug+'-':'', rest=c?h.slice(pre.length):h;
   const m=c&&menu(c).find(m=>m.view&&views[m.view]&&m.view===rest);
   const bk=(c?bks(c):books.filter(b=>site.shared?.some(m=>m.book===b.slug))).find(b=>rest===b.slug||rest.startsWith(b.slug+'-')), sec=bk?.sections.find(x=>rest===bk.slug+'-'+x.slug);
@@ -575,12 +589,12 @@ function draw(){
   if(m) trail.push(['',esc(m.label)]);
   if(bk) trail.push([`<a href="#${pre}${bk.slug}">${esc(bk.label)}</a>`,esc(bk.label)]);
   if(sec) trail.push(['',esc(sec.title)]); if(wel) trail.push(['','Welcome']);
-  $('crumbs').innerHTML=trail.map((x,i)=>i<trail.length-1?x[0]:x[1]).join(' » ');
+  $('crumbs').innerHTML=trail.length>1?trail.map((x,i)=>i<trail.length-1?x[0]:x[1]).join(' » '):'';
   const f=(c?[r]:site.campaigns.map(read)).filter(Boolean).map(x=>x.fetched).sort()[0];
   $('when').textContent=f&&!bk&&!wel?' | Stats updated '+new Date(f).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
-  const front=!c&&!bk&&!wel; $('clock').hidden=!c; if(c) $('clock').textContent=clock(c); $('state').hidden=!front; if(front) state();
+  const front=!c&&!bk&&!wel; $('clock').hidden=!c; if(c) $('clock').textContent=clock(c); $('state').hidden=!front; if(front) state(); coming(c); bar();
   const typing=document.activeElement?.id==='q'?[$('q').selectionStart,$('q').selectionEnd]:null;
-  kwShut();where_={c,sec};shown=c;
+  kwShut();where_={c,sec};shown=c;if(c) last=c;
   side(c,r,h,bk,pre); bk?book(bk,sec,pre):c?(m?views[m.view](c,r):hub(c,r)):wel?welcome():home();
   find(); if(typing&&$('q')){$('q').focus({preventScroll:true});$('q').setSelectionRange(...typing)}
 }
@@ -605,7 +619,7 @@ const menuOpen=on=>{if(on)document.documentElement.style.setProperty('--under',$
 $('open').addEventListener('click',()=>menuOpen(!document.documentElement.classList.contains('menu-open')));
 $('side').addEventListener('click',e=>{if(e.target.closest('a')&&!e.target.closest('[aria-expanded]')) menuOpen(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape') menuOpen(false)});
-matchMedia('(max-width:640px)').addEventListener('change',()=>{menuOpen(false);if(site) state()});
+matchMedia('(max-width:640px)').addEventListener('change',()=>{menuOpen(false);if(site) bar()});
 addEventListener('hashchange',()=>{if(site){draw();land()}});
 const text=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(f);return r.text()});
 // ---- New versions of the site itself. Each release carries a higher number in <meta name="version"> and in sw.js.

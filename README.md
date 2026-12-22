@@ -25,9 +25,11 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
     "now": { "phase": "Downtime", "ends": "2027-01-03" }
 
+**Set Deaths/Retired by hand.** Add `"gone": 9` to a campaign. Without it, the site counts killed and retired gangers from the rosters.
+
 **Rules and sign-ups per campaign.** `books` lists which rules a campaign shows, and `"signup": true` adds the sign-up link.
 
-**Show a button in the guide.** In `rules.json`, write `[[Save]]` to make the word look like a button. `[[edit:Edit]]`, `[[swords:...]]`, `[[book:...]]` and `[[dots:...]]` add an icon. `**words**` makes them bold.
+**Show a button in the guide.** In `rules.json`, write `[[Save]]` to make the word look like a button. `[[edit:Edit]]`, `[[swords:...]]`, `[[book:...]]` and `[[dots:...]]` add an icon. `**words**` makes them bold, and `[words](#tools-guide-post-cycles)` links to another page of the site (use the part of its address after the `#`, sign included).
 
 **The guide's drawn menus.** These are the `screens` blocks in `rules.json`. The words, and the step numbers (`n`), can be edited there.
 

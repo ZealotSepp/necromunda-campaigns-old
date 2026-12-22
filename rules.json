@@ -804,15 +804,18 @@
      "title": "At a Glance",
      "blocks": [
       {
-       "p": "Mundamanager is where your gang, challenges and battles are recorded. You set up once, then repeat the same loop every cycle."
+       "p": "Mundamanager is where you manage your gang, issue and receive challenges, and record your battles."
       },
       {
-       "h": "Once, before the campaign"
+       "h": "Before the Campaign Starts"
       },
       {
        "ol": [
         {
-         "t": "Join the campaign and roll your Gang Tactics."
+         "t": "[Join the campaign](#tools-guide-getting-started)."
+        },
+        {
+         "t": "Roll your Gang Tactics."
         }
        ]
       },
@@ -839,6 +842,21 @@
        ]
       },
       {
+       "h": "Do’s and Don’ts"
+      },
+      {
+       "dos": [
+        "**Record XP** for your battles in Live Battles, including Participation XP.",
+        "**Record Lasting Injuries** (including Captured results) in Live Battles.",
+        "**Issue rewards** in Live Battles."
+       ],
+       "donts": [
+        "**Award credits or XP** outside of Live Battles without checking [XP Outside of Battles](#tools-guide-assigning-xp).",
+        "**Delete** retired or dead models.",
+        "**Hesitate to ask** if there is a question."
+       ]
+      },
+      {
        "h": "Where things are"
       },
       {
@@ -853,7 +871,7 @@
           "Your Gang › [[Campaign]] › the campaign’s link › [[Battles]]"
          ],
          [
-          "Return to a live battle",
+          "Return to a Live Battle",
           "The campaign’s [[Battles]] tab, or your own Gang’s [[Battles]] tab"
          ],
          [
@@ -1046,13 +1064,14 @@
        }
       },
       {
-       "p": "If they still haven’t been rolled by your scheduled battle time, roll the Scenario together with both Players present."
+       "warn": "If the Scenario still hasn’t been rolled by your scheduled battle time, roll it together with both Players present.",
+       "label": "Arbitrator hasn’t rolled?"
       },
       {
        "h": "More than one challenge"
       },
       {
-       "p": "Click [[Add]] beside Challenges to issue another in the same cycle. You can only pick yourself as the challenger, and your campaign’s Challenge Rules still apply."
+       "p": "Click [[Add]] beside Challenges to issue another in the same cycle. You can only pick yourself as the challenger, and your campaign’s [Challenge Rules](#campaign-rules-challenges) still apply."
       }
      ]
     },
@@ -1136,13 +1155,18 @@
       {
        "ol": [
         {
-         "t": "On the accepted challenge, click [[swords:Start Battle]]."
+         "t": "On the accepted challenge, click [[swords:Start Battle]]. This creates the Live Battle."
         },
         {
-         "t": "Hit [[Select Crew]] on your gang and pick your crew using the table below."
-        },
-        {
-         "t": "Hit [[Ready]]. The battle begins once both gangs are ready."
+         "t": "You’re brought into the Live Battle automatically. Hit [[Select Crew]] on your gang and pick your crew.",
+         "sub": [
+          {
+           "t": "Lost your place? Return from the campaign’s [[Battles]] tab, or your own Gang’s [[Battles]] tab."
+          },
+          {
+           "t": "Leaving the screen is fine. Just don’t hit [[Cancel Battle]]."
+          }
+         ]
         }
        ]
       },
@@ -1196,7 +1220,7 @@
             ]
            ],
            "b": [
-            "Roll"
+            "Roll|hot"
            ]
           },
           {
@@ -1216,6 +1240,9 @@
          ]
         }
        ]
+      },
+      {
+       "h": "Crew roll examples"
       },
       {
        "table": {
@@ -1239,7 +1266,12 @@
        "p": "Reinforcements are added later, during the battle."
       },
       {
-       "p": "You can leave this screen and come back from either [[Battles]] tab. Just don’t hit [[Cancel Battle]]."
+       "ol": [
+        {
+         "t": "Hit [[Ready]]. The battle begins once both gangs are ready."
+        }
+       ],
+       "start": 3
       }
      ]
     },
@@ -1279,13 +1311,13 @@
       {
        "screens": [
         {
-         "title": "Live battle",
+         "title": "Live Battle",
          "rows": [
           {
            "l": "Your Gang",
            "s": "Attacker",
            "b": [
-            "Reinforcements"
+            "Reinforcements|hot"
            ]
           },
           {
@@ -1309,8 +1341,8 @@
          "rows": [
           {
            "b": [
-            "Add XP",
-            "Add Lasting Injury"
+            "Add XP|hot",
+            "Add Lasting Injury|hot"
            ],
            "wide": 1
           }
@@ -1390,7 +1422,7 @@
      "title": "End the Battle",
      "blocks": [
       {
-       "p": "Only the Arbitrator, or the player who started the battle, can end it. Do these steps for **both gangs**."
+       "p": "Only the Arbitrator, or the player who started the Live Battle, can end it. Do these steps for **both gangs**."
       },
       {
        "ol": [
@@ -1407,14 +1439,14 @@
          "t": "Each Player checks their own XP, credits and rep, then hits [[Ready]]."
         },
         {
-         "t": "The Arbitrator or whoever started the battle hits [[Complete Battle]], picks the winner and confirms."
+         "t": "The Arbitrator or whoever initiated the Live Battle hits [[Complete Battle]], picks the winner and confirms."
         }
        ]
       },
       {
        "screens": [
         {
-         "title": "Live battle",
+         "title": "Live Battle",
          "rows": [
           {
            "h": "Face Off / Burn Them Out",
@@ -1482,13 +1514,13 @@
        "warn": "Hit End Battle, **not Cancel Battle**."
       },
       {
-       "p": "Mundamanager reminds you if you forgot Participation XP. The Post-Battle report then posts in the Discord by itself."
+       "p": "Mundamanager reminds you if you forgot Participation XP. The Post-Battle report then posts in the Discord automatically."
       }
      ]
     },
     {
      "slug": "assigning-xp",
-     "title": "XP Outside a Battle",
+     "title": "XP Outside of Battles",
      "blocks": [
       {
        "p": "Battle XP is added during the battle. For anything else, use [[Add XP]] on the ganger’s profile."
@@ -1524,12 +1556,6 @@
       },
       {
        "p": "In [[Add XP]], type a negative number in the amount box. You can’t give a reason for this yet."
-      },
-      {
-       "h": "Credits and reputation"
-      },
-      {
-       "p": "The Arbitrator normally adds these. Occupation Phase wins and completed live battles are done automatically."
       }
      ]
     },
@@ -1546,7 +1572,7 @@
          "t": "Open your Gang’s [[Campaign]] tab and go to Post-Cycle Sequence."
         },
         {
-         "t": "Under Collect Income, tick each Territory you want income from."
+         "t": "Under Collect Income, tick each Territory you want income from. Leave it unticked to use its ability instead."
         },
         {
          "t": "Choose a Post-Cycle action for each available Ganger."
@@ -1555,7 +1581,7 @@
          "t": "Hit [[Complete]] at the bottom."
         },
         {
-         "t": "Buy equipment or hire new models."
+         "t": "Buy equipment and hire new models."
         }
        ]
       },
@@ -1604,10 +1630,7 @@
        ]
       },
       {
-       "h": "Using a Territory’s special ability instead"
-      },
-      {
-       "p": "Leave that Territory unticked, then:"
+       "h": "Using a Territory’s ability"
       },
       {
        "table": {
@@ -1672,7 +1695,7 @@
          ],
          [
           "Trading Post",
-          "Items from a Visit Trading Post action. Your TP is added automatically."
+          "Items from a Visit Trading Post action. Your TP is added automatically if this action was performed."
          ],
          [
           "Unrestricted",
@@ -1734,7 +1757,7 @@
            "t": "A display UI like Dunamis would come after this."
           },
           {
-           "t": "No UI display is the lowest. Gang rosters are required to be applied to the table cards at each side of the Quickstart table if used."
+           "t": "No UI display is the lowest. Gang rosters are required to be applied to the table cards at each side of the Quickstart table."
           }
          ]
         },
