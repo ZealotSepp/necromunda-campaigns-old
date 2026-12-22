@@ -1,0 +1,776 @@
+{
+ "books": [
+  {
+   "slug": "campaign-rules",
+   "label": "Campaign Rules",
+   "sections": [
+    {
+     "slug": "pre-campaign",
+     "title": "Pre-Campaign Rules",
+     "blocks": [
+      {
+       "h": "Territory Assignment"
+      },
+      {
+       "ol": [
+        {
+         "t": "As per the CRB, Factions with journals may roll on their territory tables."
+        }
+       ]
+      },
+      {
+       "h": "Gang Creation Rules"
+      },
+      {
+       "ol": [
+        {
+         "t": "Standard 1000 rating start."
+        },
+        {
+         "t": "Gangs are encouraged to create a lore and background for their Gang and Individual Models. Incentives for doing so at Gang creation are as follows:",
+         "sub": [
+          {
+           "t": "Gang Backstory: +1XP to three different models of the Players choice."
+          },
+          {
+           "t": "Model Backstories: +1XP to each model for their own backstories."
+          }
+         ]
+        },
+        {
+         "t": "Released and future released House Journal content is permissible. With the exception of the added Gang special ability:",
+         "sub": [
+          {
+           "t": "Escher Chem Alchemy"
+          },
+          {
+           "t": "Goliath Gene Smithing"
+          },
+          {
+           "t": "Orlock Legendary Names"
+          }
+         ]
+        },
+        {
+         "t": "No enduring gangs - although I am open to future campaigns that I run featuring gangs from this one.",
+         "sub": [
+          {
+           "t": "Remaking a previous gang from scratch with the standard 1000 point creation rules is allowed."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "etiquette",
+     "title": "Etiquette/Arbitrator’s Toolkit Related Rules",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Pre-Measuring is allowed."
+        },
+        {
+         "t": "Stray Shots, Target Priority, and Walking Fire from the Arbitrator’s Toolkit are not used. Players may use these on a per-battle basis, but only if they both agree."
+        },
+        {
+         "t": "Players are discouraged from abusing or stacking mechanics. Some examples of this would be:",
+         "sub": [
+          {
+           "t": "Stacking Meltas on Gang Creation."
+          },
+          {
+           "t": "Stacking the Infiltrate Skill on as many gangers as possible."
+          },
+          {
+           "t": "Any sort of list tailoring behavior."
+          }
+         ]
+        },
+        {
+         "t": "Directly from CRB - Take Backs & Changing One’s Mind:",
+         "sub": [
+          {
+           "t": "It is not uncommon for players of any game to second guess themselves occasionally, saying they are about to do something before immediately changing their mind. As a general rule, players should be tolerant of this in their opponents, as they will likely do it themselves!"
+          },
+          {
+           "t": "However, once dice have been rolled for any reason, players must abide by their decision; they can no longer go back and change anything that came before the dice roll."
+          },
+          {
+           "t": "This also insinuates changing “Move” actions to the “Dash” action on the fly is allowed, as a good example of application."
+          }
+         ]
+        },
+        {
+         "t": "If you recognize something frequently comes up as interpretable in your games, then begin to discuss these things with your opponent prior to starting the first round."
+        },
+        {
+         "t": "If an opponent provides leniency in a rule, such as for cover distinction or Line of sight, then the same leniency should be given in return."
+        },
+        {
+         "t": "It is requested that Players quickly refer to the book when there is a rule in question, rather than guess or speculate.",
+         "sub": [
+          {
+           "t": "If each Player frequently refers to the rules in this fashion, the entire field becomes more knowledgeable and play becomes faster."
+          }
+         ]
+        },
+        {
+         "t": "Speak to and treat others how you would like to be."
+        },
+        {
+         "t": "Most importantly, have fun! Play to win but remember: it’s just Munda!"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "challenges",
+     "title": "Challenge Rules",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "For the first round of each cycle Players will issue challenges to another gang, starting with the lowest rated gang.",
+         "sub": [
+          {
+           "t": "A random order is used for Cycle 1."
+          }
+         ]
+        },
+        {
+         "t": "When the challenge is made, the challenger will also pick a territory to fight over."
+        },
+        {
+         "t": "No denials are allowed for this first round.",
+         "sub": [
+          {
+           "t": "Attempt to schedule ASAP, and alert the Arbitrator of potential issues."
+          },
+          {
+           "t": "This means higher rated gangs have the disadvantage of not choosing their opponent or the territory they fight over."
+          }
+         ]
+        },
+        {
+         "t": "After the first challenge round, players are free to openly challenge whoever they like.",
+         "sub": [
+          {
+           "t": "Choosing an unclaimed territory in the occupation phase."
+          },
+          {
+           "t": "Or a territory owned by the challenged gang in the takeover phase."
+          },
+          {
+           "t": "Denying a challenge bears no penalty."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "scheduling",
+     "title": "Scheduling",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "**Cycles will last two weeks.**"
+        },
+        {
+         "t": "Battles are scheduled independently by the participating Players."
+        },
+        {
+         "t": "If after a challenge is accepted and Players cannot schedule a time, they are encouraged to mutually cancel the battle/challenge."
+        },
+        {
+         "t": "Players **may** issue/accept multiple challenges past the first, even before the resolution of the first. This comes with risks of injuries sustained in the first battle hindering your opportunity to field a full strength crew. Players may back out, subject to point 5."
+        },
+        {
+         "t": "If Players back out of an accepted challenge, the territory at stake is immediately gained by the opposing Player (no rep gain). This penalty extends past the first challenge (due to Accepting)."
+        },
+        {
+         "t": "Past the first challenge, Point 5 penalties don’t apply if a player backs out <24 hours after accepting it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "scenario-generation",
+     "title": "Scenario Generation",
+     "blocks": [
+      {
+       "p": "Scenarios for battles will be rolled by the Arbitrator prior to the battle. In the event the players meet at their scheduled battle time before the Arbitrator can do this, they will roll it together per the Scenario Generation Rules outlined in the CRB, with the following exceptions:"
+      },
+      {
+       "h": "Auto-rerolls"
+      },
+      {
+       "p": "Always begin with the deployment roll, as in the CRB: Deployment > Objective > Crew."
+      },
+      {
+       "table": {
+        "head": [
+         "Deployment",
+         "Reroll these objectives",
+         "Crew"
+        ],
+        "rows": [
+         [
+          "Sniping Range",
+          "Object Lesson, Burn Them Out",
+          ""
+         ],
+         [
+          "Face Off",
+          "",
+          "Reroll Surprise Attack"
+         ],
+         [
+          "Stand Off",
+          "",
+          "Reroll Surprise Attack"
+         ],
+         [
+          "Free for All",
+          "Flank ’em, Tunnel Clash",
+          "Reroll Surprise Attack"
+         ],
+         [
+          "Ambush",
+          "Flank ’em, Burn Them Out, Tunnel Clash",
+          "If the King of the Hive objective is rolled, select the Surprise Attack crew."
+         ],
+         [
+          "Chance Encounter",
+          "Burn Them Out, Tunnel Clash",
+          ""
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Side objectives"
+      },
+      {
+       "table": {
+        "head": [
+         "Side objective",
+         "Reroll it when"
+        ],
+        "rows": [
+         [
+          "Spread Unrest",
+          "The deployment is Chance Encounter or Sniping Range."
+         ],
+         [
+          "Maiden, Mother, Matriarch",
+          "The objective is Flank ’em, Tunnel Clash, or Burn Them Out."
+         ],
+         [
+          "Hunt Together",
+          "The Gang receiving the side job has no models not in recovery with the Pet subtype."
+         ],
+         [
+          "Wreck the Place!",
+          "The deployment is Sniping Range or Chance Encounter."
+         ]
+        ]
+       }
+      },
+      {
+       "note": "The above Scenario and Side Objective re-rolls are subject to change based on BOTH battle results and feedback."
+      }
+     ]
+    },
+    {
+     "slug": "objectives",
+     "title": "Objective Rules",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Placing Objectives: Unless specified by the objective (Burn Them Out), **Players may not place objectives inside of their own deployment zones**."
+        },
+        {
+         "t": "Controlling Objectives: **Objective XP can be earned even on contested objectives** (still +1XP for one friendly model per objective per round and +1XP per model per battle)."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "additional-scenario",
+     "title": "Additional Scenario Rules",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Visibility (X”) is to be agreed upon by the Players.",
+         "sub": [
+          {
+           "t": "If neither wants it, it is not rolled for."
+          },
+          {
+           "t": "If both want it, then roll for it on the visibility table from the CRB."
+          },
+          {
+           "t": "If only one Player wants it, a roll off is made to determine whether visibility is to be used.",
+           "sub": [
+            {
+             "t": "Then roll for it or not depending on the winner."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "gang-tactics",
+     "title": "Gang Tactics Rules and Ruling",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Gang Tactics are chosen and played with HIDDEN.",
+         "sub": [
+          {
+           "t": "Players will provide their opponent with their list of available tactics."
+          }
+         ]
+        },
+        {
+         "t": "Grenade Bouquet tactic is only usable with Wargear."
+        },
+        {
+         "t": "Chain Attack Action does not give another Fight action."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "handicap",
+     "title": "Handicap Ruling",
+     "blocks": [
+      {
+       "p": "RAW (Gang Rating) using the CRB and Most Wanted rules addition with the following exception:"
+      },
+      {
+       "ol": [
+        {
+         "t": "The rating difference used to temporarily add Dramatis Personae to your gang may be split between multiple DP models equal to or less than your rating gap from your opponent."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "map-selection",
+     "title": "Map Selection",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Players can agree to any 3’x3’ or 4’x4’ battlefield."
+        },
+        {
+         "t": "If an agreement cannot be made, players will randomly determine which battlefield is used:",
+         "sub": [
+          {
+           "t": "Use 3’x3’ if the total models to be fielded is less than or equal to 10 models (including reinforcements)."
+          },
+          {
+           "t": "Otherwise use a 4’x4’."
+          },
+          {
+           "t": "Players select the same amount of battlefields (1 minimum) and randomly determine which to play."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "post-battle-reports",
+     "title": "Post-Battle Reports",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Gangs are encouraged to continue their own Narrative through their Post-Battle Reports."
+        },
+        {
+         "t": "Once per Post-Battle, each Player may provide their own Post-Battle Report in their own way (‘matter-of-factly’ or ‘narratively’).",
+         "sub": [
+          {
+           "t": "This earns that Player’s gang +1XP to be awarded to a model of their choice."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "downtime",
+     "title": "Downtime Ruling",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Downtime will follow RAW.",
+         "sub": [
+          {
+           "t": "“All gangs gain 250 credits to spend on new equipment from their gang equipment list and/or recruit new models during this Cycle’s Post-cycle Sequence.”"
+          },
+          {
+           "t": "“These Credits must be spent now and cannot be added to the gang’s Stash. Gangs may supplement these credits with extra credits from their Stash.”"
+          },
+          {
+           "t": "Downtime has a normal Post-Cycle, including Post-Cycle Actions and Collecting Income."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "actions",
+     "title": "Action Rulings",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "When charging Vehicles, a model may declare they are engaged with the Vehicle at the end of the charge if they are within 1” of any part of that Vehicle."
+        },
+        {
+         "t": "Models do not consider themselves “Friendly Models”."
+        },
+        {
+         "t": "Models are not considered to be within X” of themselves."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "weapons",
+     "title": "Weapons and Weapon Trait Rulings",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Knockback does not “stack”."
+        },
+        {
+         "t": "Hand Weapon is not usable with a light weapon available (as per CRB). However, if the light weapon is Out of Ammo it is not available."
+        },
+        {
+         "t": "Players may not buy equipment from other Players via the Player Market system that they would normally not be able to obtain via their equipment list or a trip to the Trading Post."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "conditions",
+     "title": "Condition Rulings",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "To check if the Frenzy Condition triggers, measure the distance of the activating model to the enemy model with the shortest pathing measurement. If the charge distance would be over the activating model’s Movement characteristic +6”, Berserker does not trigger."
+        },
+        {
+         "t": "Concussive stacks."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "skills",
+     "title": "Skill Rulings",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Models with Bulging Biceps may use the greater characteristic between Initiative and Strength for determining how far the model can move before or after a Braced Shot."
+        },
+        {
+         "t": "Berserk has no effect until Enabled. When activating a model with Berserk, the Player controlling the model may choose to Enable it. If they do, they gain the Frenzy condition until the end of the battle."
+        },
+        {
+         "t": "Wyrd powers manifested are automatically maintained that turn."
+        },
+        {
+         "t": "Wyrds that roll 12 on the advancement table may not take Wyrd powers normally unavailable to them."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "cycle-6",
+     "title": "Cycle 6",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "In Cycle 6, Gangs may perform Advancements and buy from their Equipment list in the Post-Battle phase, vice the Post-Cycle."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "accolades",
+     "title": "Accolades",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "At the end of the campaign I will assign RAW accolades as well as award homebrewed accolades such that every gang receives one.",
+         "sub": [
+          {
+           "t": "Performance and participation in the Narrative Events afford more opportunity to make these exciting and fun."
+          },
+          {
+           "t": "I would like to employ Player voting for some of these."
+          }
+         ]
+        },
+        {
+         "t": "Players may work with the Arbitrator to figure out their Gang’s conclusion at the conclusion of the campaign:",
+         "sub": [
+          {
+           "t": "Riding off into the sunset,"
+          },
+          {
+           "t": "In shambles,"
+          },
+          {
+           "t": "Or ready to be an enduring Gang…"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "disagreements",
+     "title": "Player Disagreements",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "If no default ruling is presented, whether here, in the CRB, or any supplemental material then:",
+         "sub": [
+          {
+           "t": "Players will attempt to come to an agreement."
+          },
+          {
+           "t": "Per RAW, if no agreement can be made, decide by a roll-off."
+          }
+         ]
+        },
+        {
+         "t": "Players come in all different skill-levels, competitiveness, and play-styles. Come with that understanding, whichever side of the fence you sit. Be courteous to one another always."
+        },
+        {
+         "t": "If for any reason there is a concern about a Player’s conduct by more than two Players, the Player will be warned about their alleged misconduct. If the complaints continue, and evidence of misconduct is brought forth, that Player will be removed from the campaign."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "narrative-events",
+   "label": "Narrative Events",
+   "sections": [
+    {
+     "slug": "hook",
+     "title": "Campaign Hook",
+     "blocks": [
+      {
+       "h": "As the Dust Falls"
+      },
+      {
+       "lore": "With the dust finally settled after the chaotic ousting of the Aranthian Rebellion, Pax Helmawr reigns once again. The Houses have all firmly re-established their industrial grasp. And although they continue to vie for territory, Helmawr’s reign and its implied degrees of cooperation firmly re-introduce productivity."
+      },
+      {
+       "lore": "But the Noble Houses still worry. Whispers of the rebellion re-igniting grow amongst the spires. The rumors slip down slowly to the Underhive, where they thrive and rapidly spread. Unrest is growing. The Scum don’t know whether these words hold weight, for them it is simply a distraction from the next Cycle. To Lord Helmawr, it is a serious matter."
+      },
+      {
+       "lore": "He has not stopped his clandestine operations; rooting out the remnants of his opposition. He knows that the rumors are not just that. The truth is, the threat now resides deep inside of Hive Primus, into the far reaches of the Underhive outside his grasp."
+      },
+      {
+       "lore": "In secret, he sends a charge - to the six Clan House leaders, and to extraordinarily brave and skilled Bounty Hunters. In this matter, He cannot discriminate when it comes to the ability of the various militant groups of the Hive. Faithful or Heretic, Citizen or Waster - he holds no quarrel, so long as there are results. The snuffing of this rebellion's re-ignition is his only drive."
+      },
+      {
+       "lore": "The Houses and Hivers respond with eager and willing Gangs of their own. Keen to please their Lord Helmawr, they rush to be the first to impress, and earn his favor. The Crown sends word, and gangs of all flags rush to its call. They are dispatched from Hive Primus."
+      },
+      {
+       "lore": "Their destination: Dust Falls. Through the Guilders Pit they travel to Necromunda’s most prominent Underhive trading town, deep under the Palatanite Hive. What will they face? How will they serve the Emperor, and who will gain Lord Helmawr’s favor?"
+      },
+      {
+       "lore": "Of course, these thoughts aren’t on the minds of determined fighters as they pass tunnel-patrolling Orlocks. Their question is always the same:"
+      },
+      {
+       "lore": "What’s in it for them?"
+      }
+     ]
+    },
+    {
+     "slug": "taking-part",
+     "title": "Taking Part",
+     "blocks": [
+      {
+       "p": "The Campaign will feature 7 Narrative Events:"
+      },
+      {
+       "ol": [
+        {
+         "t": "One issued per Cycle. One for Downtime. 7 total. Not Required."
+        },
+        {
+         "t": "Gangs may add models that are in recovery to their crew for Events."
+        },
+        {
+         "t": "Injuries sustained during Narrative Events will be automatic Out Cold unless specified."
+        },
+        {
+         "t": "Use items (i.e. Escher Chems) can be used without expending charges."
+        },
+        {
+         "t": "Scenario rules and rewards will be outlined per event. Maps may be pre-determined. PVP may or may not be an option."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "rewards",
+     "title": "Rewards, Failure and Repeats",
+     "blocks": [
+      {
+       "h": "Claiming rewards"
+      },
+      {
+       "ol": [
+        {
+         "t": "Event rewards are issued when performing the next Post-Cycle.",
+         "sub": [
+          {
+           "t": "Performing previous Cycle events ARE reward eligible, but still subject to the above."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Failure conditions"
+      },
+      {
+       "ol": [
+        {
+         "t": "Some Events may have failure conditions. In the event of a failure condition players still take the results (XP gains) and continue to follow the Narrative as if at least one of the tasked gangs completed the Objective."
+        }
+       ]
+      },
+      {
+       "h": "Repeating an event"
+      },
+      {
+       "ol": [
+        {
+         "t": "Events may be repeated by Players no longer eligible for rewards. They are still “playing to win”. It will not award the Player as the Scenario outlines a second time, even if they obtain a different end result."
+        }
+       ]
+      },
+      {
+       "h": "What events can reward"
+      },
+      {
+       "ol": [
+        {
+         "t": "Events do not reward additional power to Gangs past credits or experience, unless specified in the scenario rules. Examples of this include but are not limited to (list may grow with Gang Journal content):",
+         "sub": [
+          {
+           "t": "Orlock Legendary names gained from XP in a single battle."
+          },
+          {
+           "t": "Chaos Helot battle effects to Post-Cycle action (win or defeat)."
+          },
+          {
+           "t": "Spyrer kill count."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "schedule",
+     "title": "Event Schedule",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "When",
+         "Event"
+        ],
+        "rows": [
+         [
+          "Cycle 1",
+          "Find and interrogate a suspected accomplice, find any leads."
+         ],
+         [
+          "Cycle 2",
+          "Infiltrate a secure location for intel on the Aranthian cell."
+         ],
+         [
+          "Cycle 3",
+          "Interrupt a meeting between Aranthians and a shocking suspect."
+         ],
+         [
+          "Downtime",
+          "Eliminate the head of the Aranthian sympathizers."
+         ],
+         [
+          "Cycle 4",
+          "Sabotage infrastructure to weaken the Aranthian rebels."
+         ],
+         [
+          "Cycle 5",
+          "Assault the fortified position of the Aranthian cell."
+         ],
+         [
+          "Cycle 6",
+          "Showdown against the Aranthian Rebel Leaders."
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

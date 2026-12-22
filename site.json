@@ -1,0 +1,68 @@
+{
+  "refreshMinutes": 30,
+  "colour": "#456f1f",
+  "news": [],
+  "campaigns": [
+    {
+      "slug": "dust-falls",
+      "name": "Dust Falls Campaign",
+      "mundamanagerId": "9a03459c-3346-4589-a10e-defdbc9029c7",
+      "colour": "#a92d14",
+      "start": null
+    },
+    {
+      "slug": "campaign-two",
+      "name": "Campaign two",
+      "mundamanagerId": null,
+      "colour": "#1f5596",
+      "start": null
+    }
+  ],
+  "shared": [
+    {
+      "label": "Necromunda Rules",
+      "note": "Necroraw",
+      "url": "https://necroraw.com.ru"
+    },
+    {
+      "label": "Campaign Rules",
+      "note": "Campaign outline and house rules",
+      "book": "campaign-rules",
+      "icon": "book"
+    },
+    {
+      "label": "Narrative Events",
+      "note": "The story, how events work, and what is coming",
+      "book": "narrative-events",
+      "icon": "story"
+    }
+  ],
+  "menu": [
+    {
+      "label": "Gangs",
+      "note": "Ratings, wealth, games and wins for every gang.",
+      "view": "gangs"
+    },
+    {
+      "label": "Battles",
+      "note": "Results by cycle, and who has met whom.",
+      "view": "battles"
+    },
+    {
+      "label": "Territories",
+      "note": "Who holds what, and what is staked.",
+      "view": "territories"
+    }
+  ],
+  "schedule": {
+    "cycles": 6,
+    "cycleDays": 14,
+    "downtimeAfter": 3,
+    "downtimeDays": 14
+  },
+  "players": {
+    "joercoll": {
+      "timezone": "UTC-5"
+    }
+  }
+}

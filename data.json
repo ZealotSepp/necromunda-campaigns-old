@@ -1,0 +1,594 @@
+{
+ "9a03459c-3346-4589-a10e-defdbc9029c7": {
+  "fetched": "2026-12-22T04:17:00Z",
+  "data": {
+   "campaign": {
+    "campaign_name": "Dust Falls Campaign",
+    "campaign_type_name": "Core Campaign",
+    "status": "Active"
+   },
+   "members": [
+    {
+     "user_info": {
+      "username": "joercoll"
+     },
+     "gangs": [
+      {
+       "status": "ACCEPTED",
+       "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+       "name": "Corrupt Cops",
+       "type": "Palanite Enforcers",
+       "colour": "#0f00ff",
+       "rating": 825,
+       "wealth": 855,
+       "credits": 30,
+       "reputation": 1,
+       "territory_count": 4
+      }
+     ]
+    },
+    {
+     "user_info": {
+      "username": "joercoll"
+     },
+     "gangs": [
+      {
+       "status": "ACCEPTED",
+       "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+       "name": "Jaguars",
+       "type": "Free Ogryns",
+       "colour": "#e8ff00",
+       "rating": 1100,
+       "wealth": 1100,
+       "credits": 0,
+       "reputation": 8,
+       "territory_count": 3
+      }
+     ]
+    },
+    {
+     "user_info": {
+      "username": "joercoll"
+     },
+     "gangs": [
+      {
+       "status": "ACCEPTED",
+       "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+       "name": "Low Lighters",
+       "type": "House Cawdor",
+       "colour": "#ff5a00",
+       "rating": 1000,
+       "wealth": 1030,
+       "credits": 30,
+       "reputation": 1,
+       "territory_count": 4
+      }
+     ]
+    },
+    {
+     "user_info": {
+      "username": "joercoll"
+     },
+     "gangs": [
+      {
+       "status": "ACCEPTED",
+       "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+       "name": "Outlaws",
+       "type": "Venators",
+       "colour": "#000000",
+       "rating": 1255,
+       "wealth": 3115,
+       "credits": 1860,
+       "reputation": 1,
+       "territory_count": 4
+      }
+     ]
+    }
+   ],
+   "available_territories": [
+    {
+     "id": "fb47f842",
+     "name": "Generatorium",
+     "owning_gangs": []
+    },
+    {
+     "id": "b3d1b257",
+     "name": "Tech Bazaar",
+     "owning_gangs": []
+    },
+    {
+     "id": "ac3fe7d0",
+     "name": "Mine Workings",
+     "owning_gangs": []
+    },
+    {
+     "id": "4466080d",
+     "name": "Settlement",
+     "owning_gangs": [
+      {
+       "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+       "name": "Corrupt Cops"
+      }
+     ]
+    },
+    {
+     "id": "395bd91a",
+     "name": "Tunnels",
+     "owning_gangs": []
+    },
+    {
+     "id": "bc05b113",
+     "name": "Mess Shack",
+     "owning_gangs": []
+    },
+    {
+     "id": "66f783a5",
+     "name": "Settlement",
+     "owning_gangs": [
+      {
+       "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+       "name": "Jaguars"
+      }
+     ]
+    },
+    {
+     "id": "156122f9",
+     "name": "Gambling Den",
+     "owning_gangs": [
+      {
+       "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+       "name": "Low Lighters"
+      }
+     ]
+    },
+    {
+     "id": "81aea273",
+     "name": "Settlement",
+     "owning_gangs": [
+      {
+       "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+       "name": "Low Lighters"
+      }
+     ]
+    },
+    {
+     "id": "1462fd92",
+     "name": "Fighting Pit",
+     "owning_gangs": [
+      {
+       "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+       "name": "Corrupt Cops"
+      }
+     ]
+    },
+    {
+     "id": "bfbbd67d",
+     "name": "Collapsed Dome",
+     "owning_gangs": []
+    },
+    {
+     "id": "431c9f95",
+     "name": "Settlement",
+     "owning_gangs": [
+      {
+       "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+       "name": "Outlaws"
+      }
+     ]
+    },
+    {
+     "id": "b53bbbf1",
+     "name": "Promethium Cache",
+     "owning_gangs": [
+      {
+       "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+       "name": "Corrupt Cops"
+      }
+     ]
+    },
+    {
+     "id": "43320ec2",
+     "name": "Corpse Farm",
+     "owning_gangs": [
+      {
+       "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+       "name": "Outlaws"
+      }
+     ]
+    },
+    {
+     "id": "8b24e56a",
+     "name": "Old Ruins",
+     "owning_gangs": [
+      {
+       "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+       "name": "Low Lighters"
+      }
+     ]
+    },
+    {
+     "id": "06474356",
+     "name": "Synth Still",
+     "owning_gangs": []
+    },
+    {
+     "id": "b251d898",
+     "name": "Old Ruins",
+     "owning_gangs": []
+    },
+    {
+     "id": "ffc82c2c",
+     "name": "Mine Workings",
+     "owning_gangs": [
+      {
+       "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+       "name": "Jaguars"
+      }
+     ]
+    },
+    {
+     "id": "ffa2a2b7",
+     "name": "Rogue Doc Shop",
+     "owning_gangs": []
+    },
+    {
+     "id": "bfc00a32",
+     "name": "Promethium Cache",
+     "owning_gangs": []
+    },
+    {
+     "id": "59adf50d",
+     "name": "Mess Shack",
+     "owning_gangs": [
+      {
+       "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+       "name": "Outlaws"
+      }
+     ]
+    },
+    {
+     "id": "59354b2e",
+     "name": "Fence Hangout",
+     "owning_gangs": []
+    },
+    {
+     "id": "282d1ab7",
+     "name": "Drinking Hole",
+     "owning_gangs": [
+      {
+       "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+       "name": "Jaguars"
+      }
+     ]
+    },
+    {
+     "id": "8b8cea1b",
+     "name": "Bullet Den",
+     "owning_gangs": [
+      {
+       "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+       "name": "Outlaws"
+      }
+     ]
+    },
+    {
+     "id": "4b167514",
+     "name": "Bounty Den",
+     "owning_gangs": [
+      {
+       "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+       "name": "Low Lighters"
+      }
+     ]
+    },
+    {
+     "id": "dae9bac3",
+     "name": "Bone Shrine",
+     "owning_gangs": [
+      {
+       "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+       "name": "Corrupt Cops"
+      }
+     ]
+    }
+   ],
+   "battle_logs": [
+    {
+     "id": "2d85fe7b",
+     "created_at": "2026-12-22T04:15:44Z",
+     "status": "challenge_accepted",
+     "cycle": 2,
+     "scenario_name": "",
+     "campaign_territory_id": "59354b2e",
+     "territory_name": "Fence Hangout",
+     "participants": [
+      {
+       "gang_id": "55c62ed9-54f5-4361-934e-d1912621cd2e"
+      },
+      {
+       "gang_id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1"
+      }
+     ],
+     "challenger_gang_id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+     "challenged_gang_id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+     "attacker": {
+      "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+      "name": "Jaguars"
+     },
+     "defender": {
+      "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+      "name": "Low Lighters"
+     },
+     "winners": [],
+     "territory_claimer": null
+    },
+    {
+     "id": "c221a63c",
+     "created_at": "2026-12-22T04:15:04Z",
+     "status": "played",
+     "cycle": 2,
+     "scenario_name": "",
+     "campaign_territory_id": "8b8cea1b",
+     "territory_name": "Bullet Den",
+     "participants": [
+      {
+       "gang_id": "b97a56c2-eb6f-4657-afce-aa1964788ee4"
+      },
+      {
+       "gang_id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd"
+      }
+     ],
+     "challenger_gang_id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+     "challenged_gang_id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+     "attacker": {
+      "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+      "name": "Corrupt Cops"
+     },
+     "defender": {
+      "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+      "name": "Outlaws"
+     },
+     "winners": [
+      {
+       "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+       "name": "Outlaws"
+      }
+     ],
+     "territory_claimer": {
+      "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+      "name": "Outlaws"
+     }
+    },
+    {
+     "id": "bb4b347a",
+     "created_at": "2026-12-22T04:13:59Z",
+     "status": "played",
+     "cycle": 2,
+     "scenario_name": "",
+     "campaign_territory_id": "43320ec2",
+     "territory_name": "Corpse Farm",
+     "participants": [
+      {
+       "gang_id": "55c62ed9-54f5-4361-934e-d1912621cd2e"
+      },
+      {
+       "gang_id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd"
+      }
+     ],
+     "challenger_gang_id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+     "challenged_gang_id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+     "attacker": {
+      "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+      "name": "Jaguars"
+     },
+     "defender": {
+      "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+      "name": "Outlaws"
+     },
+     "winners": [
+      {
+       "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+       "name": "Outlaws"
+      }
+     ],
+     "territory_claimer": {
+      "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+      "name": "Outlaws"
+     }
+    },
+    {
+     "id": "4838d171",
+     "created_at": "2026-12-22T04:13:16Z",
+     "status": "played",
+     "cycle": 2,
+     "scenario_name": "",
+     "campaign_territory_id": "dae9bac3",
+     "territory_name": "Bone Shrine",
+     "participants": [
+      {
+       "gang_id": "b97a56c2-eb6f-4657-afce-aa1964788ee4"
+      },
+      {
+       "gang_id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1"
+      }
+     ],
+     "challenger_gang_id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+     "challenged_gang_id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+     "attacker": {
+      "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+      "name": "Corrupt Cops"
+     },
+     "defender": {
+      "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+      "name": "Low Lighters"
+     },
+     "winners": [
+      {
+       "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+       "name": "Corrupt Cops"
+      }
+     ],
+     "territory_claimer": {
+      "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+      "name": "Corrupt Cops"
+     }
+    },
+    {
+     "id": "6bb6ff2f",
+     "created_at": "2026-12-22T04:08:22Z",
+     "status": "played",
+     "cycle": 1,
+     "scenario_name": "",
+     "campaign_territory_id": "282d1ab7",
+     "territory_name": "Drinking Hole",
+     "participants": [
+      {
+       "gang_id": "b97a56c2-eb6f-4657-afce-aa1964788ee4"
+      },
+      {
+       "gang_id": "55c62ed9-54f5-4361-934e-d1912621cd2e"
+      }
+     ],
+     "challenger_gang_id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+     "challenged_gang_id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+     "attacker": {
+      "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+      "name": "Corrupt Cops"
+     },
+     "defender": {
+      "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+      "name": "Jaguars"
+     },
+     "winners": [
+      {
+       "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+       "name": "Jaguars"
+      }
+     ],
+     "territory_claimer": {
+      "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+      "name": "Jaguars"
+     }
+    },
+    {
+     "id": "8f35ecb2",
+     "created_at": "2026-12-22T04:08:22Z",
+     "status": "played",
+     "cycle": 1,
+     "scenario_name": "",
+     "campaign_territory_id": "1462fd92",
+     "territory_name": "Fighting Pit",
+     "participants": [
+      {
+       "gang_id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd"
+      },
+      {
+       "gang_id": "b97a56c2-eb6f-4657-afce-aa1964788ee4"
+      }
+     ],
+     "challenger_gang_id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+     "challenged_gang_id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+     "attacker": {
+      "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+      "name": "Outlaws"
+     },
+     "defender": {
+      "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+      "name": "Corrupt Cops"
+     },
+     "winners": [
+      {
+       "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+       "name": "Corrupt Cops"
+      }
+     ],
+     "territory_claimer": {
+      "id": "b97a56c2-eb6f-4657-afce-aa1964788ee4",
+      "name": "Corrupt Cops"
+     }
+    },
+    {
+     "id": "a7d184b3",
+     "created_at": "2026-12-22T04:08:22Z",
+     "status": "played",
+     "cycle": 1,
+     "scenario_name": "",
+     "campaign_territory_id": "156122f9",
+     "territory_name": "Gambling Den",
+     "participants": [
+      {
+       "gang_id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1"
+      },
+      {
+       "gang_id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd"
+      }
+     ],
+     "challenger_gang_id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+     "challenged_gang_id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+     "attacker": {
+      "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+      "name": "Low Lighters"
+     },
+     "defender": {
+      "id": "5f7aee9f-0159-492b-bfe0-e3ccf78ac7fd",
+      "name": "Outlaws"
+     },
+     "winners": [
+      {
+       "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+       "name": "Low Lighters"
+      }
+     ],
+     "territory_claimer": {
+      "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+      "name": "Low Lighters"
+     }
+    },
+    {
+     "id": "e4ae0ff7",
+     "created_at": "2026-12-22T04:08:22Z",
+     "status": "played",
+     "cycle": 1,
+     "scenario_name": "",
+     "campaign_territory_id": "4b167514",
+     "territory_name": "Bounty Den",
+     "participants": [
+      {
+       "gang_id": "55c62ed9-54f5-4361-934e-d1912621cd2e"
+      },
+      {
+       "gang_id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1"
+      }
+     ],
+     "challenger_gang_id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+     "challenged_gang_id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+     "attacker": {
+      "id": "55c62ed9-54f5-4361-934e-d1912621cd2e",
+      "name": "Jaguars"
+     },
+     "defender": {
+      "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+      "name": "Low Lighters"
+     },
+     "winners": [
+      {
+       "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+       "name": "Low Lighters"
+      }
+     ],
+     "territory_claimer": {
+      "id": "d76e4e96-1ec6-4ac9-a789-1effb4dc16a1",
+      "name": "Low Lighters"
+     }
+    }
+   ],
+   "captives": [
+    {
+     "fighter_name": "Junker",
+     "original_gang_name": "Outlaws",
+     "holding_gang_name": "Corrupt Cops"
+    }
+   ]
+  }
+ }
+}
