@@ -3,7 +3,7 @@
 <title>Necromunda campaigns</title>
 <meta name="claude:search" content="A Necromunda 2026 campaign hub in a modern dark layout tinted by campaign colour, with an industrial banner, a nested sidebar menu and a retro terminal style news screen of battle results, challenges, captives and leaders. Players pick a campaign, then open its menu for gang standings, every ganger's rating, XP and kills, battles by cycle, matchups and territories, with a cycle countdown. Campaign rules and narrative events have their own searchable pages. The sortable standings table shows each gang's rating, wealth, credits, reputation, games and wins.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612221024">
+<meta name="version" content="202612221046">
 <meta name="theme-color" content="#456f1f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -85,7 +85,7 @@ th[aria-sort=descending] button::after{content:" ↓"}th[aria-sort=ascending] bu
 .stand tbody tr:hover{background:var(--lift)}.stand td:first-child{min-width:180px}td a{font-weight:700;font-size:17px;text-decoration:none}td a:hover{text-decoration:underline}td small{display:block;font-size:14px;line-height:1.4;color:var(--dim)}
 .chip{display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;box-shadow:0 0 0 1.5px #ffffff8c}
 .pick{display:none}.pick.on{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:600}.pick.on select{min-width:200px}
-.fight thead th{padding-block:0}.fight tbody tr:hover{background:var(--lift)}.fight td:first-child{min-width:150px}.fight td:first-child b{font-size:16.5px}.fight th:nth-child(-n+4),.fight td:nth-child(-n+4){text-align:left}.fight .nar{display:none}.gone td{color:var(--dim)}.gone b{text-decoration:line-through}.note{color:var(--dim);font-size:15px;margin-top:14px}
+.fight thead th{padding-block:0}.fight tbody tr:hover{background:var(--lift)}.fight td:first-child{min-width:150px}.fight td:first-child b{font-size:16.5px}.fight th:nth-child(-n+3),.fight td:nth-child(-n+3){text-align:left}.fight .nar{display:none}.gone td{color:var(--dim)}.gone b{text-decoration:line-through}.note{color:var(--dim);font-size:15px;margin-top:14px}
 .m{display:inline-grid;place-items:center;width:26px;height:26px;margin:1px;border-radius:6px;font-size:13px;font-weight:700;color:#fff}.m.W{background:#2f7d3b}.m.L{background:#b03a2e}.m.D{background:#6d6a66}.m.T{background:#f5cf3a;color:#1c1608}
 .mid th,.mid td{text-align:center;padding:8px 7px;height:48px}.mid th:first-child,.mid td:first-child{text-align:left;padding-left:18px;font-weight:600;min-width:120px;position:sticky;left:0;z-index:1;background:var(--panel)}
 .mid .now{background:var(--lift)}.mid thead .now{color:var(--ink)}.mid small{display:block;font-weight:400}.mid .gap{font-weight:400;background:color-mix(in srgb,var(--bg) 60%,var(--panel))}
@@ -116,13 +116,9 @@ mark{background:#f5cf3a;color:#1c1608;border-radius:3px;padding:0 1px}
 .box>.scroll:has(.stand){background:none}.stand thead{display:none}.stand,.stand tbody{display:grid;gap:12px}.stand tr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;background:var(--panel);border-radius:12px}.stand td{border:0;padding:0;text-align:left;font-weight:600;font-size:17px}.stand td::before{content:attr(data-l);display:block;font-size:14px;font-weight:400;color:var(--dim)}.stand td:first-child{grid-column:1/-1;font-weight:400}.stand td:first-child::before{display:none}
 .grid{display:none}.vs{display:block}.vs ul{background:var(--panel);border-radius:12px}.vs li:first-child{border:0}.held th,.held td{padding:11px 7px}.held th:first-child,.held td:first-child{padding-left:14px}
 .read table,.read tbody,.read tr,.read td{display:block}.read thead{display:none}.read td{border:0;padding:3px 0}.read tr{padding:12px 0;border-top:1px solid var(--line)}.read td:empty{display:none}.read td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim)}}
-.alert{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
-#fresh{display:flex;align-items:center;gap:14px;min-height:50px;padding:6px 7px 6px 18px;border:0;border-radius:99px;background:#f5cf3a;color:#1c1608;font:600 16px Archivo,sans-serif;cursor:pointer;box-shadow:0 6px 24px #000a;animation:rise .3s ease-out}#fresh[hidden]{display:none}#fresh b{background:#1c1608;color:#f5cf3a;border-radius:99px;padding:8px 16px}#fresh:hover b{background:#3a2e10}
-@keyframes rise{from{transform:translateY(80px)}}
 footer{border-top:1px solid var(--line);background:color-mix(in srgb,var(--c) 8%,#0d0d0d);color:var(--dim);padding:20px 16px;text-align:center;font-size:14px}footer a{color:inherit}footer a:hover{color:var(--ink)}
 </style>
 <footer><p>Stats provided by <a href="https://www.mundamanager.com" target="_blank" rel="noopener">Munda Manager</a><span id="when"></span></p><p>Unofficial fan site, not affiliated with Games Workshop</p></footer>
-<div class="alert" role="status"><button id="fresh" type="button" hidden><span id="hit"></span><b>Refresh</b></button></div>
 <script>
 {
 const MM='https://www.mundamanager.com', $=i=>document.getElementById(i);
@@ -152,29 +148,32 @@ function read(c){
   return {name:d.campaign?.campaign_name,type:d.campaign?.campaign_type_name,status:d.campaign?.status,gangs,battles:fought.length,fought,challenges:(d.battle_logs||[]).filter(b=>/^challenge_/.test(b.status||'')),captives:d.captives||[],lands:d.available_territories||[],capped:(d.battle_logs||[]).length>=100,fetched:e.fetched};
 }
 
-// Where the numbers come from. A GitHub job (collect.mjs) asks Munda Manager for everyone and saves the result to
-// this repository's "stats" branch; the page reads that. "statsUrl" in site.json overrides the address.
-function statsUrl(){
-  if(site.statsUrl) return site.statsUrl;
-  const m=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname); if(!m) return '';
-  return `https://raw.githubusercontent.com/${m[1]}/${location.pathname.split('/')[1]||location.hostname}/stats/stats.json`;
+// Munda Manager's public feed, asked by the visitor's own browser. Their rules: at most 10 requests a minute, so this
+// never sends more than 9; and answers are kept on the device for refreshMinutes (site.json) before asking again.
+const calls=[];
+async function ask(path){
+  while(calls.filter(t=>Date.now()-t<6e4).length>8) await new Promise(ok=>setTimeout(ok,1000));
+  calls.push(Date.now());
+  const r=await fetch(MM+path); if(!r.ok) throw new Error(r.status);
+  return r.json();
 }
-async function getStats(){
-  const u=statsUrl(); if(!u) return null;
-  try{const r=await fetch(u,{cache:'no-cache'}),s=r.ok&&await r.json();return s&&s.campaigns&&s.gangs?s:null}catch{return null}
-}
-function useStats(s){stats=s;try{localStorage.setItem('stats',JSON.stringify(s))}catch{}}
-// Until the job is set up, each visitor asks Munda Manager for campaign numbers directly,
-// at most once per refreshMinutes. Where that is blocked too, the copy in data.json stays on screen.
+const age=k=>Date.now()-Date.parse(k?.fetched||0), keep=()=>(Number(site.refreshMinutes)||30)*6e4;
+const kept=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+// Campaign numbers, on page load. If Munda Manager can't be reached, the last ones seen stay on screen.
 async function refresh(c){
-  const id=c.mundamanagerId, wait=(Number(site.refreshMinutes)||30)*6e4; if(!id) return;
-  const newer=k=>k&&!(Date.parse(k.fetched)<Date.parse(stats.campaigns[id]?.fetched));
-  try{const k=JSON.parse(localStorage.getItem('mm-'+id)); if(newer(k)){stats.campaigns[id]=k;if(Date.now()-Date.parse(k.fetched)<wait)return}}catch{}
-  try{
-    const r=await fetch(`${MM}/api/campaigns/${id}/data`); if(!r.ok) return;
-    stats.campaigns[id]={fetched:new Date().toISOString(),data:await r.json()};
-    try{localStorage.setItem('mm-'+id,JSON.stringify(stats.campaigns[id]))}catch{}
-  }catch{}
+  const id=c.mundamanagerId; if(!id) return;
+  const k=kept('mm-'+id); if(k&&age(k)<=age(stats.campaigns[id])) stats.campaigns[id]=k;
+  if(k&&age(k)<keep()) return;
+  try{stats.campaigns[id]={fetched:new Date().toISOString(),data:await ask(`/api/campaigns/${encodeURIComponent(id)}/data`)};store('mm-'+id,stats.campaigns[id])}catch{}
+}
+// One gang's roster, only when somebody picks that gang.
+async function roster(id){
+  const k=kept('mmg-'+id); if(k&&age(k)<=age(stats.gangs[id])) stats.gangs[id]=k;
+  if(k&&age(k)<keep()) return;
+  try{const d=await ask(`/api/gangs/${encodeURIComponent(id)}/data`);
+    stats.gangs[id]={fetched:new Date().toISOString(),fighters:d.fighters.map(f=>({name:f.name,type:f.type,subtypes:f.subtypes||[],cost:f.cost||0,xp:f.xp||0,kills:f.kills||0,vehicle:!!f.is_vehicle,is:Object.keys(STATE).filter(x=>f[x])}))};
+    store('mmg-'+id,stats.gangs[id])}catch{}
 }
 
 const ext='target="_blank" rel="noopener"';
@@ -255,7 +254,7 @@ function home(){
     return `<li${tint(c)}><a href="#${esc(c.slug)}">${icon('door')}<div><h2>${esc(r?.name||c.name)}</h2><p>${r?esc([r.type,r.status].filter(Boolean).join(', ')):'Not linked to Munda Manager yet'}</p></div>${r?`<dl class="nums"><div><dt>Gangs</dt><dd>${num(r.gangs.length)}</dd></div><div><dt>Battles</dt><dd>${num(r.battles)}</dd></div></dl>`:''}</a></li>`}).join('')+'</ul>')+
     (site.shared?.length?box('For every campaign',books.length?finder('all','Search rules and events',{bks:books},rows(null,site.shared)):rows(null,site.shared)):'')+'</div>'+news()+'</div>';
 }
-const rows=(c,ms,r)=>{const n=r?{gangs:num(r.gangs.length),gangers:num(fighters(r).filter(f=>!f.gone).length),battles:num(r.battles),territories:`${num(held(r))}<small> of ${num(r.lands.length)} held</small>`}:{};
+const rows=(c,ms,r)=>{const n=r?{gangs:num(r.gangs.length),battles:num(r.battles),territories:`${num(held(r))}<small> of ${num(r.lands.length)} held</small>`}:{};
   return '<ul class="rows">'+ms.map(m=>`<li><a class="row" ${link(c,m)}>${icon(m.icon||m.view||'link')}<div><h2>${esc(m.label)}</h2><p>${esc(m.note)}</p></div>${n[m.view]?`<b>${n[m.view]}</b>`:''}</a></li>`).join('')+'</ul>'};
 function hub(c,r){
   $('main').innerHTML=`<div class="hub">${rows(c,menu(c),r)}${news(c)}</div>`;
@@ -271,19 +270,21 @@ function gangs(c,r){
 // ---- Gangers: every fighter in the campaign, from the collected rosters
 const RANK=['Leader','Champion','Ganger','Prospect','Juve','Brute','Pet','Crew'];
 const STATE={killed:'Dead',retired:'Retired',enslaved:'Enslaved',captured:'Captured',recovery:'In recovery',starved:'Starved'};
-const fcols=[['name','Ganger'],['gang','Gang','w'],['rank','Type','w'],['state','Status','w'],['cost','Rating'],['xp','XP'],['kills','Kills']];
+const fcols=[['name','Ganger'],['rank','Type','w'],['state','Status','w'],['cost','Rating'],['xp','XP'],['kills','Kills']];
 let fsort={k:'cost',d:-1},only='';
-const fighters=r=>r.gangs.flatMap(g=>(stats.gangs[g.id]?.fighters||[]).map(f=>({...f,gid:g.id,gang:g.name,colour:g.colour,rank:RANK.find(x=>f.subtypes.includes(x))||(f.vehicle?'Vehicle':f.subtypes[0]||''),state:f.is.map(x=>STATE[x]||x).join(', '),gone:f.is.some(x=>x==='killed'||x==='retired')})));
+const fighters=g=>(stats.gangs[g.id]?.fighters||[]).map(f=>({...f,rank:RANK.find(x=>f.subtypes.includes(x))||(f.vehicle?'Vehicle':f.subtypes[0]||''),state:f.is.map(x=>STATE[x]||x).join(', '),gone:f.is.some(x=>x==='killed'||x==='retired')}));
+const loading={};
 function gangers(c,r){
-  const all=r?fighters(r):[];
-  if(!all.length){$('main').innerHTML=box('Gangers','<div class="msg"><h2>No gangers yet</h2><p>Rosters show up here once gangs have joined and their stats have been collected.</p></div>');return}
-  if(!r.gangs.some(g=>g.id===only)) only='';
-  const {k,d}=fsort,late=r.gangs.filter(g=>!stats.gangs[g.id]).map(g=>g.name);
+  if(!r?.gangs.length){$('main').innerHTML=box('Gangers','<div class="msg"><h2>No gangers yet</h2><p>Rosters show up here once gangs have joined this campaign on Munda Manager.</p></div>');return}
+  const gs=[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)), g=gs.find(g=>g.id===only)||gs[0]; only=g.id;
+  if(!(g.id in loading)){loading[g.id]=true;roster(g.id).then(()=>{loading[g.id]=false;if(only===g.id&&$('gf')) draw()})}
+  const {k,d}=fsort, all=fighters(g), at=stats.gangs[g.id]?.fetched;
   const val=f=>k==='rank'?(RANK.indexOf(f.rank)+99)%99:f[k];
-  const rows=all.filter(f=>!only||f.gid===only).sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='number'?x-y:!x-!y||x.localeCompare(y))*d||b.cost-a.cost||a.name.localeCompare(b.name)});
-  $('main').innerHTML=box('Gangers',`<div class="pick on"><label for="gf">Gang</label><select id="gf"><option value="">All gangs</option>${[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<option value="${esc(g.id)}"${g.id===only?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>
-  <div class="scroll"><table class="fight"><thead><tr>${fcols.map(([i,l,w])=>`<th scope="col"${w?' class="w"':''}${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="f-${i}" data-f="${i}" title="Sort by ${l==='XP'?l:l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(f=>`<tr${f.gone?' class="gone"':''}><td><b>${esc(f.name||'Unnamed')}</b><small>${esc(f.type)}</small><small class="nar"><span class="chip" style="background:${f.colour}"></span>${esc([f.gang,f.state].filter(Boolean).join(', '))}</small></td><td class="w"><span class="chip" style="background:${f.colour}"></span>${esc(f.gang)}</td><td class="w">${esc(f.rank)}</td><td class="w">${esc(f.state)}</td><td>${num(f.cost)}</td><td>${num(f.xp)}</td><td>${num(f.kills)}</td></tr>`).join('')}</tbody></table></div>
-  ${late.length?`<p class="note">Still collecting: ${esc(list(late))}.</p>`:''}`);
+  const rows=all.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='number'?x-y:!x-!y||x.localeCompare(y))*d||b.cost-a.cost||a.name.localeCompare(b.name)});
+  const table=`<div class="scroll"><table class="fight"><thead><tr>${fcols.map(([i,l,w])=>`<th scope="col"${w?' class="w"':''}${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="f-${i}" data-f="${i}" title="Sort by ${l==='XP'?l:l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(f=>`<tr${f.gone?' class="gone"':''}><td><b>${esc(f.name||'Unnamed')}</b><small>${esc(f.type)}</small>${f.state?`<small class="nar">${esc(f.state)}</small>`:''}</td><td class="w">${esc(f.rank)}</td><td class="w">${esc(f.state)}</td><td>${num(f.cost)}</td><td>${num(f.xp)}</td><td>${num(f.kills)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Roster from ${esc(new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}.</p>`;
+  $('main').innerHTML=box('Gangers',`<div class="pick on"><label for="gf">Gang</label><select id="gf">${gs.map(x=>`<option value="${esc(x.id)}"${x===g?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  ${rows.length?table:`<div class="msg" role="status">${loading[g.id]?'Loading roster…':at?'This gang has no gangers yet.':'This roster could not be loaded. Try again later.'}</div>`}`);
 }
 const zone=p=>Object.entries(site.players||{}).find(([k])=>k.toLowerCase()===p.toLowerCase())?.[1].timezone||'Timezone not set';
 
@@ -451,19 +452,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape') menuOpen(false)});
 matchMedia('(max-width:640px)').addEventListener('change',()=>menuOpen(false));
 addEventListener('hashchange',()=>{if(site){draw();land()}});
 const text=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(f);return r.text()});
-// ---- Refresh button: shown when the GitHub job has been to Munda Manager since this page loaded its numbers.
-// Looks every 5 minutes, only while the page is in view.
-const visited=s=>Object.values(s.campaigns).map(c=>c.fetched).sort().at(-1)||'';
-let looked=Date.now();
-async function look(){
-  if(document.hidden||!statsUrl()||Date.now()-looked<29e4) return;
-  looked=Date.now();newVersion();
-  const s=await getStats(); if(!s||!(visited(s)>visited(stats))) return;
-  $('hit').textContent='Munda Manager checked at '+new Date(visited(s)).toLocaleTimeString([],{timeStyle:'short'});$('fresh').hidden=false;
-}
-$('fresh').addEventListener('click',()=>location.reload());
-setInterval(look,6e4);document.addEventListener('visibilitychange',look);
-
 // ---- New versions of the site itself. Each release carries a higher number in <meta name="version"> and in sw.js.
 // When GitHub has a higher one, the phone's saved copy is replaced; at page load the page then reloads once to show it.
 const mine_v=+document.querySelector('meta[name=version]').content;
@@ -490,10 +478,9 @@ async function updateSite(){
     updateSite();
     site=JSON.parse(await text('site.json'));
     books=await text('rules.json').then(t=>JSON.parse(t).books).catch(()=>[]);
-    stats=JSON.parse(await text('data.json'));
-    try{const k=JSON.parse(localStorage.getItem('stats'));if(k?.campaigns&&k.checked>stats.checked) stats=k}catch{}
+    stats=JSON.parse(await text('data.json'));try{localStorage.removeItem('stats')}catch{}
     draw();
-    const s=await getStats(); if(s) useStats(s); else await Promise.all(site.campaigns.map(refresh));
+    await Promise.all(site.campaigns.map(refresh));
     draw();
   }catch(e){console.error(e);$('main').innerHTML=box('Campaigns','<div class="msg"><h2>The campaigns did not load</h2><p>Reload the page to try again.</p></div>')}
 })();
