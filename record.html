@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cycle Recorder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=VT323&display=swap">
+<style>
+/* For the Arbitrator. Nothing on the site links here. */
+:root,[style*="--c:"]{color-scheme:dark;--tile:color-mix(in srgb,var(--c) 62%,#fff);--panel:color-mix(in srgb,var(--c) 12%,#080a09);--field:color-mix(in srgb,var(--c) 56%,#0a0c0b);--line:color-mix(in srgb,var(--tile) 44%,#0b0d0c);--ink:color-mix(in srgb,var(--c) 10%,#fff);--dim:color-mix(in srgb,var(--tile) 70%,#a9aeaa)}
+:root{--c:#857a66}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#080a09;color:var(--ink);font:15px/1.55 "IBM Plex Mono",Menlo,Consolas,"Courier New",monospace}
+main{max-width:760px;margin:auto;padding:clamp(20px,5vw,44px) 16px 60px}h1{font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.045em;margin:0 0 10px}h2{font-size:19px;letter-spacing:-.04em;margin:0;color:var(--tile)}p{margin:0;color:var(--dim)}
+.go{display:block;width:100%;margin:22px 0;padding:18px;border:1px solid var(--line);background:var(--field);color:#fff;font-weight:700;font-size:18px;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer}.go:disabled{background:var(--panel);color:var(--dim);cursor:default}.go:not(:disabled):hover{filter:brightness(1.2)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin-top:10px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}.row button{grid-area:1/2/3/3;min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:13.5px;font-family:inherit;cursor:pointer}.row button:hover{background:var(--field)}.row button:disabled{opacity:.45;cursor:default}
+#say{min-height:24px;color:var(--ink)}#say.bad{color:#ffb4a6}ol{margin:12px 0 0;padding-left:26px;color:var(--ink)}li{padding:3px 0}#done{margin:22px 0;padding:16px;border:1px solid var(--line);background:var(--panel)}#done .go{margin:14px 0 4px}[hidden]{display:none!important}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.row button{grid-area:auto}}
+</style></head><body><main>
+<h1>Cycle Recorder</h1>
+<p>Saves every gang and ganger as they stand when a cycle ends. Press the button, then add the file it gives you to GitHub.</p>
+<button class="go" id="go" disabled>Loading…</button>
+<p id="say" role="status"></p>
+<div id="done" hidden><h2>Saved. One step left</h2><ol><li>Download the file below.</li><li>On GitHub, open the site’s files and choose Add file, then Upload files.</li><li>Drop in <b>history.json</b> and press Commit changes.</li></ol><button class="go" id="get">Download history.json</button></div>
+<div id="list"></div>
+</main><script>
+{
+const MM='https://www.mundamanager.com',$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wait=ms=>new Promise(ok=>setTimeout(ok,ms)),day=t=>new Date(t).toLocaleDateString('en-US',{timeZone:'Etc/GMT+5',month:'short',day:'numeric'});
+let site,history={},busy=false;
+// Same calendar as the site (site.json)
+const stamp=d=>Date.parse(/^\d{4}-\d\d-\d\d$/.test(d)?d+'T00:00:00-05:00':d);
+function phases(c){
+  let t=stamp(c.start||'');if(isNaN(t))return[];const s=site.schedule,all=[];
+  for(let n=1;n<=s.cycles;n++){all.push(['Cycle '+n,s.cycleDays]);if(n===s.downtimeAfter)all.push(['Downtime',s.downtimeDays])}
+  return all.map(([name,days])=>{const e=stamp(c.ends?.[name]||''),from=t;t=isNaN(e)?t+days*864e5:e;return{name,from,to:t}});
+}
+const ended=c=>phases(c).filter(p=>p.to<=Date.now()).at(-1), current=c=>phases(c).find(p=>p.from<=Date.now()&&Date.now()<p.to);
+const saved=(c,p)=>p&&history[c.slug]?.[p.name], due=()=>site.campaigns.filter(c=>ended(c)&&!saved(c,ended(c)));
+
+// Munda Manager allows 10 requests a minute; this stays at 8.
+const calls=[];
+async function ask(path){
+  for(let tries=0;;tries++){
+    while(calls.filter(t=>Date.now()-t<61e3).length>=8) await wait(1000);
+    calls.push(Date.now());
+    try{const r=await fetch(MM+path);if(r.ok) return await r.json();if(r.status!==429&&r.status<500) throw Object.assign(new Error('Munda Manager answered '+r.status),{stop:true})}catch(e){if(e.stop||tries>=2) throw e}
+    if(tries>=2) throw new Error('Munda Manager is not answering');
+    await wait(20000);
+  }
+}
+async function snapshot(c,tell){
+  tell('campaign numbers');
+  const d=await ask(`/api/campaigns/${encodeURIComponent(c.mundamanagerId)}/data`);
+  const gangs=(d.members||[]).flatMap(m=>(m.gangs||[]).filter(g=>!g.status||g.status==='ACCEPTED').map(g=>({id:g.id,name:g.name,type:g.type,colour:g.colour,player:m.user_info?.username||'',rating:g.rating||0,wealth:g.wealth||0,credits:g.credits||0,rep:g.reputation||0,terr:g.territory_count||0})));
+  if(!gangs.length) return null;
+  for(const [i,g] of gangs.entries()){
+    tell(`gang ${i+1} of ${gangs.length}, ${g.name}`);
+    const r=await ask(`/api/gangs/${encodeURIComponent(g.id)}/data`);
+    if(!Array.isArray(r.fighters)) throw new Error(g.name+' came back without gangers');
+    g.fighters=r.fighters.map(f=>({name:f.name,type:f.type,subtypes:f.subtypes||[],cost:f.cost||0,xp:f.xp||0,kills:f.kills||0,...(f.is_vehicle?{vehicle:true}:{}),is:['killed','retired','enslaved','captured','recovery','starved'].filter(k=>f[k])}));
+  }
+  const id=x=>x?.id, people=p=>{if(typeof p==='string'){try{p=JSON.parse(p)}catch{p=[]}}return (Array.isArray(p)?p:[]).map(x=>x.gang_id)};
+  return {taken:new Date().toISOString(),gone:c.gone,gangs,
+    territories:(d.available_territories||[]).map(t=>({name:t.name,held:(t.owning_gangs||[]).map(g=>g.name)})),
+    battles:(d.battle_logs||[]).filter(b=>(b.status||'played')==='played').map(b=>({date:b.created_at,cycle:b.cycle,place:b.territory_name||'',gangs:[...new Set([...people(b.participants),id(b.attacker),id(b.defender)].filter(Boolean))],won:(b.winners?.length?b.winners:b.winner?[b.winner]:[]).map(id)}))};
+}
+const say=(t,bad)=>{$('say').textContent=t;$('say').className=bad?'bad':''};
+const keep=()=>{try{localStorage.setItem('recorded',JSON.stringify(history))}catch{}};
+async function record(jobs){
+  if(busy) return;busy=true;draw();const none=[],ok=[];
+  try{
+    for(const [c,p] of jobs){
+      const s=await snapshot(c,t=>say(`${c.short||c.name}, ${p.name}: ${t}. Keep this page open.`));
+      if(s){(history[c.slug]??={})[p.name]=s;ok.push(`${c.short||c.name} ${p.name}`);keep()} else none.push(c.short||c.name);
+    }
+    say([ok.length?'Recorded '+ok.join(', ')+'.':'',none.length?none.join(', ')+': no gangs yet, so nothing was saved.':''].filter(Boolean).join(' '));
+  }catch(e){say(`Stopped: ${e.message}. ${ok.length?ok.join(', ')+' did save. ':''}Wait a minute and press the button again.`,true)}
+  if(ok.length) $('done').hidden=false;
+  busy=false;draw();
+}
+function draw(){
+  const d=due(),next=site.campaigns.map(c=>current(c)?.to??phases(c)[0]?.to).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
+  $('go').disabled=busy||!d.length;$('go').textContent=busy?'Recording…':d.length?'Record '+d.map(c=>`${c.short||c.name} ${ended(c).name}`).join(', '):next?`Nothing to record until ${day(next)}`:'Every campaign is finished';
+  $('list').innerHTML=site.campaigns.map((c,i)=>{
+    const p=ended(c),now=current(c),have=phases(c).filter(x=>saved(c,x)).map(x=>`${x.name} (${day(saved(c,x).taken)})`);
+    const q=p&&saved(c,p)?p:now||p;
+    return `<div class="row" style="--c:${esc(c.colour)}"><h2>${esc(c.name)}</h2><p>${have.length?'Saved: '+esc(have.join(', ')):'Nothing saved yet'}${now?`<br>${esc(now.name)} ends ${day(now.to)}`:''}</p>${q&&q!==p?`<button data-i="${i}" data-p="${esc(q.name)}">Save ${esc(q.name)} early</button>`:q&&saved(c,q)?`<button data-i="${i}" data-p="${esc(q.name)}">Save ${esc(q.name)} again</button>`:''}</div>`}).join('');
+  if(busy) document.querySelectorAll('#list button').forEach(b=>b.disabled=true);
+}
+$('go').onclick=()=>record(due().map(c=>[c,ended(c)]));
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b) return;const c=site.campaigns[b.dataset.i],p=phases(c).find(x=>x.name===b.dataset.p);
+  if(saved(c,p)&&!confirm(`${p.name} is already saved. Replace it with today’s numbers?`)) return;record([[c,p]])};
+$('get').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(history)],{type:'application/json'}));a.download='history.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say('Downloaded. Now add it to GitHub.')};
+addEventListener('beforeunload',e=>{if(busy) e.preventDefault()});
+(async()=>{
+  try{
+    const get=f=>fetch(f,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(new Error(f)));
+    site=await get('site.json');history=await get('history.json');
+    // anything recorded here but not on GitHub yet
+    let mine={};try{mine=JSON.parse(localStorage.getItem('recorded'))||{}}catch{}
+    for(const [s,all] of Object.entries(mine)) for(const [p,x] of Object.entries(all)) if(!(history[s]?.[p]?.taken>=x.taken)){(history[s]??={})[p]=x;$('done').hidden=false}
+    draw();
+  }catch(e){$('go').textContent='Could not load';say('Reload the page. If that does not help, check that site.json and history.json are on GitHub.',true)}
+})();
+}
+</script></body></html>

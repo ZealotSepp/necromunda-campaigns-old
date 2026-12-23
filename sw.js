@@ -1,9 +1,9 @@
 // Keeps a copy of the site on the phone. Online it always asks for the newest version first,
 // so edits show up as usual; offline, or after 5 slow seconds, it uses the copy.
-const VERSION = 202612222151;                       // goes up with every release, which makes phones replace their copy
+const VERSION = 202612230427;                       // goes up with every release, which makes phones replace their copy
 const CACHE = 'necromunda-' + VERSION;
-const FILES = ['./', 'index.html', 'site.json', 'rules.json', 'data.json', 'banner.jpg', 'manifest.json', 'icon-192.png', 'icon-180.png'];
-const FONTS = "https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Archivo:wght@400;600;700&family=VT323&display=swap";
+const FILES = ['./', 'index.html', 'site.json', 'rules.json', 'data.json', 'banner.png', 'manifest.json', 'icon-192.png', 'icon-180.png'];
+const FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=VT323&display=swap";
 
 // Fonts are a bonus: if they can't be fetched, the app still installs.
 async function saveFonts(cache) {

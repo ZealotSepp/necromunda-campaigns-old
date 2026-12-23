@@ -1,7 +1,7 @@
 {
   "title": "TTS Underhive Campaigns",
   "refreshMinutes": 30,
-  "colour": "#456f1f",
+  "colour": "#857a66",
   "news": [],
   "signup": "https://docs.google.com/spreadsheets/d/1N1JQxFf4F2h7kbznIM38HafADL31PDFCMVRYu5pYStw/edit?usp=drivesdk",
   "campaigns": [
@@ -11,11 +11,14 @@
       "short": "Post-Rebellion",
       "mundamanagerId": "7a1d303f-e148-4f49-9f7c-603617b29278",
       "colour": "#a87b00",
-      "now": {
-        "phase": "Downtime",
-        "ends": "2027-01-03"
+      "gone": 9,
+      "start": "2026-10-26",
+      "ends": {
+        "Cycle 1": "2026-11-16",
+        "Cycle 2": "2026-12-06"
       },
-      "gone": 9
+      "vox": "https://discord.com/channels/603357552775790602/1556373463684350113",
+      "postCycle": true
     },
     {
       "slug": "vigil",
@@ -30,7 +33,9 @@
       "books": [
         "campaign-rules",
         "narrative-events"
-      ]
+      ],
+      "vox": "",
+      "postCycle": true
     },
     {
       "slug": "laudate",
@@ -45,7 +50,9 @@
       "books": [
         "campaign-rules",
         "narrative-events"
-      ]
+      ],
+      "vox": "",
+      "postCycle": true
     },
     {
       "slug": "magnificat",
@@ -60,25 +67,34 @@
       "books": [
         "campaign-rules",
         "narrative-events"
-      ]
+      ],
+      "vox": "",
+      "postCycle": true
     }
   ],
   "welcome": {
-    "line": "New here? Find out what this is, watch the trailer and join the Discord.",
+    "title": "New to the Underhive? Start here",
+    "line": "What this is, how this works, the gameplay trailer and our Discord.",
     "about": "A site dedicated to organizing Necromunda campaigns played on TTS.",
+    "how": [
+      "Following N26 Core Rule Book and rules supplements. [Necroraw](https://necroraw.com.ru).",
+      "The game is played on mod-assisted [Tabletop Simulator](https://store.steampowered.com/app/286160/Tabletop_Simulator/).",
+      "Gangs and campaigns are managed in [Munda Manager](https://www.mundamanager.com).",
+      "Communication happens on the Necromunda Simulator Discord:"
+    ],
     "discord": "https://discord.gg/8c4CCM67q",
     "youtube": "mL1jO03pKz0",
     "hiring": "Dust Falls {campaigns} Shifts are Hiring!"
   },
   "shared": [
     {
-      "label": "Necromunda Rules",
-      "note": "Necroraw",
+      "label": "Link to Necroraw",
+      "note": "The Necromunda rules",
       "url": "https://necroraw.com.ru"
     },
     {
       "label": "Tools Guide",
-      "note": "Mundamanager, step by step, and the Tabletop Simulator tools",
+      "note": "Munda Manager, step by step, and the Tabletop Simulator mods",
       "book": "tools-guide",
       "icon": "tools"
     }
@@ -114,7 +130,14 @@
     "cycles": 6,
     "cycleDays": 14,
     "downtimeAfter": 3,
-    "downtimeDays": 14
+    "downtimeDays": 14,
+    "postCycle": {
+      "default": "Actions, Income",
+      "Downtime": "250c*, Actions, Income",
+      "Cycle 6": "None",
+      "note": "* 250c for Recruitment and Gang’s Equipment List."
+    },
+    "archiveAfterDays": 14
   },
   "players": {
     "joercoll": {

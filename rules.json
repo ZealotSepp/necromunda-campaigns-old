@@ -65,7 +65,7 @@
     },
     {
      "slug": "etiquette",
-     "title": "Etiquette/Arbitrator’s Toolkit Related Rules",
+     "title": "Etiquette & Toolkit",
      "blocks": [
       {
        "ol": [
@@ -189,13 +189,13 @@
          "t": "If after a challenge is accepted and Players cannot schedule a time, they are encouraged to mutually cancel the battle/challenge."
         },
         {
-         "t": "Players **may** issue/accept multiple challenges past the first, even before the resolution of the first. This comes with risks of injuries sustained in the first battle hindering your opportunity to field a full strength crew. Players may back out, subject to point 5."
+         "t": "Players **may** issue/accept multiple challenges past the first, even before the resolution of the first. This comes with risks of injuries sustained in the first battle hindering your opportunity to field a full strength crew. Players may back out, subject to the penalty below."
         },
         {
          "t": "If Players back out of an accepted challenge, the territory at stake is immediately gained by the opposing Player (no rep gain). This penalty extends past the first challenge (due to Accepting)."
         },
         {
-         "t": "Past the first challenge, Point 5 penalties don’t apply if a player backs out <24 hours after accepting it."
+         "t": "Past the first challenge, this penalty doesn’t apply if a player backs out <24 hours after accepting it."
         }
        ]
       }
@@ -336,7 +336,7 @@
     },
     {
      "slug": "gang-tactics",
-     "title": "Gang Tactics Rules and Ruling",
+     "title": "Gang Tactics",
      "blocks": [
       {
        "ol": [
@@ -467,7 +467,7 @@
     },
     {
      "slug": "weapons",
-     "title": "Weapons and Weapon Trait Rulings",
+     "title": "Weapon & Trait Rulings",
      "blocks": [
       {
        "ol": [
@@ -646,7 +646,7 @@
        "lore": "The Houses and Hivers respond with eager and willing Gangs of their own. Keen to please their Lord Helmawr, they rush to be the first to impress, and earn his favor. The Crown sends word, and gangs of all flags rush to its call. They are dispatched from Hive Primus."
       },
       {
-       "lore": "Their destination: Dust Falls. Through the Guilders Pit they travel to Necromunda’s most prominent Underhive trading town, deep under the Palatanite Hive. What will they face? How will they serve the Emperor, and who will gain Lord Helmawr’s favor?"
+       "lore": "Their destination: Dust Falls. Through the Guilder’s Pit they travel to Necromunda’s most prominent Underhive trading town, deep under the Palatine Hive. What will they face? How will they serve the Emperor, and who will gain Lord Helmawr’s favor?"
       },
       {
        "lore": "Of course, these thoughts aren’t on the minds of determined fighters as they pass tunnel-patrolling Orlocks. Their question is always the same:"
@@ -686,7 +686,7 @@
     },
     {
      "slug": "rewards",
-     "title": "Rewards, Failure and Repeats",
+     "title": "Event Rewards",
      "blocks": [
       {
        "h": "Claiming rewards"
@@ -801,10 +801,10 @@
    "sections": [
     {
      "slug": "at-a-glance",
-     "title": "At a Glance",
+     "title": "MM: At a Glance",
      "blocks": [
       {
-       "p": "Mundamanager is where you manage your gang, issue and receive challenges, and record your battles."
+       "p": "Munda Manager is where you manage your gang, issue and receive challenges, and record your battles."
       },
       {
        "h": "Before the Campaign Starts"
@@ -839,7 +839,8 @@
         {
          "t": "Do your Post-Cycle once you are finished fighting for the cycle."
         }
-       ]
+       ],
+       "num": true
       },
       {
        "h": "Do’s and Don’ts"
@@ -893,12 +894,12 @@
     },
     {
      "slug": "getting-started",
-     "title": "Join the Campaign",
+     "title": "MM: Join the Campaign",
      "blocks": [
       {
        "ol": [
         {
-         "t": "Make an account on Mundamanager and create a gang."
+         "t": "Make an account on Munda Manager and create a gang."
         },
         {
          "t": "Send the Arbitrator your username and the gang you want to bring."
@@ -909,7 +910,8 @@
         {
          "t": "Edit your Gang and set its Gang color. This is the color your territory gets on the Campaign Map."
         }
-       ]
+       ],
+       "num": true
       },
       {
        "h": "Roll your Gang Tactics"
@@ -931,7 +933,7 @@
     },
     {
      "slug": "issuing-challenges",
-     "title": "Issue a Challenge",
+     "title": "MM: Issue a Challenge",
      "blocks": [
       {
        "p": "At the start of every cycle, the Arbitrator opens a challenge round with one open challenge per gang. You fill in yours."
@@ -947,7 +949,8 @@
         {
          "t": "Fill in the form, then hit [[Save Challenge]]. The table below says what goes where."
         }
-       ]
+       ],
+       "num": true
       },
       {
        "screens": [
@@ -1077,7 +1080,7 @@
     },
     {
      "slug": "accepting-challenges",
-     "title": "Answer a Challenge",
+     "title": "MM: Answer a Challenge",
      "blocks": [
       {
        "ol": [
@@ -1090,7 +1093,8 @@
         {
          "t": "Set Response to challenge to [[Accept]] or [[Decline]], then save."
         }
-       ]
+       ],
+       "num": true
       },
       {
        "screens": [
@@ -1147,7 +1151,7 @@
     },
     {
      "slug": "starting-a-battle",
-     "title": "Set Up the Battle",
+     "title": "MM: Set Up the Battle",
      "blocks": [
       {
        "warn": "Don’t start until the Scenario has been rolled, by the Arbitrator or by both Players at battle time. Whoever starts the battle also has to end it."
@@ -1168,7 +1172,8 @@
           }
          ]
         }
-       ]
+       ],
+       "num": true
       },
       {
        "screens": [
@@ -1271,13 +1276,14 @@
          "t": "Hit [[Ready]]. The battle begins once both gangs are ready."
         }
        ],
-       "start": 3
+       "start": 3,
+       "num": true
       }
      ]
     },
     {
      "slug": "playing-a-battle",
-     "title": "During the Battle",
+     "title": "MM: During the Battle",
      "blocks": [
       {
        "p": "Only two things have to be recorded: **XP** and **Lasting Injuries**. Both are at the top of the [[dots:3 dots]] menu beside each ganger. Tracking statuses and rounds is optional."
@@ -1299,7 +1305,7 @@
          ],
          [
           "Your ganger goes Out of Action",
-          "[[dots:3 dots]] › [[Add Lasting Injury]]. Let Mundamanager roll it, or roll on the table yourself and pick the result."
+          "[[dots:3 dots]] › [[Add Lasting Injury]]. Let Munda Manager roll it, or roll on the table yourself and pick the result."
          ],
          [
           "Reinforcements arrive",
@@ -1419,7 +1425,7 @@
     },
     {
      "slug": "ending-a-battle",
-     "title": "End the Battle",
+     "title": "MM: End the Battle",
      "blocks": [
       {
        "p": "Only the Arbitrator, or the player who started the Live Battle, can end it. Do these steps for **both gangs**."
@@ -1441,7 +1447,8 @@
         {
          "t": "The Arbitrator or whoever initiated the Live Battle hits [[Complete Battle]], picks the winner and confirms."
         }
-       ]
+       ],
+       "num": true
       },
       {
        "screens": [
@@ -1514,13 +1521,13 @@
        "warn": "Hit End Battle, **not Cancel Battle**."
       },
       {
-       "p": "Mundamanager reminds you if you forgot Participation XP. The Post-Battle report then posts in the Discord automatically."
+       "p": "Munda Manager reminds you if you forgot Participation XP. The Post-Battle report then posts in the Discord automatically."
       }
      ]
     },
     {
      "slug": "assigning-xp",
-     "title": "XP Outside of Battles",
+     "title": "MM: XP Outside of Battles",
      "blocks": [
       {
        "p": "Battle XP is added during the battle. For anything else, use [[Add XP]] on the ganger’s profile."
@@ -1561,7 +1568,7 @@
     },
     {
      "slug": "post-cycles",
-     "title": "Post-Cycle",
+     "title": "MM: Post-Cycle",
      "blocks": [
       {
        "warn": "You need at least one completed battle first. Once you complete your Post-Cycle, you can’t issue or accept challenges for the rest of the cycle."
@@ -1583,7 +1590,8 @@
         {
          "t": "Buy equipment and hire new models."
         }
-       ]
+       ],
+       "num": true
       },
       {
        "screens": [
@@ -1708,33 +1716,33 @@
     },
     {
      "slug": "tts-tools",
-     "title": "Tabletop Simulator Tools",
+     "title": "Tabletop Simulator Mods",
      "blocks": [
       {
-       "h": "Quickstart"
+       "h": "Dunami5 Quickstart"
       },
       {
        "links": [
         {
-         "t": "Dunamis Quickstart tutorial",
-         "n": "Necromunda Simulator Discord",
-         "u": "https://discord.com/channels/603357552775790602/1550492640791887984"
+         "t": "Workshop Mod",
+         "n": "Steam Workshop",
+         "u": "https://steamcommunity.com/sharedfiles/filedetails/?id=3726597948"
         }
        ]
       },
       {
-       "h": "UI Importers"
+       "h": "Ants Mundane Importer"
       },
       {
        "links": [
         {
-         "t": "Ants Mundane Importer",
-         "n": "Necromunda Simulator Discord",
-         "u": "https://discord.com/channels/603357552775790602/1555615944594956450"
+         "t": "Workshop Mod",
+         "n": "Steam Workshop",
+         "u": "https://steamcommunity.com/sharedfiles/filedetails/?id=3811960030"
         },
         {
-         "t": "Features supported by Ants Mundane Importer",
-         "n": "antaresx101.github.io",
+         "t": "Features Support",
+         "n": "FAQ",
          "u": "https://antaresx101.github.io/TTS_tools/mundane-ui-reference/"
         }
        ]
@@ -1754,7 +1762,7 @@
            "t": "Ants Importer/Controller is the highest level (referenced)."
           },
           {
-           "t": "A display UI like Dunamis would come after this."
+           "t": "A display UI like Dunami5 would come after this."
           },
           {
            "t": "No UI display is the lowest. Gang rosters are required to be applied to the table cards at each side of the Quickstart table."
@@ -1762,7 +1770,7 @@
          ]
         },
         {
-         "t": "Provide proper time allotment for the battle based off of the UI used. For example, using Ants importer (for action clicking) or Dunamis UI (for quick reference) will make a quicker game than using no UI."
+         "t": "Provide proper time allotment for the battle based off of the UI used. For example, using Ants importer (for action clicking) or Dunami5 UI (for quick reference) will make a quicker game than using no UI."
         }
        ]
       }
@@ -1776,7 +1784,7 @@
    "term": "Infiltrate",
    "kind": "Skill",
    "match": [
-    "Infiltrate"
+    "Infiltrate Skill"
    ]
   },
   {
