@@ -14,7 +14,7 @@
       {
        "ol": [
         {
-         "t": "As per the CRB, Factions with journals may roll on their territory tables."
+         "t": "As per the CRB. Factions with journals may roll on their territory tables."
         }
        ]
       },
@@ -56,6 +56,14 @@
          "sub": [
           {
            "t": "Remaking a previous gang from scratch with the standard 1000 point creation rules is allowed."
+          }
+         ]
+        },
+        {
+         "t": "Journal variant gangs may be variants themselves (not RAW).",
+         "sub": [
+          {
+           "t": "At Arbitrator’s discretion."
           }
          ]
         }
@@ -341,14 +349,6 @@
       {
        "ol": [
         {
-         "t": "Gang Tactics are chosen and played with HIDDEN.",
-         "sub": [
-          {
-           "t": "Players will provide their opponent with their list of available tactics."
-          }
-         ]
-        },
-        {
          "t": "Grenade Bouquet tactic is only usable with Wargear."
         },
         {
@@ -456,10 +456,7 @@
          "t": "When charging Vehicles, a model may declare they are engaged with the Vehicle at the end of the charge if they are within 1” of any part of that Vehicle."
         },
         {
-         "t": "Models do not consider themselves “Friendly Models”."
-        },
-        {
-         "t": "Models are not considered to be within X” of themselves."
+         "t": "Use Engage and Charge within reason (do not use it as free movement targeting someone across the map, for example)."
         }
        ]
       }
@@ -491,9 +488,6 @@
       {
        "ol": [
         {
-         "t": "To check if the Frenzy Condition triggers, measure the distance of the activating model to the enemy model with the shortest pathing measurement. If the charge distance would be over the activating model’s Movement characteristic +6”, Berserker does not trigger."
-        },
-        {
          "t": "Concussive stacks."
         }
        ]
@@ -516,7 +510,7 @@
          "t": "Wyrd powers manifested are automatically maintained that turn."
         },
         {
-         "t": "Wyrds that roll 12 on the advancement table may not take Wyrd powers normally unavailable to them."
+         "t": "Wyrds that roll 12 on the advancement table may take Wyrd powers normally unavailable to them."
         }
        ]
       }
@@ -795,13 +789,694 @@
    "icon": "story"
   },
   {
+   "id": "pr-campaign-rules",
+   "slug": "campaign-rules",
+   "label": "Campaign Rules",
+   "note": "Campaign outline and house rules",
+   "icon": "book",
+   "blurb": "Check the Discord rules channel to verify anything within.",
+   "sections": [
+    {
+     "slug": "pre-campaign",
+     "title": "Pre-Campaign Rules",
+     "blocks": [
+      {
+       "h": "Campaign Format"
+      },
+      {
+       "ol": [
+        {
+         "t": "Standard Core Campaign, played RAW with the rulings listed here."
+        },
+        {
+         "t": "Standard 1000 point start."
+        }
+       ]
+      },
+      {
+       "h": "Legal Sources"
+      },
+      {
+       "ol": [
+        {
+         "t": "N26 Core Rule Book, Gangs of the Underhive, Gangs of the Outlands, House of Blades, and House of Chains."
+        },
+        {
+         "t": "Journal territories and tactics are legal."
+        },
+        {
+         "t": "Most Wanted rules are RAW and legal."
+        }
+       ]
+      },
+      {
+       "h": "Gang Selection"
+      },
+      {
+       "ol": [
+        {
+         "t": "All gangs released for N26 are legal."
+        },
+        {
+         "t": "No duplicate variant gangs."
+        },
+        {
+         "t": "No more than three gangs from the same house."
+        },
+        {
+         "t": "Declare your gang on your join request. First come, first served."
+        }
+       ]
+      },
+      {
+       "h": "Gang Creation Bonuses"
+      },
+      {
+       "ol": [
+        {
+         "t": "Gang Backstory: +1 Reputation."
+        },
+        {
+         "t": "Model Backstories: +1XP to each model with its own backstory."
+        },
+        {
+         "t": "Gang flag, emblem, or banner: +1XP for the leader."
+        },
+        {
+         "t": "Gang motto or battlecry: +1XP for one champion."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "etiquette",
+     "title": "Etiquette & Toolkit",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Players should have access to the rules and be ready to look things up. First-timers are welcome."
+        },
+        {
+         "t": "Stay as close to the N26 rules as possible, and be lenient with your opponent where it applies."
+        },
+        {
+         "t": "Pre-Measuring is allowed."
+        },
+        {
+         "t": "Stray Shots, Target Priority, and Walking Fire from the Arbitrator’s Toolkit are not used by default. Players may use them for a battle if both agree before it starts."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "scenario-generation",
+     "title": "Scenario Generation",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Scenarios are generated per the CRB."
+        },
+        {
+         "t": "They are rolled by an agreed upon player who is not part of the challenge. By default this is the Arbitrator."
+        },
+        {
+         "t": "Pitch Black rules (CRB p.142) are used in Cycles 2, 4, and 6. Roll for them during Scenario Generation."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "objectives",
+     "title": "Objective Rules",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "**Objective XP can be earned even on contested objectives.** This is a house rule.",
+         "sub": [
+          {
+           "t": "RAW, you must control the objective, meaning no enemy model is contesting it."
+          }
+         ]
+        },
+        {
+         "t": "It is still limited to +1XP per model per battle."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "gang-tactics",
+     "title": "Gang Tactics",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Gang Tactics chosen for a battle are revealed by default."
+        },
+        {
+         "t": "Chain Attack also allows the second free Fight action that comes with the tactic’s extra Charge."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "map-selection",
+     "title": "Map Selection",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Players can agree to any 36”x36” or 48”x48” battlefield."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "post-battle-reports",
+     "title": "Post-Battle Reports",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "A short narrative report, written from your gang’s perspective, earns +1XP for one of your models that took part.",
+         "sub": [
+          {
+           "t": "Prioritize models that have not had this bonus yet."
+          }
+         ]
+        },
+        {
+         "t": "From Cycle 2 onward, only the gang that writes a report earns the XP.",
+         "sub": [
+          {
+           "t": "In Cycle 1, one report earned +1XP for each gang in the battle."
+          }
+         ]
+        },
+        {
+         "t": "If nobody writes a narrative report, the victor must post a standard one."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "events",
+     "title": "Events & Narrative Battles",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Gangs can field any fighters for Events and Narrative Battles, including those in recovery."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "actions",
+     "title": "Action Rulings",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Do not abuse Engage for movement."
+        },
+        {
+         "t": "“Friendly” includes the model performing the action. “Another friendly” does not.",
+         "sub": [
+          {
+           "t": "A model can use Medicate or Munitioneer on itself."
+          },
+          {
+           "t": "A model cannot Mentor itself."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "weapons",
+     "title": "Weapon & Trait Rulings",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Weapon traits can be triggered by a Precision Shot. This does not apply to Rapid Fire weapons."
+        },
+        {
+         "t": "With Rapid Fire weapons, each hit that triggers a trait triggers it separately."
+        },
+        {
+         "t": "Unstable triggers once, and stops the rest of that weapon profile from resolving."
+        },
+        {
+         "t": "Knockback only pushes 1”. It can apply to multiple models."
+        },
+        {
+         "t": "A model without a melee weapon can use the Hand Weapon profile.",
+         "sub": [
+          {
+           "t": "Add the Heavy trait to the RAW Hand Weapon profile."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "conditions",
+     "title": "Condition Rulings",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Concussive does not stack."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "skills",
+     "title": "Skill Rulings",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Continuous Wyrd powers last only until the end of the model’s next activation, unless Maintain Power is used."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "disagreements",
+     "title": "Player Disagreements",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "If a rule is unclear or can be read more than one way, use the reading that is objectively less lethal or dangerous.",
+         "sub": [
+          {
+           "t": "Report it after the battle so the Arbitrator can evaluate it."
+          }
+         ]
+        },
+        {
+         "t": "If both Players agree to a different ruling for their battle, they may use it. Without that agreement, the default stands."
+        },
+        {
+         "t": "Any third party, including the Arbitrator, can settle a dispute."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pr-narrative-events",
+   "slug": "narrative-events",
+   "label": "Narrative Events",
+   "note": "The event running now",
+   "icon": "story",
+   "blurb": "Please check the Discord event channel for prior events.",
+   "sections": [
+    {
+     "slug": "phantaclaws",
+     "title": "Phantaclaws",
+     "blocks": [
+      {
+       "verse": [
+        "Twas the night before Fistmas, when all through the Hive,",
+        "Not a Van Saar was stirring, nor humming Grav Drive,",
+        "Goliath stacked ammo by the furnace with care,",
+        "In hopes that Rogal Dorn would soon be there,",
+        "The Escher weren’t nestled, all hopped up on meds,",
+        "While chem-induced visions danced in their heads,",
+        "And Orlocks in their leathers, and Cawdor in scrap,",
+        "Had just settled down from a turf-war mishap,",
+        "When under the Hive there arose such a clatter,",
+        "I sprang from my slab to see what was the matter,",
+        "Away from the hab I flew like a flash,",
+        "Sprang down the gantry and slid down a hatch,",
+        "The Eye on the edge of an upper-hive tower,",
+        "Sits looming above, a projection of power,",
+        "When what to my Infra-Sight optics appear,",
+        "But a mutated monster repairing lift-gears,",
+        "With a sack full of slag, perhaps a pollutant,",
+        "I knew in a moment it must be the mutant,",
+        "A witness to tasking, when Rogal Dorn claimed,",
+        "He clashed and he battled, As Orks became maimed,",
+        "“Now bolter! Now, Flamer! Now mortar and melta!",
+        "For Throne! For Terra! No quarter or shelter!",
+        "To the ramparts push on, for glory and Him!",
+        "Now long-live the throne, long-live Imperium!”",
+        "As Dorn slice through, Ork bodies lie broken,",
+        "The planet in Empire, a beast had awoken,",
+        "Since violence was all that Brave Dorn ever knew,",
+        "He dispatched the orcs and a rogue mutant too,",
+        "And then, cold-metal creaked, I witnessed it move,",
+        "It leap twenty feet to a nearby hab roof,",
+        "As I slowly withdrew, and was turning around,",
+        "Down from the gantries grim Phantaclaws came down,",
+        "He was ugly as hell, from his head to his foot,",
+        "And his skin was all tarnished with oil and soot,",
+        "A bundle of rubbish he slung on his back,",
+        "And he looked like a scavenger, opening his pack,",
+        "His eyes - how imposing! His Lesions, how scary!",
+        "His mandibles mighty, his posture was wary,",
+        "His fierce little mouth was drawn up like a scar,",
+        "And the stench it gave off could be smelled from afar,",
+        "The claws on its hands, it held ready to strike,",
+        "And the smog drew to him, like an outrider bike,",
+        "He had a gaunt face and a skeletal belly,",
+        "That rivaled Delaque, but especially smelly,",
+        "He was nasty and grim, a ghastly old creature,",
+        "Dorn laughed when he’d saw him, despite the feature,",
+        "A wink of an eye and a twist of his head,",
+        "No clawing, the predator grew tamer instead,",
+        "He spoke not a word, but went straight to his works,",
+        "And fixed all the forges, in factories lurks,",
+        "Now bringing his thumb straight across of his throat,",
+        "And giving a stare, up the hive walls he float,",
+        "He sprang to a perch, to the scum gave a roar,",
+        "And vanished in shadow to serve evermore,",
+        "But I heard him exclaim, ‘ere he zipped out of sight-",
+        "“Happy Fistmas to all, and to all a good night!”"
+       ],
+       "title": "The Night before Fistmas"
+      },
+      {
+       "h": "Setup"
+      },
+      {
+       "ol": [
+        {
+         "t": "3’ x 3’ map. Verticality optional."
+        },
+        {
+         "t": "2-4 Players."
+        },
+        {
+         "t": "6” corner deploy. Roll-off to select corners."
+        },
+        {
+         "t": "Custom (4), Reinforcements (4) with 1 arriving every even round."
+        },
+        {
+         "t": "Phantaclaws starts in the center with loot tokens equal to the number of players in base contact."
+        },
+        {
+         "t": "Roll-off Priority every round to establish the start of a clockwise order."
+        }
+       ]
+      },
+      {
+       "links": [
+        {
+         "u": "https://www.mundamanager.com/gang/82b83543-b51c-411f-9bbc-ef4b0ec2fbef",
+         "t": "Phantaclaws",
+         "n": "Its stats on Munda Manager"
+        }
+       ]
+      },
+      {
+       "h": "Activation and Movement"
+      },
+      {
+       "ol": [
+        {
+         "t": "Phantaclaws does not activate at all until it has first been attacked. After that, it activates once all Players have made the same amount of activations."
+        },
+        {
+         "t": "It ignores normal activation limitations, suppression, and ammo checks."
+        },
+        {
+         "t": "It always references the closest target and moves directly towards them."
+        },
+        {
+         "t": "When Phantaclaws activates:",
+         "sub": [
+          {
+           "t": "If it is engaged, place 1 loot token behind it."
+          },
+          {
+           "t": "If it has a limiting condition (web, insanity, etc.), remove it, drop a loot token in base contact, and activate it normally."
+          },
+          {
+           "t": "If it is S.I., recover it, drop 1 loot token, then activate it as normal."
+          },
+          {
+           "t": "Roll 1d6 on the Activation Table."
+          }
+         ]
+        },
+        {
+         "t": "If Phantaclaws is wounded, it drops 1 loot in base contact with itself."
+        },
+        {
+         "t": "If Phantaclaws is taken OoA, replace its model with 2 loot tokens."
+        }
+       ]
+      },
+      {
+       "h": "Activation Table"
+      },
+      {
+       "table": {
+        "head": [
+         "Roll",
+         "Engaged",
+         "Unengaged"
+        ],
+        "rows": [
+         [
+          "1",
+          "Fight random engaged model with Razor-sharp Claws with +1A",
+          "Charge nearest model as if dice auto-rolls 6. Fight if Engaged"
+         ],
+         [
+          "2",
+          "Fight random engaged model with Razor-sharp Claws",
+          "Charge nearest model and Fight if Engaged"
+         ],
+         [
+          "3",
+          "Fight random engaged model with Mandibles",
+          "Dash towards the nearest target and Web Projector most/nearest model(s)"
+         ],
+         [
+          "4",
+          "Retreat directly away and Web Projector most/nearest model(s)",
+          "Move towards the nearest target and Web Projector most/nearest model(s)"
+         ],
+         [
+          "5",
+          "Retreat directly away and heal 1W if possible",
+          "Move towards the nearest model and heal 1W if possible"
+         ],
+         [
+          "6",
+          "Heal 1W if possible and drop 1 loot",
+          "Heal 1W if possible and drop 1 loot"
+         ]
+        ]
+       }
+      },
+      {
+       "h": "Special Rules"
+      },
+      {
+       "ol": [
+        {
+         "t": "**Shifty:** Ranged attacks against Phantaclaws suffer -1 to Hit."
+        },
+        {
+         "t": "**Uncanny:** Phantaclaws can move through solid obstacles and models given the entire base can reach the other side within its movement."
+        },
+        {
+         "t": "**Bigger Problems:** While Phantaclaws is within 12” of a model, that model must target Phantaclaws with any of their attacks."
+        }
+       ]
+      },
+      {
+       "h": "Loot"
+      },
+      {
+       "ol": [
+        {
+         "t": "Models may use an **Interact (Single)** action within 1” of a loot token to pick it up."
+        },
+        {
+         "t": "Models can only carry one loot token at a time."
+        },
+        {
+         "t": "If a model with a loot token becomes S.I., the loot token is placed back on the battlefield next to that model."
+        },
+        {
+         "t": "Whenever a model uses Interact (Single) to pick up a loot token, if Phantaclaws is on the battlefield, place it in base contact with that model and resolve 1A against it with its Razor-sharp Claws weapon profile.",
+         "sub": [
+          {
+           "t": "This does not apply to Shakedown (Double)."
+          }
+         ]
+        },
+        {
+         "t": "To gather loot, models must escape with it by ending their activation on a board edge. Remove the model from the battlefield and record your gathered loot."
+        }
+       ]
+      },
+      {
+       "h": "Scenario Actions"
+      },
+      {
+       "ol": [
+        {
+         "t": "**Shakedown (Double), while engaged:** Take one loot token from an engaged enemy model that has one.",
+         "sub": [
+          {
+           "t": "Can be used as a **Free** action in addition to, but before, the **Fight (Free)** action when used after a **Charge (Double)** or **Engage (Single)** action. If both are used, this model gets -1A for the Fight."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Mission End"
+      },
+      {
+       "p": "The battle ends when one of these is true:"
+      },
+      {
+       "ol": [
+        {
+         "t": "Phantaclaws is the only model left on the battlefield."
+        },
+        {
+         "t": "Phantaclaws is no longer on the battlefield, and there are no loot tokens on the battlefield or carried by any model on it."
+        },
+        {
+         "t": "Phantaclaws is no longer on the battlefield, and only one Player’s models are still on it.",
+         "sub": [
+          {
+           "t": "If the battle ends this way, any loot carried by that Player’s models can be recorded as if they gathered it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Winning"
+      },
+      {
+       "p": "The winning gang is the gang with the most recorded loot when the mission ends. Tiebreakers are, in order:"
+      },
+      {
+       "ol": [
+        {
+         "t": "The only gang remaining on the battlefield at the end."
+        },
+        {
+         "t": "The gang who Out of Actioned Phantaclaws."
+        },
+        {
+         "t": "The gang who wounded Phantaclaws the most."
+        }
+       ],
+       "num": true
+      },
+      {
+       "p": "If none of these break a tie, the mission ends in a draw."
+      },
+      {
+       "h": "Rewards"
+      },
+      {
+       "table": {
+        "head": [
+         "For",
+         "Reward"
+        ],
+        "rows": [
+         [
+          "Battle participation",
+          "Normal XP gains"
+         ],
+         [
+          "PvP",
+          "Normal XP gains"
+         ],
+         [
+          "Loot gathered",
+          "+2XP for the model who delivered it, and +10 credits per loot"
+         ],
+         [
+          "Phantaclaws wounded",
+          "+1XP"
+         ],
+         [
+          "Phantaclaws S.I.",
+          "+2XP (once per game)"
+         ],
+         [
+          "Phantaclaws OoA",
+          "+3XP"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "tools-guide",
    "label": "Tools Guide",
    "icon": "tools",
    "sections": [
     {
      "slug": "at-a-glance",
-     "title": "MM: At a Glance",
+     "title": "At a Glance",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Following N26 Core Rule Book and rules supplements. [Necroraw](https://necroraw.com.ru)."
+        },
+        {
+         "t": "The game is played on mod-assisted [Tabletop Simulator](https://store.steampowered.com/app/286160/Tabletop_Simulator/)."
+        },
+        {
+         "t": "Gangs and campaigns are managed in [Munda Manager](https://www.mundamanager.com)."
+        },
+        {
+         "t": "Communication happens on the Necromunda Simulator Discord:"
+        }
+       ]
+      },
+      {
+       "discord": "Join our Discord"
+      }
+     ]
+    },
+    {
+     "slug": "quick-reference",
+     "title": "MM: Quick Reference",
      "blocks": [
       {
        "p": "Munda Manager is where you manage your gang, issue and receive challenges, and record your battles."
@@ -936,7 +1611,7 @@
      "title": "MM: Issue a Challenge",
      "blocks": [
       {
-       "p": "At the start of every cycle, the Arbitrator opens a challenge round with one open challenge per gang. You fill in yours."
+       "p": "At the start of every cycle, the Arbitrator opens a challenge round with one open challenge per gang. You fill in yours. Who picks first, and what you can fight over, is in your campaign’s [Challenge Rules](#campaign-rules-challenges)."
       },
       {
        "ol": [
@@ -1145,7 +1820,13 @@
        "warn": "Change only the response. Leave everything else in the form alone."
       },
       {
+       "note": "**Thinking of declining?** Campaigns can have their own rules on when you may. Check your campaign’s [Challenge Rules](#campaign-rules-challenges) first."
+      },
+      {
        "p": "Once it’s accepted, the Arbitrator rolls the scenario and you can both schedule a time."
+      },
+      {
+       "p": "Backing out after you accept may carry a penalty. Check your campaign’s rules on [Scheduling](#campaign-rules-scheduling)."
       }
      ]
     },
@@ -2211,6 +2892,34 @@
    "kind": "Rule",
    "match": [
     "Pet"
+   ]
+  },
+  {
+   "term": "Rapid Fire",
+   "kind": "Weapon trait",
+   "match": [
+    "Rapid Fire"
+   ]
+  },
+  {
+   "term": "Unstable",
+   "kind": "Weapon trait",
+   "match": [
+    "Unstable"
+   ]
+  },
+  {
+   "term": "Precision Shot",
+   "kind": "Rule",
+   "match": [
+    "Precision Shot"
+   ]
+  },
+  {
+   "term": "Pitch Black",
+   "kind": "Rule",
+   "match": [
+    "Pitch Black"
    ]
   }
  ]

@@ -17,7 +17,25 @@
         "Cycle 1": "2026-11-16",
         "Cycle 2": "2026-12-06"
       },
+      "books": [
+        "pr-campaign-rules",
+        "pr-narrative-events"
+      ],
       "vox": "https://discord.com/channels/603357552775790602/1556373463684350113",
+      "timezones": {
+        "MarvTheDwarf": "EUR",
+        "Exoraire": "EUR",
+        "gonadicio": "EUR",
+        "ProseBeforeHos": "EUR",
+        "feuerfritas": "EUR",
+        "joercoll": "AM",
+        "Grimreaper": "AM",
+        "Killerking": "AM",
+        "Winterborn": "AM",
+        "Rulecascadia": "AM",
+        "rosessupposes": "AM",
+        "Buckethead_Kangaroo": "AUS"
+      },
       "postCycle": true
     },
     {
@@ -75,22 +93,39 @@
   "welcome": {
     "title": "New to the Underhive? Start here",
     "line": "What this is, how this works, the gameplay trailer and our Discord.",
-    "about": "A site dedicated to organizing Necromunda campaigns played on TTS.",
+    "about": "This is a site for organizing Necromunda campaigns on TTS.",
     "how": [
-      "Following N26 Core Rule Book and rules supplements. [Necroraw](https://necroraw.com.ru).",
-      "The game is played on mod-assisted [Tabletop Simulator](https://store.steampowered.com/app/286160/Tabletop_Simulator/).",
-      "Gangs and campaigns are managed in [Munda Manager](https://www.mundamanager.com).",
-      "Communication happens on the Necromunda Simulator Discord:"
+      "Look at what tools are used in [At a Glance](#tools-guide-at-a-glance).",
+      "Join the community!"
     ],
     "discord": "https://discord.gg/8c4CCM67q",
     "youtube": "mL1jO03pKz0",
     "hiring": "Dust Falls {campaigns} Shifts are Hiring!"
   },
-  "shared": [
+  "rules": [
     {
-      "label": "Link to Necroraw",
+      "label": "Necroraw",
       "note": "The Necromunda rules",
       "url": "https://necroraw.com.ru"
+    },
+    {
+      "label": "N26 Most Wanted",
+      "note": "Additional rules, PDF",
+      "url": "https://assets.warhammer-community.com/19-08_necromunda_additional_rules_mostwanted-kw7joxffhi-mwmqju7je4.pdf",
+      "icon": "wanted"
+    },
+    {
+      "label": "N26 FAQ",
+      "note": "FAQ and errata, September 2026, PDF",
+      "url": "https://assets.warhammer-community.com/eng_04-09_necromunda_faq_and_errata_september2026-7mwqyegiwp-zrjnipir6m.pdf",
+      "icon": "faq"
+    }
+  ],
+  "shared": [
+    {
+      "label": "Rules",
+      "note": "Necroraw, Most Wanted, and the FAQ",
+      "page": "rules"
     },
     {
       "label": "Tools Guide",
